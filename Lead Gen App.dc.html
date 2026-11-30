@@ -266,9 +266,12 @@ a:hover{color:#E8730C}
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.repay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.termQ }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ q.termChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Variable or fixed rate?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.rateType }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <sc-if value="{{ v.askFix }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Fix for how long?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.fixYrs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Loan features you want (tap any)</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.wants }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
+            <sc-if value="{{ v.askSplit }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">In a split, how much to fix?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.splitFix }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
             <div style="border-radius:14px;background:{{ b.tint }};padding:14px;display:flex;justify-content:space-between;font-size:15px">
               <span>Loan <strong>{{ q.loanTxt }}</strong></span><span>LVR <strong>{{ q.lvrTxt }}</strong></span>
             </div>
@@ -371,6 +374,21 @@ a:hover{color:#E8730C}
               <div style="font-size:12px;color:#6B6B6B;line-height:1.5">A preliminary match from your answers, not advice yet. Before you apply, {{ broker.firstName }} checks the loan is in your best interests and suits your needs.</div>
             </div>
             </sc-if>
+            <sc-if value="{{ q.hasPicks }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:15px;font-weight:700">Your three picks</div>
+              <sc-for list="{{ q.picks }}" as="k" hint-placeholder-count="3"><div style="border:2px solid {{ k.bd }};border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px">
+                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6B6B6B">{{ k.label }}</div>
+                <div style="font-size:15px;font-weight:700">{{ k.name }}</div><div style="font-size:13px;color:#6B6B6B">{{ k.lender }} · {{ k.fixTxt }}</div>
+                <div style="font-size:14px"><strong>{{ k.rateTxt }}</strong> p.a. · comparison {{ k.compTxt }} · {{ k.repay }}/month</div>
+                <div style="font-size:13px;color:#4B4B4B">Cost: {{ k.cost5 }}</div>
+                <div style="font-size:13px;color:#0D6E6E;font-weight:600;line-height:1.4">{{ k.whyNot }}</div>
+              </div></sc-for>
+              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">5-year costs are estimates on your balance: interest month by month (for a fixed loan, its rate after the fixed period, at today's rates) plus the fees its rate sheet states. Not included: government charges, valuation and any costs on your current loan.</div>
+            </div>
+            </sc-if>
+            <sc-if value="{{ q.hasSplit }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:700">Split loan</div><div style="font-size:14px;line-height:1.45">{{ q.splitTxt }}</div></div></sc-if>
+            <sc-if value="{{ q.hasLmi }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:700">Lenders mortgage insurance</div><div style="font-size:14px;line-height:1.45">{{ q.lmiTxt }}</div></div></sc-if>
             <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}">
             <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px">
               <div style="font-size:15px;font-weight:700">{{ q.featTitle }}</div>
@@ -392,6 +410,7 @@ a:hover{color:#E8730C}
               </button>
             </sc-for>
             <sc-if value="{{ q.hasOut }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Not offered for your situation:</strong> {{ q.outTxt }}</div></sc-if>
+            <sc-if value="{{ q.hasLeft }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Left out by your choices:</strong> {{ q.leftTxt }}</div></sc-if>
             <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">Hide the details ▴</button></sc-if>
             </div>
             </sc-if>
@@ -1241,18 +1260,21 @@ class Component extends DCLogic {
     // server's staleness guard (lender-products.js): nothing from a sheet more than 45 days past its effective date.
     const freshSeed = p => !s.loanCheck || !p.effective || (Date.now() - Date.parse(p.effective + 'T00:00:00+10:00')) / 864e5 <= 45;
     const pool = (s.leadProducts || []).length ? s.leadProducts : (s.catalog || []).length ? s.catalog : s.products.filter(freshSeed);
+    // a product's tier for this LVR, use and repayment type; rates edited in the broker portal shift every tier equally
+    const tierOf = (p, mode) => ((p.r[inv ? 'inv' : 'oo'] || {})[mode || (io ? 'io' : 'pi')] || []).find(x => lvr <= x[0] + 1e-9);
+    const adj = (p, t) => ({ rate: t[1] + (this.num(p.base) - (p.hl || this.num(p.base))), comp: t[2] + (this.num(p.comp) - (p.hlc || this.num(p.comp))) });
     pool.filter(p => p.show).forEach(p => {
       let rate, comp;
       if (p.r) {
         if (p.scheme && !scheme) return;
-        const t = ((p.r[inv ? 'inv' : 'oo'] || {})[io ? 'io' : 'pi'] || []).find(x => lvr <= x[0] + 1e-9);
+        const t = tierOf(p);
         if (!t) { out.push(p.name + (io ? ' (no interest-only at ' + lv + ')' : ' (not offered at ' + lv + ')')); return; }
         if (p.min && loan < p.min) { out.push(p.name + ' (minimum loan ' + this.money(p.min) + ')'); return; }
         if (p.max && loan > p.max) { out.push(p.name + ' (maximum loan ' + this.money(p.max) + ')'); return; }
         const maxT = +(((p.features || {}).term || '').match(/(\d+) years/) || [])[1];
         if (maxT ? yrs > maxT : yrs > 30) { out.push(p.name + (maxT ? ' (maximum term ' + maxT + ' years)' : ' (no term over 30 years on its rate sheet)')); return; }
         // a rate edited in the broker portal moves every tier of that product by the same amount
-        rate = t[1] + (this.num(p.base) - (p.hl || this.num(p.base))); comp = t[2] + (this.num(p.comp) - (p.hlc || this.num(p.comp)));
+        ({ rate, comp } = adj(p, t));
       } else {
         if (inv && p.tmd === 'Owner-occupiers only') return;
         const load = (lvr > 90 ? 0.45 : lvr > 80 ? 0.25 : lvr > 70 ? 0.1 : 0) + (inv ? 0.25 : 0);
@@ -1260,18 +1282,62 @@ class Component extends DCLogic {
       }
       rows.push({ ...p, rate, comp, repayN: this.pmt(rate, loan, yrs, io) });
     });
-    rows.sort((a, b) => a.rate - b.rate || a.comp - b.comp);
+    const byRate = (a, b) => a.rate - b.rate || a.comp - b.comp, byComp = (a, b) => a.comp - b.comp || a.rate - b.rate;
+    rows.sort(byRate);
+    // What a fixed loan reverts to when the fixed period ends (lender file revertTo; P&I variable tier for this LVR)
+    const isFix = p => /^Fixed/.test(p.type);
+    rows.forEach(p => { if (!isFix(p) || !p.revertTo) return; const R = pool.find(x => x.id === p.revertTo), t = R && R.r && tierOf(R, 'pi'); if (t) p.revertRate = adj(R, t).rate; });
+    // Cost over 5 years: interest month by month (the fixed rate, then the revert rate) plus the fees the lender file
+    // states as amounts (upfrontKnown, and annualFee five times). Not shown when a fixed loan's revert rate is unknown.
+    const cost5 = (p) => {
+      const F = p.features || {}, fixM = isFix(p) ? Math.min(60, Math.round((+p.fixYrs || 0) * 12)) : 60;
+      if (fixM < 60 && p.revertRate == null) return null;
+      let bal = loan, r = p.rate, pay = this.pmt(r, loan, yrs, io), interest = 0;
+      for (let m = 0; m < 60 && bal > 0; m++) {
+        if (m === fixM) { r = p.revertRate; pay = this.pmt(r, bal, yrs - m / 12, io); }
+        const i = bal * r / 1200; interest += i; if (!io) bal -= Math.min(bal, pay - i);
+      }
+      const feesKnown = typeof F.upfrontKnown === 'number' || typeof F.annualFee === 'number';
+      const fees = (typeof F.upfrontKnown === 'number' ? F.upfrontKnown : 0) + (typeof F.annualFee === 'number' ? F.annualFee * 5 : 0);
+      return { interest, fees, total: interest + fees, feesKnown };
+    };
+    rows.forEach(p => { p.c5 = cost5(p); });
+    // The shopper's choice of variable, fixed or both, and how long to fix. Loans left out are listed with the reason.
+    const rateType = f.rateType === 'Variable' || f.rateType === 'Fixed' ? f.rateType : 'Both', fixWant = parseInt(f.fixYrs, 10) || 0;
+    const allRows = rows.slice(), left = [];
+    for (let k = rows.length - 1; k >= 0; k--) { const p = rows[k];
+      const why = rateType === 'Variable' && isFix(p) ? 'fixed: you chose variable' : rateType === 'Fixed' && !isFix(p) ? 'variable: you chose fixed'
+        : fixWant && isFix(p) && +p.fixYrs !== fixWant ? 'fixed for ' + p.fixYrs + (+p.fixYrs === 1 ? ' year' : ' years') + ': you chose ' + fixWant : null;
+      if (why) { left.unshift(p.name + ' (' + why + ')'); rows.splice(k, 1); } }
     // Features asked for. A shopper who uses an offset now is matched to loans that keep one.
     const wants = (Array.isArray(f.wants) ? f.wants : []).slice();
-    const implicitOffset = refi && f.hOffset === 'Yes' && !wants.includes('Offset account') && !wants.includes('Fixed rate');
+    const implicitOffset = refi && f.hOffset === 'Yes' && !wants.includes('Offset account') && !wants.includes('Fixed rate') && rateType !== 'Fixed';
     if (implicitOffset) wants.push('Offset account');
     const has = (p, w) => { const F = p.features || {};
       return w === 'Offset account' ? F.offset : w === 'Redraw' ? F.redraw : w === 'Split loan' ? F.split : w === 'Fixed rate' ? /^Fixed/.test(p.type)
         : w === 'Extra repayments' ? (F.extra == null ? null : !!F.extra) : w === 'No annual fee' ? (F.annualFee == null ? null : F.annualFee === 0) : null; };
-    rows.forEach(p => { p.match = wants.map(w => ({ w, v: has(p, w) })); p.score = p.match.reduce((t, m) => t + (m.v === true ? 1 : m.v == null ? 0.5 : 0), 0); });
+    allRows.forEach(p => { p.match = wants.map(w => ({ w, v: has(p, w) })); p.score = p.match.reduce((t, m) => t + (m.v === true ? 1 : m.v == null ? 0.5 : 0), 0); });
+    // The main pick (owner's rule): lowest interest rate among loans with every feature asked for, equal rates to the
+    // lower comparison rate. When only fixed loans were asked for, the lowest comparison rate, which counts the revert.
     const full = rows.filter(p => p.match.every(m => m.v === true));
+    if (rateType === 'Fixed') full.sort(byComp);
     const rec = full[0] || rows.slice().sort((a, b) => b.score - a.score || a.rate - b.rate || a.comp - b.comp)[0];
-    return { price, dep, inc, bal, loan, lvr, rows, out, rec, wants, implicitOffset, fullMatch: full.length > 0, refi, inv, io, yrs, curYrs, scheme };
+    // Three picks from the loans that fit: best variable and best fixed (with every feature asked for where one exists,
+    // otherwise the best that fits, its missing features named), and the cheapest over 5 years among all that fit
+    const firstOf = (list, by) => list.filter(p => p.match.every(m => m.v === true)).sort(by)[0] || list.slice().sort(by)[0];
+    const picks = { bestVar: firstOf(rows.filter(p => !isFix(p)), byRate), bestFix: firstOf(rows.filter(isFix), byComp),
+      cheap5: rows.filter(p => p.c5).sort((a, b) => a.c5.total - b.c5.total)[0] };
+    // Split: the main pick's lender, its best variable and best fixed loan that fit, at the share chosen to fix
+    const splitPct = parseInt(f.splitFix, 10) || 50;
+    let split = null;
+    if (rec && wants.includes('Split loan')) {
+      const sameL = allRows.filter(p => p.lender === rec.lender), sv = sameL.filter(p => !isFix(p)).sort(byRate)[0], sf = sameL.filter(isFix).sort(byComp)[0];
+      const ok = (rec.features || {}).split;
+      split = ok === true && sv && sf ? { ok: true, lender: rec.lender, pct: splitPct, sv, sf, fixAmt: loan * splitPct / 100, varAmt: loan * (100 - splitPct) / 100,
+        pay: this.pmt(sv.rate, loan * (100 - splitPct) / 100, yrs, io) + this.pmt(sf.rate, loan * splitPct / 100, yrs, io) } : { ok: false, lender: rec.lender, unknown: ok == null };
+    }
+    return { price, dep, inc, bal, loan, lvr, rows, allRows, left, out, rec, wants, implicitOffset, fullMatch: full.length > 0, refi, inv, io, yrs, curYrs, scheme,
+      rateType, fixWant, picks, split, isFix };
   }
 
   renderVals() {
@@ -1506,6 +1572,36 @@ class Component extends DCLogic {
     const cautionWhy = !caution ? [] : [hasAff && leftM < 0 && 'the repayments look unaffordable on these figures', hasAff && dti >= 6 && 'your debts would be ' + dti.toFixed(1) + ' times your income',
       atoCase && 'you have a tax debt, which some lenders will not accept', smsfCase && 'buying through your super fund needs an SMSF lender'].filter(Boolean);
     Object.assign(q, { hasCaution: cautionWhy.length > 0, cautionTxt: cautionWhy.length ? 'A possible match only: ' + cautionWhy.join('; ') + '. ' + s.broker.firstName + ' will check which lenders can help before you go further.' : '' });
+    // Selector results for the screen, the copy, the broker email and the decision record
+    const PK = Q.picks || {}, isFx = p => /^Fixed/.test(p.type), yrW = k => k + (k === 1 ? ' year' : ' years');
+    const ruleTxt = Q.rateType === 'Fixed' ? 'the lowest comparison rate among the fixed loans you asked for that have every feature you asked for (the comparison rate counts the rate after the fixed period)'
+      : 'the lowest interest rate among loans with every feature you asked for that suit your LVR, purpose and repayments (equal rates go to the lower comparison rate)';
+    const c5Txt = p => !p || !p.c5 ? 'not worked out (rate after the fixed period not on file)' : 'about ' + this.money(p.c5.total) + ' over 5 years: ' + this.money(p.c5.interest) + ' interest'
+      + (p.c5.feesKnown ? ' + ' + this.money(p.c5.fees) + ' fees on its sheet' : '; its fees are not on its rate sheet');
+    const whyNot = (key, p) => {
+      if (!rec || !p) return '';
+      if (p.id === rec.id) return 'The main pick: ' + ruleTxt + '.';
+      const miss = p.match.filter(m => m.v !== true).map(m => m.w.toLowerCase() + (m.v == null ? ' (not confirmed)' : ''));
+      if (miss.length) return 'Not the main pick: it does not have everything you asked for (' + miss.join(', ') + ').' + (key === 'cheap5' && rec.c5 && p.c5 && rec.c5.total > p.c5.total ? ' It costs about ' + this.money(rec.c5.total - p.c5.total) + ' less over 5 years.' : '');
+      if (key === 'bestVar') return Q.rateType === 'Fixed' ? 'Not the main pick: you chose fixed.' : 'Not the main pick: its rate, ' + p.rate.toFixed(2) + '%, is ' + (p.rate > rec.rate ? 'higher than' : 'the same as') + ' the main pick\'s ' + rec.rate.toFixed(2) + '%' + (p.rate > rec.rate ? '' : ', and its comparison rate is higher') + '.';
+      if (key === 'bestFix') return Q.rateType === 'Variable' ? 'Not the main pick: you chose variable.' : 'Not the main pick: fixed at ' + p.rate.toFixed(2) + '% for ' + yrW(+p.fixYrs) + (p.revertRate != null ? ', then ' + p.revertRate.toFixed(2) + '%' : '') + '. Its rate is higher than the main pick\'s ' + rec.rate.toFixed(2) + '%.';
+      const d = rec.c5 && p.c5 ? rec.c5.total - p.c5.total : null;
+      return 'Not the main pick' + (d != null && d > 0 ? ', though about ' + this.money(d) + ' cheaper over 5 years than it' : '') + ': the rule picks the lowest ' + (Q.rateType === 'Fixed' ? 'comparison' : 'interest') + ' rate. Ask ' + s.broker.firstName + ' whether it suits you better.';
+    };
+    const pickList = [['bestVar', 'Best variable'], ['bestFix', 'Best fixed'], ['cheap5', 'Cheapest over 5 years']].filter(([k]) => PK[k]);
+    const merged = [];
+    pickList.forEach(([k, label]) => { const p = PK[k], m = merged.find(x => x.p.id === p.id); if (m) { m.label += ' · ' + label.toLowerCase(); } else merged.push({ k, label, p }); });
+    const picksOut = merged.map(({ k, label, p }) => ({ label, name: p.name, lender: p.lender, rateTxt: p.rate.toFixed(2) + '%', compTxt: p.comp.toFixed(2) + '%', repay: this.money(p.repayN),
+      fixTxt: isFx(p) ? 'Fixed ' + yrW(+p.fixYrs) + (p.revertRate != null ? ', then ' + p.revertRate.toFixed(2) + '%' : '') : 'Variable', cost5: c5Txt(p), whyNot: whyNot(k, p),
+      isRec: !!(rec && p.id === rec.id), bd: rec && p.id === rec.id ? b.accent : '#E7E2DA' }));
+    const SP = Q.split;
+    const splitTxt = !SP ? '' : SP.ok ? 'Split with ' + SP.lender + ': ' + this.money(SP.fixAmt) + ' (' + SP.pct + '%) fixed for ' + yrW(+SP.sf.fixYrs) + ' at ' + SP.sf.rate.toFixed(2) + '% and ' + this.money(SP.varAmt) + ' variable at ' + SP.sv.rate.toFixed(2) + '% (' + SP.sv.name + '). About ' + this.money(SP.pay) + ' a month. When the fixed part ends it moves to ' + (SP.sf.revertRate != null ? SP.sf.revertRate.toFixed(2) + '% on today\'s rates' : 'the lender\'s variable rate') + '.'
+      : SP.unknown ? SP.lender + '\'s rate sheet does not say whether its loans can be split. ' + s.broker.firstName + ' checks.' : SP.lender + ' does not offer split loans on this product.';
+    const lmiTxt = !rec ? '' : (Q.scheme && rec.scheme) ? '5% Deposit Scheme: with the Australian Government guarantee you do not pay lenders mortgage insurance (LMI). Eligibility rules and property price caps apply; ' + s.broker.firstName + ' checks them with you.'
+      : Q.lvr > 80 ? 'At ' + Q.lvr.toFixed(0) + '% LVR, lenders mortgage insurance (LMI) applies: a one-off premium, often added to the loan. The repayments shown do not include it. The premium is not on the lenders\' rate sheets; ' + s.broker.firstName + ' gets the figure from the lender.' : '';
+    Object.assign(q, { picks: picksOut, hasPicks: picksOut.length > 1, ruleTxt, hasSplit: !!SP, splitTxt, hasLmi: !!lmiTxt, lmiTxt,
+      hasLeft: (Q.left || []).length > 0, leftTxt: (Q.left || []).join(' · '),
+      marketNote: q.marketNote.replace(/^How we chose: [^.]*\(equal rates go to the lower comparison rate\)\./, 'How we chose: ' + ruleTxt + '.') });
     // Health Score explained: each answer that cost points, how many, and a general next step (same points as the website)
     const HQ = { hReviewed: ['Last loan review', 'Rates and lender offers change. Comparing your loan every year or two keeps you on a sharper rate.'],
       hFixEnd: ['Fixed rate ending within 12 months', 'When a fixed rate ends the loan moves to the lender\'s revert rate, which can be higher. Compare a few months before it ends.'],
@@ -1678,6 +1774,10 @@ class Component extends DCLogic {
           R('Rate', rec.rate.toFixed(2) + '% (comparison ' + rec.comp.toFixed(2) + '%)'), R('Repayment', M(rec.repayN) + ' a month, ' + (Q.io ? 'interest only' : 'principal and interest') + ' over ' + Q.yrs + ' years')]
           .concat(Q.refi && curRate ? [R('Saving vs current', saving > 0 ? M(saving) + ' a month (' + M(saving * 12) + ' a year)' : 'none at these rates')] : [])
           .concat(Q.wants.length ? [R('Features asked for', matchTxt(rec))] : []).concat([R('Why', why.join(' '))]).concat(featOf(rec).map(r => R(r[0], r[1].replace(/^✓ |^✗ /, '')))) }])
+      .concat([{ h: 'How it was chosen', rows: [R('Variable or fixed', f.rateType || 'not answered (both shown)'), R('Fix for', f.fixYrs || (q.hasPicks ? 'any' : '')), R('Rule', ruleTxt)]
+          .concat(q.picks.map(k => R(k.label, k.name + ' · ' + k.lender + ' · ' + k.rateTxt + ' (comparison ' + k.compTxt + ') · ' + k.fixTxt + '. Cost: ' + k.cost5 + '. ' + k.whyNot)))
+          .concat(q.hasLeft ? [R('Left out by their choices', q.leftTxt)] : []).concat(q.hasOut ? [R('Not offered', q.outTxt)] : [])
+          .concat(q.hasSplit ? [R('Split', q.splitTxt)] : []).concat(q.hasLmi ? [R('LMI', q.lmiTxt)] : []) }])
       .concat(q.hasSav ? [{ h: 'Potential savings', rows: [R('Interest saved', q.savHead), R('In short', q.savSub)].concat(q.savRows.map(r => R(r.k, r.v))).concat([R('Note', q.savNote)]) }] : [])
       .concat(q.hasWays ? [{ h: 'Ways to lower their monthly repayments', rows: [R('Now', q.waysIntro)].concat(ways.map(w => R(w.title, w.payTxt + ' (' + w.chgTxt + '). ' + w.note))) }] : [])
       .concat([{ h: 'How the match was chosen', rows: [R('Rule', 'Lowest interest rate among loans with every feature asked for that suit the LVR, purpose and repayments; equal rates go to the lower comparison rate.'), R('Lenders compared', [...new Set(Q.rows.map(p => p.lender))].join(', ') + ' (' + Q.rows.length + ' loans fit)')] }])
@@ -1685,7 +1785,19 @@ class Component extends DCLogic {
       .concat(Q.out.length ? [{ h: 'Not offered for their situation', rows: Q.out.map(o => R('Product', o)) }] : [])
       .concat([{ h: 'Compliance record', rows: [R('Credit Guide', s.cgAccepted ? 'v1.2 acknowledged before any rates' + ((s.liveConsents || {}).cg ? ' at ' + s.liveConsents.cg : '') : 'not acknowledged'),
         R('Contact consent', 'Given when the mobile was verified'), R('Rates shown from', srcs.join('; ')), R('Status', 'Preliminary match only. Best interests duty: confirm requirements, objectives and suitability before credit assistance.')] }]);
-    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } })); this.go('compare'); this.svc('api.update', { stage: 'indicative', data: { facts, sections } }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
+    // The decision record (stored append-only on the server, buyerapp.js app_decisions): what was compared, the pick, why
+    const decision = { v: 1, at: new Date().toISOString(), kind: Q.refi ? 'refinance' : 'purchase',
+      inputs: { loan: Math.round(Q.loan), lvr: +Q.lvr.toFixed(1), purpose: f.purpose || 'Owner-occupier', repayments: f.repay || 'Principal & interest', termYears: Q.yrs,
+        rateType: f.rateType || 'not answered', fixFor: f.fixYrs || null, features: Q.wants, current: Q.refi ? { lender: lenderName || null, rate: curRate || null } : null,
+        income: grossInc || null, firstHome: f.firstHome || null },
+      rule: ruleTxt, pick: rec ? { id: rec.id, name: rec.name, lender: rec.lender, rate: rec.rate, comp: rec.comp, repay: Math.round(rec.repayN), cost5: rec.c5 ? Math.round(rec.c5.total) : null } : null,
+      caution: q.hasCaution ? q.cautionTxt : null, picks: q.picks.map(k => ({ label: k.label, name: k.name, lender: k.lender, rate: k.rateTxt, comp: k.compTxt, cost5: k.cost5, whyNot: k.whyNot })),
+      compared: Q.rows.map(p => ({ id: p.id, name: p.name, lender: p.lender, type: p.type, rate: p.rate, comp: p.comp, repay: Math.round(p.repayN), cost5: p.c5 ? Math.round(p.c5.total) : null,
+        features: p.match.map(m => m.w + ': ' + (m.v === true ? 'yes' : m.v === false ? 'no' : 'ask')).join(', ') })),
+      leftOut: Q.left || [], notOffered: Q.out, reasons: why, savings: q.hasSav ? { head: q.savHead, rows: q.savRows } : null, affordability: hasAff ? { verdict: q.affTxt, rows: q.affRows } : null,
+      conflicts: 'Lenders on file: ' + [...new Set(Q.allRows.map(p => p.lender))].join(', ') + '. Includes the LJ Hooker Home Loans own-branded range (SCCU 5 Star). Ranking uses interest rate (comparison rate when only fixed loans were asked for) and, for the third pick, the 5-year cost; lender brand and commission are not inputs.',
+      sources: srcs, shownAs: q.heroKicker };
+    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } })); this.go('compare'); this.svc('api.update', { stage: 'indicative', data: { facts, sections, decision } }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
     return {
       b, L, f, on, q, s: st, rv, reports, finOpts, idTiles, incomeTiles, idFields, workFields, moneyFields, youChips, moneyChips, review, consents, timeline,
       agent: sharer, broker: s.broker, p: { ...P, hasKicker: !!P.kicker, isAgent: s.partnerType === 'Real estate agent' },
@@ -1707,7 +1819,8 @@ class Component extends DCLogic {
       needList: [{ n: 1, t: 'Driver\'s licence (photo of front & back)' }, { n: 2, t: selfEmp ? 'Last 2 tax returns or notices of assessment' : 'Your 2 latest payslips' }, { n: 3, t: 'Savings & debts (or connect your bank)' }],
       ch: {
         purpose: chip('purpose', ['Owner-occupier', 'Investor']), firstHome: chip('firstHome', ['Yes', 'No']), repay: chip('repay', ['Principal & interest', 'Interest only']),
-        wants: mchip('wants', ['Offset account', 'Redraw', 'Extra repayments', 'Split loan', 'Fixed rate', 'No annual fee']), curRateType: chip('curRateType', ['Variable', 'Fixed']), curRepayType: chip('curRepayType', ['Principal & interest', 'Interest only']),
+        wants: mchip('wants', ['Offset account', 'Redraw', 'Extra repayments', 'Split loan', 'No annual fee']),
+        rateType: chip('rateType', ['Variable', 'Fixed', 'Show me both']), fixYrs: chip('fixYrs', ['Any', '1 year', '2 years', '3 years', '4 years', '5 years']), splitFix: chip('splitFix', ['30%', '50%', '70%']), curRateType: chip('curRateType', ['Variable', 'Fixed']), curRepayType: chip('curRepayType', ['Principal & interest', 'Interest only']),
         apptDay: chip('apptDay', ['Weekday', 'Saturday']), apptTime: chip('apptTime', ['Morning', 'Afternoon', 'Evening']), apptHow: chip('apptHow', ['Phone call', 'Video call', 'In person']),
         lcReason: chip('lcReason', s.finance === 'Has a loan' ? ['Lower my repayments', 'My fixed rate is ending', 'Consolidate debts', 'Self-employed loan', 'ATO / tax debt', 'Something else'] : ['Buying a home', 'First home buyer', 'Investment', 'Self-employed loan', 'SMSF', 'Something else'], (o) => {
           if (o === 'My fixed rate is ending') this.setState(st2 => ({ f: { ...st2.f, curRateType: 'Fixed', hFixEnd: 'Yes' } }));
@@ -1727,6 +1840,7 @@ class Component extends DCLogic {
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck, lenderOther: f.curLenderPick === 'Other',
+        askFix: f.rateType === 'Fixed' || f.rateType === 'Show me both', askSplit: (Array.isArray(f.wants) ? f.wants : []).includes('Split loan'),
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
         lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg,
         // DRAFT collection notices for steps 2 and 3, for the owner's and a lawyer's approval (HANDOVER.md, Before go-live)
@@ -1815,9 +1929,11 @@ class Component extends DCLogic {
           + (q.hasSav ? sec('Your potential savings', '<div>' + e(q.savSub) + '</div><table>' + kv(q.savRows) + '</table><p class="mut">' + e(q.savNote) + '</p>') : '')
           + (q.hasWays ? sec('Ways to lower your monthly repayments', '<p class="mut">' + e(q.waysIntro) + '</p><table>' + q.ways.map(w => '<tr><td><b>' + e(w.title) + '</b><br><span class="mut">' + e(w.note) + '</span></td><td>' + e(w.payTxt) + '<br><span class="mut">' + e(w.chgTxt) + '</span></td></tr>').join('') + '</table>') : '')
           + (q.hasAff ? sec('Can you afford it?', '<div>' + e(q.affTxt) + '</div><table>' + kv(q.affRows) + '</table>') : '')
+          + (q.hasPicks ? sec('Your three picks', q.picks.map(k => '<div class="loan"><b>' + e(k.label) + ':</b> ' + e(k.name) + ' · ' + e(k.lender) + ' · ' + e(k.fixTxt) + '<br>' + e(k.rateTxt) + ' p.a. · comparison ' + e(k.compTxt) + ' · ' + e(k.repay) + '/month<br><span class="mut">Cost: ' + e(k.cost5) + '</span><br>' + e(k.whyNot) + '</div>').join('')) : '')
+          + (q.hasSplit ? sec('Split loan', '<p>' + e(q.splitTxt) + '</p>') : '') + (q.hasLmi ? sec('Lenders mortgage insurance', '<p>' + e(q.lmiTxt) + '</p>') : '')
           + (q.hasRec ? sec('Why this loan', '<ul>' + q.why.map(w => '<li>' + e(w.t) + '</li>').join('') + '</ul>') + sec(q.featTitle, (q.hasWants ? '<p>' + e(q.wantsTxt) + '</p>' : '') + '<table>' + kv(q.featRows) + '</table>') : '')
           + sec('Loans compared · ' + q.loanTxt + ' over ' + q.yrs + ' years', q.rows.map(r => '<div class="loan"><b>' + e(r.name) + '</b> · ' + e(r.lender) + ' · ' + e(r.type) + (r.tag ? ' · ' + e(r.tag) : '') + '<br>' + e(r.rateTxt) + ' p.a. · comparison ' + e(r.compTxt) + ' · ' + e(r.repay) + '/month<br><span class="mut">' + e(r.featTxt) + (r.hasMatch ? ' · ' + e(r.matchTxt) : '') + '</span></div>').join(''))
-          + (q.hasOut ? '<p class="mut"><b>Not offered for your situation:</b> ' + e(q.outTxt) + '</p>' : '')
+          + (q.hasOut ? '<p class="mut"><b>Not offered for your situation:</b> ' + e(q.outTxt) + '</p>' : '') + (q.hasLeft ? '<p class="mut"><b>Left out by your choices:</b> ' + e(q.leftTxt) + '</p>' : '')
           + '<p class="fine"><b>Not the whole market.</b> ' + e(q.marketNote) + ' ' + e(q.tmdNote) + '</p>'
           + '<p class="fine">' + e(q.ratesNote) + ' Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender\'s assessment and approval. Credit assistance by ' + e(disc) + '</p>'
           + '<p>Questions? Call ' + e(s.broker.firstName) + ' on <a href="tel:' + e(s.broker.phone.replace(/\s/g, '')) + '">' + e(s.broker.phone) + '</a>.</p></body></html>';
