@@ -314,6 +314,20 @@ a:hover{color:#E8730C}
               <div style="font-size:14px;opacity:.85">Comparison rate {{ q.bestComp }} p.a. · {{ q.bestRepay }}/month {{ q.repayTxt }}</div>
               <sc-if value="{{ q.isBuy }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)">Estimated borrowing power <strong>{{ q.power }}</strong></div></sc-if>
             </div>
+            <!-- Loan check: the short summary; everything below it folds away until "See the full details" -->
+            <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}">
+            <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">{{ q.sumKicker }}</div>
+              <div style="font-size:30px;font-weight:800;line-height:1.1">{{ q.sumHead }}</div>
+              <div style="font-size:15px;color:#4B4B4B;line-height:1.45">{{ q.sumSub }}</div>
+              <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
+              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ q.sumNote }}</div>
+              <button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">{{ v.lcDetailsBtn }}</button>
+              <sc-if value="{{ v.lcDetailsClosed }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5;text-align:center">{{ v.lcDetailsList }}</div></sc-if>
+            </div>
+            </sc-if>
+            <sc-if value="{{ v.lcShowDetails }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
             <sc-if value="{{ q.hasScore }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:13px;color:#6B6B6B;font-weight:600">Your Loan Health Score</div><div style="font-size:15px;font-weight:700">{{ q.hBand }}</div></div><div style="font-size:30px;font-weight:800">{{ q.hScore }}<span style="font-size:15px;font-weight:600;color:#6B6B6B">/100</span></div></div></sc-if>
             <sc-if value="{{ q.hasSav }}" hint-placeholder-val="{{ false }}">
             <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px">
@@ -369,6 +383,9 @@ a:hover{color:#E8730C}
               </button>
             </sc-for>
             <sc-if value="{{ q.hasOut }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Not offered for your situation:</strong> {{ q.outTxt }}</div></sc-if>
+            <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">Hide the details ▴</button></sc-if>
+            </div>
+            </sc-if>
             <div style="border-radius:12px;background:#F6F4F0;padding:12px;font-size:12px;color:#4B4B4B;line-height:1.5"><strong>Not the whole market.</strong> {{ q.marketNote }} {{ q.tmdNote }}</div>
             <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
             <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
@@ -1446,6 +1463,18 @@ class Component extends DCLogic {
         return { name: p.name, lender: p.lender, type: p.type, tag: isRec ? 'Recommended' : p.tag, rateTxt: p.rate.toFixed(2) + '%', compTxt: p.comp.toFixed(2) + '%', repay: this.money(p.repayN), featTxt: p.feat,
           bd: isSel ? b.accent : '#E7E2DA', tagBg: hi ? b.accent : '#F1EEE9', tagFg: hi ? '#fff' : '#4B4B4B', onClick: () => this.setState({ selProduct: p.id }) }; })
     };
+    // Loan check result summary (top of the result): the saving, or the repayment, then the book button. The rest
+    // of the result is folded behind "See the full details" (s.lcDetails).
+    const sumSave = Q.refi && !!rec && curRate > rec.rate;
+    Object.assign(q, {
+      sumKicker: sumSave ? 'Your potential saving' : (Q.refi && rec && curRate > 0) ? 'Your rate already compares well' : rec ? 'Your repayments' : 'Your next step',
+      sumHead: sumSave ? q.savHead : (Q.refi && rec && curRate > 0) ? 'No saving at these rates' : rec ? this.money(rec.repayN) + ' a month' : 'Talk to ' + s.broker.firstName,
+      sumSub: sumSave ? q.savYear + ' · repayments ' + this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')'
+        : (Q.refi && rec && curRate > 0) ? q.savSub
+        : rec ? (Q.io ? 'Interest only, ' : '') + 'over ' + Q.yrs + ' years on ' + this.money(Q.loan) + '.'
+        : 'No published loan fits your answers. ' + s.broker.firstName + ' can look at lenders beyond this list.',
+      sumNote: 'A preliminary match from your answers, not advice yet. Before you apply, ' + s.broker.firstName + ' checks the loan is in your best interests and suits your needs.'
+    });
     // reports
     const rep = [
       { key: 'core', name: 'Property report', source: 'CoreLogic RP Data · value, sales history, comparables', status: 'Ready' },
@@ -1654,6 +1683,9 @@ class Component extends DCLogic {
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck, lenderOther: f.curLenderPick === 'Other',
+        lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
+        lcDetailsBtn: s.lcDetails ? 'Hide the details ▴' : 'See the full details ▾',
+        lcDetailsList: 'Inside: ' + [q.hasSav && 'the savings breakdown', q.hasWays && 'ways to lower your repayments', q.hasAff && 'whether you can afford it', q.hasRec && 'why this loan and everything it includes', Q.rows.length + (Q.rows.length === 1 ? ' loan' : ' loans') + ' compared'].filter(Boolean).join(' · ') + '.',
         callTxt: q.callTxt, callNowTxt: q.callNowTxt, calTxt: q.calTxt,
         lcYouInvalid: !(this.num(f.salary) > 0), lcYouOp: this.num(f.salary) > 0 ? 1 : 0.4,
         headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
@@ -1708,6 +1740,7 @@ class Component extends DCLogic {
       quoteNext: () => s.loanCheck ? this.go('lc_you') : showRatesFn(),
       lcToAL: () => this.go('lc_al'),
       goBook: () => this.go('book'),
+      toggleDetails: () => this.setState(st2 => ({ lcDetails: !st2.lcDetails })),
       backToCompare: () => this.go('compare'),
       requestAppt: () => {
         const name = [f.first, f.surname].filter(Boolean).join(' '), when = f.apptHow + ' · ' + f.apptDay + ' ' + f.apptTime.toLowerCase();
