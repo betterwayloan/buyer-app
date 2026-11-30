@@ -29,6 +29,8 @@
     saveProducts: (list) => api.token() ? quiet(call('PUT', '/products', list, api.token())) : Promise.resolve(null),
     leads: () => api.token() ? quiet(call('GET', '/leads', null, api.token())) : Promise.resolve(null),
     listing: (code) => code ? quiet(call('GET', '/listing/' + encodeURIComponent(code))) : Promise.resolve(null),
+    // broker-only products for a shopper who has enquired (lead ref required; the schedule is never in this public file)
+    leadProducts: () => api.ref() ? quiet(call('GET', '/leads/' + encodeURIComponent(api.ref()) + '/products')).then(r => (r && r.products) || []) : Promise.resolve([]),
     resume: (url) => api.ref() ? quiet(call('POST', '/leads/' + api.ref() + '/resume', { url })) : Promise.resolve(null)
   };
   // Broker sign-in: open the app with ?signin=1 once on the broker's device.
