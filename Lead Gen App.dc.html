@@ -390,7 +390,9 @@ a:hover{color:#E8730C}
             <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
             <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
             <button onClick="{{ goPA }}" style="height:50px;border:1.5px solid {{ b.ink }};border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer">Start a pre-approval: {{ q.selName }}</button>
-            <button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button>
+            <sc-if value="{{ v.lcNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button></sc-if>
+            <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ saveCopy }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Save a copy of my results</button></sc-if>
+            <sc-if value="{{ v.hasCopyMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#7A4A00;background:#FDF3E7;border-radius:10px;padding:10px 12px">{{ v.lcCopyMsg }}</div></sc-if>
           </div>
         </sc-if>
 
@@ -1697,6 +1699,7 @@ class Component extends DCLogic {
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck, lenderOther: f.curLenderPick === 'Other',
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
+        lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg,
         lcDetailsBtn: s.lcDetails ? 'Hide the details ▴' : 'See the full details ▾',
         lcDetailsList: 'Inside: ' + [q.hasSav && 'the savings breakdown', q.hasWays && 'ways to lower your repayments', q.hasAff && 'whether you can afford it', q.hasRec && 'why this loan and everything it includes', Q.rows.length + (Q.rows.length === 1 ? ' loan' : ' loans') + ' compared'].filter(Boolean).join(' · ') + '.',
         callTxt: q.callTxt, callNowTxt: q.callNowTxt, calTxt: q.calTxt,
@@ -1754,6 +1757,40 @@ class Component extends DCLogic {
       lcToAL: () => this.go('lc_al'),
       goBook: () => this.go('book'),
       toggleDetails: () => this.setState(st2 => ({ lcDetails: !st2.lcDetails })),
+      // A copy of the results for the customer: a plain results page opened on their own phone, ready to save as a
+      // PDF or share from the print sheet. Nothing is sent from the server. (Includes broker-only rates when they
+      // were shown: covered by the same LJ Hooker approval as showing them, see the platform's HANDOVER.md.)
+      saveCopy: () => {
+        const e = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const kv = (rows) => rows.map(r => '<tr><td>' + e(r.k) + '</td><td>' + e(r.v) + '</td></tr>').join('');
+        const sec = (h, inner) => inner ? '<h2>' + e(h) + '</h2>' + inner : '';
+        const when = new Date().toLocaleString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your loan check · ' + e(when) + '</title><style>'
+          + 'body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#2B2B2B;max-width:680px;margin:0 auto;padding:20px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 6px;border-bottom:2px solid #E7E2DA;padding-bottom:4px}'
+          + '.hero{border:2px solid #0B1F33;border-radius:12px;padding:14px;margin-top:14px}.big{font-size:30px;font-weight:800}.mut{color:#6B6B6B;font-size:13px}table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px solid #F1EEE9;vertical-align:top}td+td{text-align:right;font-weight:600;padding-left:12px}'
+          + '.loan{border:1px solid #E7E2DA;border-radius:10px;padding:10px;margin:6px 0}.fine{font-size:11px;color:#6B6B6B;margin-top:18px}@media print{body{padding:0}.noprint{display:none}}</style></head><body>'
+          + '<p class="noprint mut">To keep this: use Share or Print, then Save as PDF.</p>'
+          + '<h1>Your home loan check</h1><div class="mut">' + e(when) + ' · ' + e(f.mobile) + '</div>'
+          + '<div class="hero"><div class="mut">' + e(q.heroKicker) + '</div><div style="font-size:18px;font-weight:700">' + e(q.recName) + '</div><div class="mut">' + e(q.recLender) + '</div>'
+          + '<div class="big">' + e(q.bestRate) + ' p.a.</div><div>Comparison rate ' + e(q.bestComp) + ' p.a. · ' + e(q.bestRepay) + '/month ' + e(q.repayTxt) + '</div></div>'
+          + '<h2>' + e(q.sumKicker) + '</h2><div style="font-size:22px;font-weight:800">' + e(q.sumHead) + '</div><div>' + e(q.sumSub) + '</div><p class="mut">' + e(q.sumNote) + '</p>'
+          + (q.hasScore ? sec('Your Loan Health Score', '<div>' + e(q.hScore) + '/100 · ' + e(q.hBand) + '</div>') : '')
+          + (q.hasSav ? sec('Your potential savings', '<div>' + e(q.savSub) + '</div><table>' + kv(q.savRows) + '</table><p class="mut">' + e(q.savNote) + '</p>') : '')
+          + (q.hasWays ? sec('Ways to lower your monthly repayments', '<p class="mut">' + e(q.waysIntro) + '</p><table>' + q.ways.map(w => '<tr><td><b>' + e(w.title) + '</b><br><span class="mut">' + e(w.note) + '</span></td><td>' + e(w.payTxt) + '<br><span class="mut">' + e(w.chgTxt) + '</span></td></tr>').join('') + '</table>') : '')
+          + (q.hasAff ? sec('Can you afford it?', '<div>' + e(q.affTxt) + '</div><table>' + kv(q.affRows) + '</table>') : '')
+          + (q.hasRec ? sec('Why this loan', '<ul>' + q.why.map(w => '<li>' + e(w.t) + '</li>').join('') + '</ul>') + sec(q.featTitle, (q.hasWants ? '<p>' + e(q.wantsTxt) + '</p>' : '') + '<table>' + kv(q.featRows) + '</table>') : '')
+          + sec('Loans compared · ' + q.loanTxt + ' over ' + q.yrs + ' years', q.rows.map(r => '<div class="loan"><b>' + e(r.name) + '</b> · ' + e(r.lender) + ' · ' + e(r.type) + (r.tag ? ' · ' + e(r.tag) : '') + '<br>' + e(r.rateTxt) + ' p.a. · comparison ' + e(r.compTxt) + ' · ' + e(r.repay) + '/month<br><span class="mut">' + e(r.featTxt) + (r.hasMatch ? ' · ' + e(r.matchTxt) : '') + '</span></div>').join(''))
+          + (q.hasOut ? '<p class="mut"><b>Not offered for your situation:</b> ' + e(q.outTxt) + '</p>' : '')
+          + '<p class="fine"><b>Not the whole market.</b> ' + e(q.marketNote) + ' ' + e(q.tmdNote) + '</p>'
+          + '<p class="fine">' + e(q.ratesNote) + ' Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender\'s assessment and approval. Credit assistance by ' + e(disc) + '</p>'
+          + '<p>Questions? Call ' + e(s.broker.firstName) + ' on <a href="tel:' + e(s.broker.phone.replace(/\s/g, '')) + '">' + e(s.broker.phone) + '</a>.</p></body></html>';
+        const w = window.open('', '_blank');
+        if (!w) { this.setState({ lcCopyMsg: 'Your browser blocked the new page. Allow pop-ups for this site, then tap Save a copy again.' }); return; }
+        w.document.open(); w.document.write(html); w.document.close();
+        this.setState({ lcCopyMsg: '' });
+        setTimeout(() => { try { w.focus(); w.print(); } catch (err) {} }, 500);
+        this.log('results.copy', 'Results page opened for the customer to save'); this.audit(f.first || 'Buyer', 'Saved a copy of results', Q.rows.length + ' loans · comparison rate warning · disclosure included');
+      },
       backToCompare: () => this.go('compare'),
       requestAppt: () => {
         const name = [f.first, f.surname].filter(Boolean).join(' '), when = f.apptHow + ' · ' + f.apptDay + ' ' + f.apptTime.toLowerCase();
