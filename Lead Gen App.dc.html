@@ -117,12 +117,14 @@ a:hover{color:#E8730C}
               <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
             </div></sc-if>
             <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.mobileTitle }}</div>
-            <div style="font-size:15px;color:#5B5B5B">Your mobile number is all we need.</div>
+            <div style="font-size:15px;color:#5B5B5B">Your email and mobile are all we need. We email you a code to confirm it's you.</div>
+            <input type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="{{ f.email }}" onChange="{{ on.email }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0">
             <div style="display:flex;border:1.5px solid {{ b.ink }};border-radius:12px;height:56px;align-items:center;overflow:hidden">
               <span style="padding:0 12px;font-size:17px;font-weight:600;border-right:1px solid #E2DED8;height:100%;display:flex;align-items:center">+61</span>
               <input type="tel" inputmode="numeric" placeholder="0412 345 678" value="{{ f.mobile }}" onChange="{{ on.mobile }}" style="flex:1;border:0;outline:0;font-size:19px;padding:0 12px;height:100%;min-width:0">
             </div>
-            <button onClick="{{ sendOtp }}" disabled="{{ v.mobileInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.mobileOp }}">Send code</button>
+            <button onClick="{{ sendOtp }}" disabled="{{ v.mobileInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.mobileOp }}">{{ v.sendBtn }}</button>
+            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
             <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.mobileConsent }} We never sell your details.</div>
           </div>
         </sc-if>
@@ -130,11 +132,12 @@ a:hover{color:#E8730C}
         <!-- OTP -->
         <sc-if value="{{ s.otp }}" hint-placeholder-val="{{ false }}">
           <div style="padding:28px 22px;display:flex;flex-direction:column;gap:16px">
-            <div style="font-size:26px;font-weight:700;line-height:1.15">Enter the 4-digit code</div>
-            <div style="font-size:15px;color:#5B5B5B">Sent to {{ f.mobile }}</div>
-            <input type="tel" inputmode="numeric" maxlength="4" placeholder="• • • •" value="{{ f.otp }}" onChange="{{ on.otp }}" style="height:64px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:30px;letter-spacing:.5em;text-align:center;outline:0">
-            <div style="font-size:13px;color:#6B6B6B">Demo: enter any 4 digits, e.g. 1234</div>
+            <div style="font-size:26px;font-weight:700;line-height:1.15">Enter the 6-digit code</div>
+            <div style="font-size:15px;color:#5B5B5B">We emailed it to {{ f.email }}. It can take a minute; check your junk folder if it isn't there.</div>
+            <input type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • • • • •" value="{{ f.otp }}" onChange="{{ on.otp }}" style="height:64px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:30px;letter-spacing:.4em;text-align:center;outline:0">
             <button onClick="{{ verifyOtp }}" disabled="{{ v.otpInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.otpOp }}">{{ v.otpBtn }}</button>
+            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
+            <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><a onClick="{{ resendCode }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Send a new code</a><a onClick="{{ changeEmail }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Change email</a></div>
           </div>
         </sc-if>
 
@@ -1256,10 +1259,10 @@ class Component extends DCLogic {
     const lv = Math.round(lvr) + '% LVR', rows = [], out = [];
     // Every lender the platform serves: all of them once the shopper has enquired, the public ones before. The built-in
     // products are the fallback when the platform cannot be reached.
-    // The built-in copy (seedProducts) is only a fallback when the server is unreachable. In the loan check it follows the
-    // server's staleness guard (lender-products.js): nothing from a sheet more than 45 days past its effective date.
-    const freshSeed = p => !s.loanCheck || !p.effective || (Date.now() - Date.parse(p.effective + 'T00:00:00+10:00')) / 864e5 <= 45;
-    const pool = (s.leadProducts || []).length ? s.leadProducts : (s.catalog || []).length ? s.catalog : s.products.filter(freshSeed);
+    // The built-in copy (seedProducts) is only a fallback when the server is unreachable. Rate sheets do not expire
+    // (owner, 1 Dec 2026: keep them until he says to change them); the server can still hide old sheets if
+    // LENDER_MAX_AGE_DAYS is set there.
+    const pool = (s.leadProducts || []).length ? s.leadProducts : (s.catalog || []).length ? s.catalog : s.products;
     // a product's tier for this LVR, use and repayment type; rates edited in the broker portal shift every tier equally
     const tierOf = (p, mode) => ((p.r[inv ? 'inv' : 'oo'] || {})[mode || (io ? 'io' : 'pi')] || []).find(x => lvr <= x[0] + 1e-9);
     const adj = (p, t) => ({ rate: t[1] + (this.num(p.base) - (p.hl || this.num(p.base))), comp: t[2] + (this.num(p.comp) - (p.hlc || this.num(p.comp))) });
@@ -1843,8 +1846,8 @@ class Component extends DCLogic {
         askFix: f.rateType === 'Fixed' || f.rateType === 'Show me both', askSplit: (Array.isArray(f.wants) ? f.wants : []).includes('Split loan'),
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
         lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg,
-        // DRAFT collection notices for steps 2 and 3, for the owner's and a lawyer's approval (HANDOVER.md, Before go-live)
-        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', credit representative of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
+        // Collection notices for steps 2 and 3: approved by the owner (director) on 1 Dec 2026; he advises any changes
+        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', credit representative of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored in Australia; our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         lcPriv3: 'Why we ask: lenders count everything you own and owe. ' + s.broker.firstName + ' uses these details only for your loan enquiry. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can ask to see, correct or delete them at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         introHead: s.finance === 'Has a loan' ? 'Check your home loan' : 'Your home loan rates for a purchase',
         introGets: (s.finance === 'Has a loan'
@@ -1855,12 +1858,13 @@ class Component extends DCLogic {
         callTxt: q.callTxt, callNowTxt: q.callNowTxt, calTxt: q.calTxt,
         lcYouInvalid: !(this.num(f.salary) > 0), lcYouOp: this.num(f.salary) > 0 ? 1 : 0.4,
         headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
-        mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we text your reports?', mobileConsent: consentTxt,
+        mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we send your reports?', mobileConsent: consentTxt,
+        sendBtn: s.codeBusy ? 'Sending…' : 'Email me a code', codeErr: s.codeErr || '', hasCodeErr: !!s.codeErr,
         otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
         hasBookUrl: /^https:\/\//.test(s.broker.bookingUrl || ''), bookUrl: s.broker.bookingUrl || '', bookInvalid: !f.first.trim(), bookOp: f.first.trim() ? 1 : 0.4,
         apptTxt: ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : ''),
-        mobileInvalid: f.mobile.replace(/\D/g, '').length < 9, mobileOp: f.mobile.replace(/\D/g, '').length < 9 ? 0.4 : 1,
-        otpInvalid: f.otp.replace(/\D/g, '').length !== 4, otpOp: f.otp.replace(/\D/g, '').length !== 4 ? 0.4 : 1,
+        mobileInvalid: !!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim()), mobileOp: (!!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim())) ? 0.4 : 1,
+        otpInvalid: !!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6, otpOp: (!!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6) ? 0.4 : 1,
         finArranged: s.finance === 'Pre-approved', hasLoan: s.finance === 'Has a loan', reportOpen: !!rk, ocrBusy: s.ocrBusy,
         needPrevAddr: f.addrTime === 'Under 3 years', isJoint: f.joint === 'With partner / co-buyer', needPrevJob: f.jobTime && f.jobTime !== '3+ years',
         timeLabel: selfEmp ? 'Time trading' : 'Time with this employer',
@@ -1884,18 +1888,34 @@ class Component extends DCLogic {
       prevPhoto: () => this.setState(st2 => ({ photo: (st2.photo - 1 + L.photos.length) % L.photos.length })),
       nextPhoto: () => this.setState(st2 => ({ photo: (st2.photo + 1) % L.photos.length })),
       goMobile: () => { this.go('mobile'); this.log('analytics.track', 'listing_view · ' + L.id + ' · source=' + s.source); },
-      sendOtp: () => { this.log('sms.sendOtp', '→ ' + f.mobile + ' · 4-digit code'); this.svc('sms.sendOtp', f.mobile); this.go('otp'); },
+      // Email code (platform /api/app/verify/*): a code is emailed; only a correct code continues, and only a
+      // verified lead is served the broker-only rates
+      sendOtp: () => {
+        this.setState({ codeBusy: true, codeErr: '' });
+        this.svc('api.verifyStart', f.email.trim()).then(r => {
+          this.setState({ codeBusy: false });
+          if (r && r.ok) { this.setF('otp', ''); this.log('email.code', '→ ' + f.email.trim() + ' · 6-digit code'); this.go('otp'); }
+          else this.setState({ codeErr: (r && r.error) || 'We could not send the email just now. Please try again in a minute.' });
+        });
+      },
+      resendCode: () => { this.setState({ codeBusy: true, codeErr: '' }); this.svc('api.verifyStart', f.email.trim()).then(r => { this.setState({ codeBusy: false, codeErr: r && r.ok ? 'A new code is on its way.' : ((r && r.error) || 'We could not send the email just now.') }); this.setF('otp', ''); }); },
+      changeEmail: () => { this.setState({ codeErr: '' }); this.go('mobile'); },
       verifyOtp: () => {
-        this.svc('sms.verifyOtp', 'otp', f.otp);
-        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Mobile ' + f.mobile + ' verified by SMS code.' }] }).then(() => this.loadLeadProducts());
-        this.log('sms.verifyOtp', 'verified ✓ · buyer token issued');
-        this.setLC('sms'); this.audit('Demo buyer', 'SMS & contact consent', 'Mobile verified ' + f.mobile + ' · opt-out in every message');
+        this.setState({ codeBusy: true, codeErr: '' });
+        this.svc('api.verifyCheck', f.email.trim(), f.otp.replace(/\D/g, '')).then(r => {
+        this.setState({ codeBusy: false });
+        if (!r || !r.ok) { this.setState({ codeErr: (r && r.error) || 'That code did not work. Please try again.' }); return; }
+        this.setState({ codeErr: '' });
+        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), vtoken: r.vtoken, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' verified by emailed code; mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts());
+        this.log('email.verify', 'verified ✓ · ' + f.email.trim());
+        this.setLC('sms'); this.audit(f.first || 'Buyer', 'Email verified & contact consent', 'Email ' + f.email.trim() + ' verified by code · mobile ' + f.mobile);
         if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.go(s.cgAccepted ? 'quote' : 'credit_guide'); return; }
         this.log('corelogic.getPropertyReport', L.street + ', ' + L.suburb + ' → branded PDF generated');
         this.log('crm.writeLead', 'Contact ' + f.mobile + ' → ' + (s.crm[0] || 'CRM') + ' listing ' + L.id + ' (' + s.source + ')');
         this.log('sms.sendLink', 'Vault link with 5 reports → ' + f.mobile);
         this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Reports sent', time: 'Just now' });
         this.go('reports'); this.startBp();
+        });
       },
       closeReport: () => this.setState({ reportKey: null }),
       goQuote: () => this.go(s.cgAccepted ? 'quote' : 'credit_guide'),

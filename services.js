@@ -33,6 +33,9 @@
     // the lender catalogue: lenders whose rate sheets are public
     catalog: () => quiet(call('GET', '/lender-products')).then(r => (r && r.products) || []),
     leadProducts: () => api.ref() ? quiet(call('GET', '/leads/' + encodeURIComponent(api.ref()) + '/products')).then(r => (r && r.products) || []) : Promise.resolve([]),
+    // Email code: errors come back as { error } so the screen can show them (not swallowed like the quiet calls)
+    verifyStart: (email) => call('POST', '/verify/start', { email }).catch(e => (e && e.error ? e : { error: 'We cannot reach our server. Check your connection and try again.' })),
+    verifyCheck: (email, code) => call('POST', '/verify/check', { email, code }).catch(e => (e && e.error ? e : { error: 'We cannot reach our server. Check your connection and try again.' })),
     resume: (url) => api.ref() ? quiet(call('POST', '/leads/' + api.ref() + '/resume', { url })) : Promise.resolve(null)
   };
   // Broker sign-in: open the app with ?signin=1 once on the broker's device.
