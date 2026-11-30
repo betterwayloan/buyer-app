@@ -61,7 +61,7 @@ a:hover{color:#E8730C}
             <sc-if value="{{ v.hasBack }}" hint-placeholder-val="{{ true }}"><button onClick="{{ back }}" style="width:36px;height:36px;border-radius:18px;border:1px solid #E2DED8;background:#fff;font-size:18px;cursor:pointer">‹</button></sc-if>
             <div style="flex:1;min-width:0">
               <div style="font-size:12px;color:#6B6B6B;font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ v.stageLabel }}</div>
-              <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ L.street }}</div>
+              <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.headTitle }}</div>
             </div>
             <div style="display:flex;gap:2px"><span style="width:4px;height:14px;background:{{ b.bar1 }}"></span><span style="width:4px;height:14px;background:{{ b.bar2 }}"></span><span style="width:4px;height:14px;background:{{ b.bar3 }}"></span></div>
           </div>
@@ -105,20 +105,20 @@ a:hover{color:#E8730C}
             <button onClick="{{ goMobile }}" style="width:100%;height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">{{ p.cta }}</button>
             <div style="font-size:13px;color:#5B5B5B;text-align:center;margin-top:10px">No app to download. We text them to your phone.</div>
           </div>
-          <div style="padding:6px 20px 28px;font-size:12px;color:#7A7A7A;line-height:1.5">Shared by {{ agent.name }}, {{ agent.agency }}. Finance options by {{ broker.name }}, {{ b.name }} {{ b.sub }}, ACL {{ broker.acl }}.</div>
+          <div style="padding:6px 20px 28px;font-size:12px;color:#7A7A7A;line-height:1.5">Shared by {{ agent.name }}, {{ agent.agency }}. Finance options by {{ v.disclosure }}</div>
         </sc-if>
 
         <!-- MOBILE -->
         <sc-if value="{{ s.mobile }}" hint-placeholder-val="{{ false }}">
           <div style="padding:28px 22px;display:flex;flex-direction:column;gap:16px">
-            <div style="font-size:26px;font-weight:700;line-height:1.15">Where should we text your reports?</div>
+            <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.mobileTitle }}</div>
             <div style="font-size:15px;color:#5B5B5B">Your mobile number is all we need.</div>
             <div style="display:flex;border:1.5px solid {{ b.ink }};border-radius:12px;height:56px;align-items:center;overflow:hidden">
               <span style="padding:0 12px;font-size:17px;font-weight:600;border-right:1px solid #E2DED8;height:100%;display:flex;align-items:center">+61</span>
               <input type="tel" inputmode="numeric" placeholder="0412 345 678" value="{{ f.mobile }}" onChange="{{ on.mobile }}" style="flex:1;border:0;outline:0;font-size:19px;padding:0 12px;height:100%;min-width:0">
             </div>
             <button onClick="{{ sendOtp }}" disabled="{{ v.mobileInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.mobileOp }}">Send code</button>
-            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">By continuing you consent to {{ agent.agency }} and {{ b.name }} {{ b.sub }} contacting you about this property and your finance. We never sell your details.</div>
+            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.mobileConsent }} We never sell your details.</div>
           </div>
         </sc-if>
 
@@ -129,7 +129,7 @@ a:hover{color:#E8730C}
             <div style="font-size:15px;color:#5B5B5B">Sent to {{ f.mobile }}</div>
             <input type="tel" inputmode="numeric" maxlength="4" placeholder="• • • •" value="{{ f.otp }}" onChange="{{ on.otp }}" style="height:64px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:30px;letter-spacing:.5em;text-align:center;outline:0">
             <div style="font-size:13px;color:#6B6B6B">Demo: enter any 4 digits, e.g. 1234</div>
-            <button onClick="{{ verifyOtp }}" disabled="{{ v.otpInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.otpOp }}">Verify &amp; get reports</button>
+            <button onClick="{{ verifyOtp }}" disabled="{{ v.otpInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.otpOp }}">{{ v.otpBtn }}</button>
           </div>
         </sc-if>
 
@@ -201,22 +201,41 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.quote }}" hint-placeholder-val="{{ false }}">
           <div style="padding:20px 18px;display:flex;flex-direction:column;gap:16px">
             <div>
-              <div style="font-size:24px;font-weight:700;line-height:1.15">Get your indicative rate</div>
+              <div style="font-size:24px;font-weight:700;line-height:1.15">{{ q.title }}</div>
               <div style="font-size:14px;color:#5B5B5B;margin-top:4px">No credit check. Takes about 30 seconds.</div>
             </div>
-            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Purchase price</span><input inputmode="numeric" value="{{ f.price }}" onChange="{{ on.price }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.priceLabel }}</span><input inputmode="numeric" value="{{ f.price }}" onChange="{{ on.price }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
+            <sc-if value="{{ q.isBuy }}" hint-placeholder-val="{{ true }}">
             <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Deposit / savings available</span><input inputmode="numeric" placeholder="$" value="{{ f.deposit }}" onChange="{{ on.deposit }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
             <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Household income (gross, per year)</span><input inputmode="numeric" placeholder="$" value="{{ f.income }}" onChange="{{ on.income }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Buying to</span>
+            </sc-if>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.purposeLabel }}</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.purpose }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
+            <sc-if value="{{ q.showFirstHome }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">First home?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.firstHome }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+            </sc-if>
             <sc-if value="{{ v.hasLoan }}" hint-placeholder-val="{{ false }}">
               <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FAF9F6">
                 <div style="font-size:15px;font-weight:700">Your current loan</div>
+                <input inputmode="numeric" placeholder="Balance owing $" value="{{ f.curBalance }}" onChange="{{ on.curBalance }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
                 <input placeholder="Current lender" value="{{ f.curLender }}" onChange="{{ on.curLender }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
                 <input inputmode="decimal" placeholder="Current rate % p.a." value="{{ f.curRate }}" onChange="{{ on.curRate }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Rate type now</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.curRateType }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <input inputmode="numeric" placeholder="Monthly repayment $ (optional)" value="{{ f.curRepay }}" onChange="{{ on.curRepay }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
+                <input inputmode="numeric" placeholder="Years left on the loan (optional)" value="{{ f.curYears }}" onChange="{{ on.curYears }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
               </div>
             </sc-if>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.repayQ }}</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.repay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">What matters most?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.want }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
             <div style="border-radius:14px;background:{{ b.tint }};padding:14px;display:flex;justify-content:space-between;font-size:15px">
               <span>Loan <strong>{{ q.loanTxt }}</strong></span><span>LVR <strong>{{ q.lvrTxt }}</strong></span>
             </div>
@@ -228,15 +247,26 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.compare }}" hint-placeholder-val="{{ false }}">
           <div style="padding:18px 16px;display:flex;flex-direction:column;gap:12px">
             <div style="border-radius:18px;background:{{ b.ink }};color:#fff;padding:20px">
-              <div style="font-size:13px;opacity:.75;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Your indicative rate from</div>
+              <div style="font-size:13px;opacity:.75;font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ q.heroKicker }}</div>
+              <div style="font-size:18px;font-weight:700;margin-top:6px">{{ q.recName }}</div><div style="font-size:13px;opacity:.8">{{ q.recLender }}</div>
               <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><span style="font-size:44px;font-weight:700;letter-spacing:-0.02em">{{ q.bestRate }}</span><span style="font-size:15px;opacity:.85">p.a.</span></div>
-              <div style="font-size:14px;opacity:.85">Comparison rate {{ q.bestComp }} p.a. · {{ q.bestRepay }}/month</div>
-              <div style="font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)">Estimated borrowing power <strong>{{ q.power }}</strong></div>
+              <div style="font-size:14px;opacity:.85">Comparison rate {{ q.bestComp }} p.a. · {{ q.bestRepay }}/month {{ q.repayTxt }}</div>
+              <sc-if value="{{ q.isBuy }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2)">Estimated borrowing power <strong>{{ q.power }}</strong></div></sc-if>
               <sc-if value="{{ q.hasSaving }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top:10px;background:{{ b.accent }};border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600">Save about {{ q.saving }}/month vs your current {{ q.curRateTxt }}</div>
+                <div style="margin-top:10px;background:{{ b.accent }};border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600">Save about {{ q.saving }}/month ({{ q.savingYr }} a year) vs your current {{ q.curRateTxt }}</div>
               </sc-if>
+              <sc-if value="{{ q.hasSooner }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:14px;opacity:.9">Keep paying {{ q.payTxt }} a month and you could be debt-free about {{ q.sooner }} sooner.</div></sc-if>
+              <sc-if value="{{ q.noSaving }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45">Your current rate already looks competitive against these published rates. {{ broker.firstName }} can still compare other lenders and ask yours for a better deal.</div></sc-if>
             </div>
-            <div style="font-size:13px;color:#6B6B6B;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Compare loans · {{ q.loanTxt }} over 30 yrs</div>
+            <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}">
+            <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:15px;font-weight:700">Why this loan</div>
+              <sc-for list="{{ q.why }}" as="w" hint-placeholder-count="3"><div style="font-size:14px;line-height:1.45;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:700">✓</span><span>{{ w.t }}</span></div></sc-for>
+              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">A preliminary match from your answers, not advice yet. Before you apply, {{ broker.firstName }} checks the loan is in your best interests and suits your needs.</div>
+            </div>
+            </sc-if>
+            <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a time with {{ broker.firstName }}</button>
+            <div style="font-size:13px;color:#6B6B6B;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Compare loans · {{ q.loanTxt }} over {{ q.yrs }} yrs</div>
             <sc-for list="{{ q.rows }}" as="p" hint-placeholder-count="4">
               <button onClick="{{ p.onClick }}" style="text-align:left;border:2px solid {{ p.bd }};border-radius:14px;background:#fff;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
@@ -247,9 +277,11 @@ a:hover{color:#E8730C}
                 <div style="font-size:13px;color:#5B5B5B">{{ p.featTxt }}</div>
               </button>
             </sc-for>
-            <div style="border-radius:12px;background:#F6F4F0;padding:12px;font-size:12px;color:#4B4B4B;line-height:1.5"><strong>Not the whole market.</strong> We compare {{ q.count }} products from the lenders on {{ broker.firstName }}'s panel, sorted by rate. “White label” products are {{ b.name }}-branded and may pay us a different commission. {{ q.tmdNote }}</div>
-            <div style="font-size:11px;color:#7A7A7A;line-height:1.5">Sample rates for demonstration. Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Indicative only, not an offer of credit. Credit provided by {{ b.name }} {{ b.sub }}, ACL {{ broker.acl }}.</div>
-            <button onClick="{{ goPA }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Get pre-approved: {{ q.selName }}</button>
+            <sc-if value="{{ q.hasOut }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Not offered for your situation:</strong> {{ q.outTxt }}</div></sc-if>
+            <div style="border-radius:12px;background:#F6F4F0;padding:12px;font-size:12px;color:#4B4B4B;line-height:1.5"><strong>Not the whole market.</strong> {{ q.marketNote }} {{ q.tmdNote }}</div>
+            <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
+            <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a time with {{ broker.firstName }}</button>
+            <button onClick="{{ goPA }}" style="height:50px;border:1.5px solid {{ b.ink }};border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer">Start a pre-approval: {{ q.selName }}</button>
             <button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button>
           </div>
         </sc-if>
@@ -420,7 +452,42 @@ a:hover{color:#E8730C}
               </sc-for>
             </div>
             <a href="{{ v.tel }}" style="height:52px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none;color:{{ b.ink }}">Call {{ broker.firstName }} · {{ broker.phone }}</a>
-            <a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a>
+            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
+          </div>
+        </sc-if>
+
+        <!-- BOOK A TIME -->
+        <sc-if value="{{ s.book }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:22px 20px;display:flex;flex-direction:column;gap:16px">
+            <div style="font-size:26px;font-weight:700;line-height:1.15">Talk it through with {{ broker.firstName }}</div>
+            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ broker.firstName }} looks at your loan and the options that fit, including lenders not shown here, and confirms what suits you before you apply. No cost and no obligation.</div>
+            <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}"><div style="border-radius:14px;background:{{ b.tint }};padding:14px;font-size:14px;line-height:1.5">Your preliminary match: <strong>{{ q.recName }}</strong>, {{ q.bestRate }} p.a. (comparison {{ q.bestComp }} p.a.)</div></sc-if>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Your first name</span><input value="{{ f.first }}" onChange="{{ on.first }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
+            <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Email (optional)</span><input type="email" value="{{ f.email }}" onChange="{{ on.email }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best day</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptDay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best time</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptTime }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">How would you like to meet?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptHow }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+            <button onClick="{{ requestAppt }}" disabled="{{ v.bookInvalid }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.bookOp }}">Request my appointment</button>
+            <sc-if value="{{ v.hasBookUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ v.bookUrl }}" target="_blank" rel="noopener" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">Or pick a time in {{ broker.firstName }}'s calendar</a></sc-if>
+            <a href="{{ v.tel }}" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">Call {{ broker.firstName }} now · {{ broker.phone }}</a>
+            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Your answers and contact details go to {{ broker.name }} only, to prepare for your appointment. Credit assistance by {{ v.disclosure }}</div>
+          </div>
+        </sc-if>
+
+        <!-- APPOINTMENT REQUESTED -->
+        <sc-if value="{{ s.booked }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:26px 20px;display:flex;flex-direction:column;gap:16px">
+            <div style="width:56px;height:56px;border-radius:28px;background:{{ b.accent }};color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">✓</div>
+            <div style="font-size:26px;font-weight:700;line-height:1.15">Request sent to {{ broker.firstName }}</div>
+            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ broker.firstName }} will contact you within 1 business day to confirm a {{ v.apptTxt }}. Your loan check is saved, so there is nothing to repeat.</div>
+            <a href="{{ v.tel }}" style="height:52px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none;color:{{ b.ink }}">Call {{ broker.firstName }} · {{ broker.phone }}</a>
+            <a onClick="{{ backToCompare }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my comparison</a>
           </div>
         </sc-if>
 
@@ -430,7 +497,7 @@ a:hover{color:#E8730C}
             <div style="font-size:26px;font-weight:700;line-height:1.15">Rates sent to your phone</div>
             <div style="font-size:15px;color:#5B5B5B;line-height:1.5">Your link stays live. When you're ready, tap "Get pre-approved" from the text. Everything you've entered is saved.</div>
             <button onClick="{{ goPA }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Get pre-approved now</button>
-            <a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a>
+            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
           </div>
         </sc-if>
       </div>
@@ -868,12 +935,32 @@ class Component extends DCLogic {
     ];
   }
   seedProducts() {
+    // MyState Bank published rate sheet, effective 12 Nov 2026. Tiers: [max LVR %, rate, comparison rate]; oo/inv x pi/io.
+    // Only PUBLIC rates belong here: this file is served to every visitor. Broker-only rate sheets stay in the broker portal.
+    const src = 'MyState Bank\'s published rate sheet, effective 12 November 2026';
+    const mk = (id, name, type, tag, feat, r, x) => { const pi = (r.oo || {}).pi || [], h = pi.find(t => t[0] >= 80) || pi[0] || [0, 0, 0];
+      return Object.assign({ id, name, lender: 'MyState Bank', type, base: h[1].toFixed(2), comp: h[2].toFixed(2), hl: h[1], hlc: h[2], tag, feat, show: true, min: 100000, src, r }, x || {}); };
+    const invVar = { pi: [[70, 6.69, 6.74], [80, 6.74, 6.79], [90, 7.14, 7.19], [95, 7.89, 7.94]], io: [[70, 6.79, 6.84], [80, 6.84, 6.89], [90, 7.24, 7.29]] };
     return [
-      { id: 'p1', name: 'Advantage Variable', lender: 'LJ Hooker Home Loans', type: 'Variable', base: '5.74', comp: '5.78', tag: 'White label', feat: 'Offset account · No annual fee · Free redraw', show: true },
-      { id: 'p2', name: 'Advantage Fixed 2 yr', lender: 'LJ Hooker Home Loans', type: 'Fixed 2 yrs', base: '5.59', comp: '6.12', tag: 'White label', feat: 'Rate certainty · $10k/yr extra repayments', show: true },
-      { id: 'p3', name: 'Premier Package', lender: 'LJ Hooker Home Loans', type: 'Variable', base: '5.84', comp: '6.09', tag: 'Package', feat: '100% offset · $395 annual fee · Up to 10 offsets', show: true, tmd: 'Owner-occupiers only' },
-      { id: 'p4', name: 'Basic Variable', lender: 'Panel lender A', type: 'Variable', base: '5.94', comp: '5.97', tag: 'Panel', feat: 'Low fees · Redraw', show: true },
-      { id: 'p5', name: 'Standard Variable', lender: 'Panel lender B', type: 'Variable', base: '6.14', comp: '6.31', tag: 'Panel', feat: 'Offset · Split option', show: true }
+      mk('ms_bv', 'Basic Variable', 'Variable', 'Low rate', 'Low variable rate · No offset · Min. loan $100,000',
+        { oo: { pi: [[70, 6.54, 6.57], [80, 6.69, 6.72], [90, 6.89, 6.92], [100, 7.79, 7.82]], io: [[70, 6.99, 7.02], [80, 6.99, 7.02]] }, inv: invVar }),
+      mk('ms_sr', 'Special Residential+', 'Variable', 'Offset', 'Variable · Offset account available · Min. loan $100,000',
+        { oo: { pi: [[70, 6.54, 6.59], [80, 6.69, 6.74], [90, 6.89, 6.94], [100, 7.79, 7.84]], io: [[70, 6.99, 7.04], [80, 6.99, 7.04]] }, inv: invVar }, { offset: true }),
+      mk('ms_sv', 'Standard Variable+', 'Variable', 'Offset', 'Variable · Offset account available',
+        { oo: { pi: [[100, 8.87, 8.93]], io: [[80, 9.27, 9.33]] }, inv: { pi: [[95, 8.87, 8.93]], io: [[90, 9.27, 9.33]] } }, { offset: true, show: false }),
+      mk('ms_f1', 'Fixed 1 year', 'Fixed 1 yr', 'Fixed', 'Rate fixed for 1 year, then variable',
+        { oo: { pi: [[70, 6.64, 8.67], [80, 6.69, 8.68], [90, 6.89, 8.70]], io: [[70, 7.49, 8.77], [80, 7.49, 8.77]] }, inv: { pi: [[80, 6.84, 8.69], [90, 7.04, 8.72]], io: [[80, 6.94, 8.71], [90, 7.14, 8.73]] } }, { fixYrs: 1 }),
+      mk('ms_f2', 'Fixed 2 years', 'Fixed 2 yrs', 'Fixed', 'Rate fixed for 2 years, then variable',
+        { oo: { pi: [[70, 6.64, 8.44], [80, 6.69, 8.46], [90, 6.89, 8.50]], io: [[70, 7.49, 8.63], [80, 7.49, 8.63]] }, inv: { pi: [[80, 6.89, 8.50], [90, 7.09, 8.54]], io: [[80, 6.99, 8.52], [90, 7.19, 8.56]] } }, { fixYrs: 2 }),
+      mk('ms_f3', 'Fixed 3 years', 'Fixed 3 yrs', 'Fixed', 'Rate fixed for 3 years, then variable',
+        { oo: { pi: [[70, 6.69, 8.26], [80, 6.74, 8.27], [90, 6.94, 8.33]], io: [[70, 7.54, 8.52], [80, 7.54, 8.52]] }, inv: { pi: [[80, 6.94, 8.33], [90, 7.14, 8.39]], io: [[80, 7.04, 8.37], [90, 7.24, 8.43]] } }, { fixYrs: 3 }),
+      mk('ms_f5', 'Fixed 5 years', 'Fixed 5 yrs', 'Fixed', 'Rate fixed for 5 years, then variable',
+        { oo: { pi: [[80, 7.04, 8.08], [90, 7.24, 8.17]], io: [[80, 7.84, 8.45]] }, inv: { pi: [[80, 7.14, 8.12], [90, 7.34, 8.21]], io: [[80, 7.24, 8.19], [90, 7.44, 8.27]] } }, { fixYrs: 5 }),
+      // 5% Deposit Scheme: first home buyers, owner-occupied, P&I, 80-95% LVR (scheme eligibility and price caps apply).
+      mk('ms_s_bv', 'Basic Variable (5% Deposit Scheme)', 'Variable', '5% Deposit', 'First home buyers · No LMI under the scheme · No offset', { oo: { pi: [[95, 6.69, 6.72]] } }, { scheme: true }),
+      mk('ms_s_sr', 'Special Residential+ (5% Deposit Scheme)', 'Variable', '5% Deposit', 'First home buyers · No LMI under the scheme · Offset available', { oo: { pi: [[95, 6.69, 6.74]] } }, { scheme: true, offset: true }),
+      mk('ms_s_f2', 'Fixed 2 years (5% Deposit Scheme)', 'Fixed 2 yrs', '5% Deposit', 'First home buyers · No LMI under the scheme', { oo: { pi: [[95, 6.69, 8.46]] } }, { scheme: true, fixYrs: 2 }),
+      mk('ms_s_f3', 'Fixed 3 years (5% Deposit Scheme)', 'Fixed 3 yrs', '5% Deposit', 'First home buyers · No LMI under the scheme', { oo: { pi: [[95, 6.74, 8.27]] } }, { scheme: true, fixYrs: 3 })
     ];
   }
   seedLeads() {
@@ -887,30 +974,35 @@ class Component extends DCLogic {
     ];
   }
   defaultsF(price) {
-    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '',
+    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '', curBalance: '', curRepay: '', curYears: '', curRateType: 'Variable', repay: 'Principal & interest', firstHome: 'No', want: 'Lowest overall cost', apptDay: 'Weekday', apptTime: 'Morning', apptHow: 'Phone call',
       title: '', first: '', surname: '', dob: '', licNo: '', licState: '', licExp: '', email: '', address: '', living: '', addrTime: '', prevAddress: '', residency: '', marital: '', dependants: '', joint: '', partnerMobile: '',
       emp: 'Full-time', employer: '', jobTitle: '', jobTime: '', prevEmployer: '', abn: '', salary: '', otherIncome: '', savings: '', cards: '', loans: '', hecs: '', hecsAmt: '', otherProp: '' };
   }
   fresh() {
     const pk = this.props.brandPreset || 'BetterWayLoan';
     const listings = this.seedListings();
-    return { v: 3, audit: [
+    return { v: 4, audit: [
         { t: '20 Oct, 11:26:40 am', lead: 'Priya & Tom Nair', event: 'Declaration & credit check consent', detail: 'Both applicants · IP logged' },
         { t: '20 Oct, 11:21:05 am', lead: 'Priya & Tom Nair', event: 'Comparison displayed', detail: '5 products · comparison rate warning · not-whole-of-market notice' },
         { t: '20 Oct, 11:20:12 am', lead: 'Priya & Tom Nair', event: 'Credit Guide received', detail: 'v1.2 shown before any rates' },
         { t: '20 Oct, 11:18:47 am', lead: 'Priya & Tom Nair', event: 'SMS & contact consent', detail: 'Mobile verified 0433 210 978' }], liveConsents: {}, bid: {}, notify: [], dataMode: 'Sandbox (test data)', intSearch: '', connecting: null, apiKey: '', cgChecked: false, cgAccepted: false,
       view: 'buyer', step: 'landing', photo: 0, brand: { ...(this.presets()[pk] || this.presets()['BetterWayLoan']) }, preset: pk,
-      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270' },
+      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '' },
       agent: { name: 'Sarah Mitchell', agency: 'Example Realty' },
       listings, listingId: 'L1', source: 'Open-home QR', f: this.defaultsF(listings[0].price), finance: null, bp: 'Ordering…', reportKey: null, docs: {}, ocrBusy: false, bankDone: false,
-      consent: { a: false, b: false, c: false }, selProduct: 'p1', leads: this.seedLeads(), products: this.seedProducts(), log: [], brokerLeadId: 's2',
+      consent: { a: false, b: false, c: false }, selProduct: '', leads: this.seedLeads(), products: this.seedProducts(), log: [], brokerLeadId: 's2',
       offer: { productId: 'p1', rate: '5.69', note: 'Rate discount approved subject to valuation. I\'ll call to confirm next steps.' },
       crm: ['Rex'], partnerType: 'Real estate agent', share: { mobile: '', address: '' }, shareSent: false, site: '' };
   }
-  load() { try { const s = JSON.parse(localStorage.getItem('lg_demo_v1')); if (s && s.v === 3) { s.docs = {}; s.reportKey = null; return s; } } catch (e) {} return null; }
+  load() { try { const s = JSON.parse(localStorage.getItem('lg_demo_v1')); if (s && s.v === 4) { s.docs = {}; s.reportKey = null; return s; } } catch (e) {} return null; }
   standalone() { try { return window.self === window.top && matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
   appMode() { try { const q = new URLSearchParams(location.search); return q.get('app') === 'buyer' || !!q.get('p') || !!q.get('l') || this.standalone(); } catch (e) { return false; } }
   componentDidMount() {
+    // Loan-check QR: ?app=buyer&check=loan (compare my current loan) or &check=buy (rates for a purchase). Skips the property reports.
+    const ck = (() => { try { return new URLSearchParams(location.search).get('check') || ''; } catch (e) { return ''; } })();
+    if (!ck && this.state.loanCheck) this.setState({ loanCheck: false, step: 'landing' });
+    if (ck) this.setState(st => ({ loanCheck: true, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR',
+      step: st.loanCheck && st.step !== 'landing' ? st.step : 'mobile', f: st.loanCheck ? st.f : { ...st.f, price: '' } }));
     const lc = (() => { try { return new URLSearchParams(location.search).get('l') || ''; } catch (e) { return ''; } })();
     if (lc) this.svc('api.listing', lc).then(d => {
       if (!d || !d.code) return;
@@ -932,12 +1024,14 @@ class Component extends DCLogic {
         facts: (r.data && r.data.facts) || [{ k: 'Mobile', v: r.mobile }], docs: (r.docs || []).map(x => x.type + (x.deleted_at ? ' (deleted)' : '')) }));
       this.setState(s => ({ leads: [...mapped, ...s.leads.filter(l => !l.real)], brokerLeadId: mapped[0].id }));
     });
-    this.svc('api.getProducts').then(p => { if (Array.isArray(p) && p.length) { this._srvProducts = p; this.setState({ products: p }); } });
+    this.svc('api.getProducts').then(p => { if (Array.isArray(p) && p.some(x => x && x.r)) { this._srvProducts = p; this.setState({ products: p }); } });
     if (this.state.step === 'reports' && this.state.bp !== 'Ready') this.startBp();
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); this.installEvt = e; this.forceUpdate(); });
     if ('serviceWorker' in navigator && this.appMode()) navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-  componentDidUpdate(pp, ps) {
+  componentDidUpdate(pp) {
+    // the runtime passes only prevProps (support.js), so keep the previous state here
+    pp = pp || {}; const ps = this._ps || this.state; this._ps = this.state;
     if (ps.products !== this.state.products && this.state.products !== this._srvProducts) { clearTimeout(this._pt); this._pt = setTimeout(() => this.svc('api.saveProducts', this.state.products), 1200); }
     try { localStorage.setItem('lg_demo_v1', JSON.stringify({ ...this.state, docs: {} })); } catch (e) {}
     if (pp.brandPreset !== this.props.brandPreset && this.props.brandPreset) this.applyPreset(this.props.brandPreset);
@@ -976,7 +1070,7 @@ class Component extends DCLogic {
 
   num(s) { return Number(String(s || '').replace(/[^0-9.]/g, '')) || 0; }
   money(n) { return '$' + Math.round(n).toLocaleString('en-AU'); }
-  pmt(r, P) { const i = r / 100 / 12, n = 360; return i ? P * i / (1 - Math.pow(1 + i, -n)) : P / n; }
+  pmt(r, P, yrs, io) { const i = r / 100 / 12, n = Math.round((yrs || 30) * 12); if (io) return P * i; return i ? P * i / (1 - Math.pow(1 + i, -n)) : P / n; }
   now() { const d = new Date(); return d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
   log(svc, msg) { this.setState(s => ({ log: [{ t: this.now(), svc, msg }, ...s.log].slice(0, 40) })); }
   audit(lead, event, detail) { const t = new Date().toLocaleString('en-AU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }); this.setState(s => ({ audit: [{ t, lead, event, detail }, ...(s.audit || [])].slice(0, 200) })); }
@@ -1003,14 +1097,33 @@ class Component extends DCLogic {
     this.svc('reports.orderBuildingPest', L.id).then(() => { this.setState({ bp: 'Ready' }); this.log('sms.sendLink', 'Building & pest ready → SMS to buyer'); });
   }
   quote() {
-    const f = this.state.f, price = this.num(f.price), dep = this.num(f.deposit), inc = this.num(f.income);
-    const loan = Math.max(price - dep, 0), lvr = price ? loan / price * 100 : 0;
-    const load = (lvr > 90 ? 0.45 : lvr > 80 ? 0.25 : lvr > 70 ? 0.1 : 0) + (f.purpose === 'Investor' ? 0.25 : 0);
-    const rows = this.state.products.filter(p => p.show && !(f.purpose === 'Investor' && p.tmd === 'Owner-occupiers only')).map(p => {
-      const rate = this.num(p.base) + load, comp = this.num(p.comp) + load;
-      return { ...p, rate, comp, repayN: this.pmt(rate, loan) };
-    }).sort((a, b) => a.rate - b.rate);
-    return { price, dep, inc, loan, lvr, rows };
+    const s = this.state, f = s.f, refi = s.finance === 'Has a loan';
+    const price = this.num(f.price), dep = refi ? 0 : this.num(f.deposit), inc = this.num(f.income), bal = this.num(f.curBalance);
+    const loan = refi ? bal : Math.max(price - dep, 0), lvr = price ? loan / price * 100 : 0;
+    const inv = f.purpose === 'Investor', io = f.repay === 'Interest only';
+    const yrs = refi && this.num(f.curYears) ? Math.min(Math.max(Math.round(this.num(f.curYears)), 1), 30) : 30;
+    const scheme = !refi && !inv && !io && f.firstHome === 'Yes' && lvr > 80 && lvr <= 95;
+    const lv = Math.round(lvr) + '% LVR', rows = [], out = [];
+    s.products.filter(p => p.show).forEach(p => {
+      let rate, comp;
+      if (p.r) {
+        if (p.scheme && !scheme) return;
+        const t = ((p.r[inv ? 'inv' : 'oo'] || {})[io ? 'io' : 'pi'] || []).find(x => lvr <= x[0] + 1e-9);
+        if (!t) { out.push(p.name + (io ? ' (no interest-only at ' + lv + ')' : ' (not offered at ' + lv + ')')); return; }
+        if (p.min && loan < p.min) { out.push(p.name + ' (minimum loan ' + this.money(p.min) + ')'); return; }
+        // a rate edited in the broker portal moves every tier of that product by the same amount
+        rate = t[1] + (this.num(p.base) - (p.hl || this.num(p.base))); comp = t[2] + (this.num(p.comp) - (p.hlc || this.num(p.comp)));
+      } else {
+        if (inv && p.tmd === 'Owner-occupiers only') return;
+        const load = (lvr > 90 ? 0.45 : lvr > 80 ? 0.25 : lvr > 70 ? 0.1 : 0) + (inv ? 0.25 : 0);
+        rate = this.num(p.base) + load; comp = this.num(p.comp) + load;
+      }
+      rows.push({ ...p, rate, comp, repayN: this.pmt(rate, loan, yrs, io) });
+    });
+    rows.sort((a, b) => a.comp - b.comp || a.rate - b.rate);
+    const pick = f.want === 'Fixed rate' ? rows.filter(p => /^Fixed/.test(p.type)).sort((a, b) => a.rate - b.rate || (b.fixYrs || 0) - (a.fixYrs || 0))[0]
+      : f.want === 'Offset account' ? rows.find(p => p.offset) : rows[0];
+    return { price, dep, inc, bal, loan, lvr, rows, out, rec: pick || rows[0], prefMissed: !pick && rows.length > 0, refi, inv, io, yrs, scheme };
   }
 
   renderVals() {
@@ -1024,28 +1137,73 @@ class Component extends DCLogic {
     const field = (k, label, ph) => ({ label, value: f[k], ph: ph || '', onChange: on[k], bd: '#D6D1C9', bg: '#fff' });
 
     // steps
-    const steps = ['landing', 'mobile', 'otp', 'reports', 'credit_guide', 'quote', 'compare', 'pa_intro', 'pa_id', 'pa_you', 'pa_work', 'pa_money', 'pa_review', 'pa_done', 'sent'];
+    const steps = ['landing', 'mobile', 'otp', 'reports', 'credit_guide', 'quote', 'compare', 'pa_intro', 'pa_id', 'pa_you', 'pa_work', 'pa_money', 'pa_review', 'pa_done', 'sent', 'book', 'booked'];
     const st = {}; steps.forEach(x => st[x] = s.step === x);
-    const backMap = { mobile: 'landing', otp: 'mobile', credit_guide: 'reports', quote: 'reports', compare: 'quote', pa_intro: 'compare', pa_id: 'pa_intro', pa_you: 'pa_id', pa_work: 'pa_you', pa_money: 'pa_work', pa_review: 'pa_money', sent: 'compare' };
-    const stageLabel = { credit_guide: 'Credit Guide', mobile: 'Free reports', otp: 'Free reports', reports: 'Your reports', quote: 'Step 1 of 2 · Indicative rate', compare: 'Step 1 of 2 · Compare', pa_intro: 'Step 2 of 2 · Pre-approval', pa_id: 'Pre-approval · ID', pa_you: 'Pre-approval · About you', pa_work: 'Pre-approval · Income', pa_money: 'Pre-approval · Assets & debts', pa_review: 'Pre-approval · Review', pa_done: 'Submitted', sent: 'Rates sent' }[s.step] || '';
+    const backMap = { mobile: 'landing', otp: 'mobile', credit_guide: 'reports', quote: 'reports', compare: 'quote', pa_intro: 'compare', pa_id: 'pa_intro', pa_you: 'pa_id', pa_work: 'pa_you', pa_money: 'pa_work', pa_review: 'pa_money', sent: 'compare', book: 'compare', booked: 'compare' };
+    let stageLabel = { book: 'Book a time', booked: 'Appointment requested', credit_guide: 'Credit Guide', mobile: 'Free reports', otp: 'Free reports', reports: 'Your reports', quote: 'Step 1 of 2 · Indicative rate', compare: 'Step 1 of 2 · Compare', pa_intro: 'Step 2 of 2 · Pre-approval', pa_id: 'Pre-approval · ID', pa_you: 'Pre-approval · About you', pa_work: 'Pre-approval · Income', pa_money: 'Pre-approval · Assets & debts', pa_review: 'Pre-approval · Review', pa_done: 'Submitted', sent: 'Rates sent' }[s.step] || '';
+    if (s.loanCheck) { if (s.step === 'mobile' || s.step === 'otp') stageLabel = 'Loan check'; backMap.credit_guide = backMap.quote = null; }
     const prog = { pa_id: '20%', pa_you: '40%', pa_work: '60%', pa_money: '80%', pa_review: '95%' }[s.step];
 
-    // quote
-    const Q = this.quote(), best = Q.rows[0];
-    const sel = Q.rows.find(p => p.id === s.selProduct) || best;
-    const curRate = this.num(f.curRate);
-    const saving = best && curRate ? this.pmt(curRate, Q.loan) - best.repayN : 0;
+    // quote: preliminary match, savings and the facts the broker receives
+    const Q = this.quote(), rec = Q.rec, bn = b.name + (b.sub ? ' ' + b.sub : '');
+    const sel = Q.rows.find(p => p.id === s.selProduct) || rec;
+    const curRate = this.num(f.curRate), curPay = this.num(f.curRepay);
+    const curMin = Q.refi && curRate ? this.pmt(curRate, Q.loan, Q.yrs, Q.io) : 0;
+    const saving = Q.refi && rec && curRate ? curMin - rec.repayN : 0;
+    const nper = (r, P, A) => { const i = r / 100 / 12; return i && A > P * i ? -Math.log(1 - P * i / A) / Math.log(1 + i) : Infinity; };
+    const payA = curPay || curMin;
+    const sooner = Q.refi && rec && curRate && !Q.io && payA ? (nper(curRate, Q.loan, payA) - nper(rec.rate, Q.loan, payA)) / 12 : 0;
+    const halfYrs = x => { const h = Math.round(x * 2) / 2; return h + (h === 1 ? ' year' : ' years'); };
+    const isFixed = p => /^Fixed/.test(p.type);
+    const why = [];
+    if (rec) {
+      const kind = (Q.inv ? 'investment' : 'owner-occupied') + ' loan at ' + Math.round(Q.lvr) + '% LVR with ' + (Q.io ? 'interest-only' : 'principal and interest') + ' repayments';
+      why.push((f.want === 'Fixed rate' && isFixed(rec) ? 'Lowest fixed rate we found' : f.want === 'Offset account' && rec.offset ? 'Lowest-cost loan with an offset account we found' : 'Lowest comparison rate we found') + ' for an ' + kind + '.');
+      if (Q.prefMissed) why.push('None of these products offers ' + (f.want === 'Fixed rate' ? 'a fixed rate' : 'an offset account') + ' for your situation, so this is the lowest-cost option instead.');
+      if (rec.offset) why.push('Includes an offset account: money in it reduces the interest you pay.');
+      if (isFixed(rec)) why.push('Rate fixed for ' + halfYrs(rec.fixYrs || 0) + ', then it moves to a variable rate. The higher comparison rate reflects that.');
+      if (Q.scheme) why.push('Under the 5% Deposit Scheme you avoid lenders mortgage insurance, subject to the scheme\'s eligibility rules and property price caps.');
+      else if (Q.lvr > 80) why.push('Above 80% LVR, lenders mortgage insurance (LMI) usually applies and adds to the cost.');
+      if (Q.refi && f.curRateType === 'Fixed') why.push('You are on a fixed rate now, so break costs may apply if you switch early. ' + s.broker.firstName + ' checks this first.');
+      if (Q.refi && saving > 20) why.push('About ' + this.money(saving) + ' a month less than your current ' + curRate.toFixed(2) + '% on the same balance and term.');
+    }
+    const srcs = [...new Set(Q.rows.map(p => p.src).filter(Boolean))];
+    const disc = s.broker.name + ', ' + bn + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee')
+      + (s.broker.licenseeAbn ? ' (ABN ' + s.broker.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + s.broker.acl + '.';
+    const consentTxt = s.loanCheck ? 'By continuing you consent to ' + bn + ' contacting you about your home loan.'
+      : 'By continuing you consent to ' + sharer.agency + ' and ' + bn + ' contacting you about this property and your finance.';
+    const facts = [{ k: 'Loan check', v: (Q.refi ? 'Refinance' : 'Purchase') + (s.loanCheck ? ' · QR' : '') },
+      { k: Q.refi ? 'Property value' : 'Purchase price', v: this.money(Q.price) }]
+      .concat(Q.refi ? [{ k: 'Balance owing', v: this.money(Q.bal) }, { k: 'Current lender', v: f.curLender || 'not given' },
+        { k: 'Current rate', v: curRate ? curRate.toFixed(2) + '% · ' + (f.curRateType || 'Variable') : 'not given' },
+        { k: 'Current repayment', v: curPay ? this.money(curPay) + '/month' : 'not given' }, { k: 'Years left', v: f.curYears || 'not given' }]
+        : [{ k: 'Deposit', v: this.money(Q.dep) }, { k: 'Income', v: Q.inc ? this.money(Q.inc) : 'not given' }, { k: 'First home buyer', v: f.firstHome || 'not given' }])
+      .concat([{ k: 'Loan · LVR', v: this.money(Q.loan) + ' · ' + Q.lvr.toFixed(0) + '%' }, { k: 'Purpose · repayments', v: f.purpose + ' · ' + f.repay },
+        { k: 'Matters most', v: f.want },
+        { k: 'Preliminary match', v: rec ? rec.name + ', ' + rec.lender + ' · ' + rec.rate.toFixed(2) + '% (comp. ' + rec.comp.toFixed(2) + '%) · ' + this.money(rec.repayN) + '/month' : 'no product fits' }])
+      .concat(Q.refi && curRate ? [{ k: 'Est. saving', v: saving > 0 ? this.money(saving) + '/month' : 'none at published rates' }] : [])
+      .concat([{ k: 'Products considered', v: Q.rows.map(p => p.name + ' ' + p.rate.toFixed(2) + '%').join('; ') || 'none' }])
+      .concat(Q.out.length ? [{ k: 'Not offered', v: Q.out.join('; ') }] : []);
     const q = {
-      loanTxt: this.money(Q.loan), lvrTxt: Q.lvr.toFixed(0) + '%', invalid: !(Q.price > 0 && Q.dep > 0), op: (Q.price > 0 && Q.dep > 0) ? 1 : 0.4,
-      bestRate: best ? best.rate.toFixed(2) + '%' : '—', bestComp: best ? best.comp.toFixed(2) + '%' : '—', bestRepay: best ? this.money(best.repayN) : '—',
-      power: Q.inc ? this.money(Q.inc * 6.1) : 'add income', hasSaving: s.finance === 'Has a loan' && saving > 20, saving: this.money(saving), curRateTxt: curRate.toFixed(2) + '%',
-      selName: sel ? sel.name : '', count: Q.rows.length,
-      tmdNote: (f.purpose === 'Investor' && s.products.some(p => p.show && p.tmd === 'Owner-occupiers only')) ? 'Some products are hidden because you are outside their target market (owner-occupiers only).' : '',
-      rows: Q.rows.map(p => { const isSel = sel && p.id === sel.id; const wl = p.tag === 'White label';
-        return { name: p.name, lender: p.lender, type: p.type, tag: p.tag, rateTxt: p.rate.toFixed(2) + '%', compTxt: p.comp.toFixed(2) + '%', repay: this.money(p.repayN), featTxt: p.feat,
-          bd: isSel ? b.accent : '#E7E2DA', tagBg: wl ? b.accent : '#F1EEE9', tagFg: wl ? '#fff' : '#4B4B4B', onClick: () => this.setState({ selProduct: p.id }) }; })
+      title: Q.refi ? 'Check your current loan' : 'Get your indicative rate', priceLabel: Q.refi ? 'Property value (your best estimate)' : 'Purchase price',
+      purposeLabel: Q.refi ? 'The property is' : 'Buying to', repayQ: Q.refi ? 'How you repay it' : 'Repayments', isBuy: !Q.refi, showFirstHome: !Q.refi && !Q.inv,
+      loanTxt: this.money(Q.loan), lvrTxt: Q.lvr.toFixed(0) + '%', yrs: Q.yrs,
+      invalid: !(Q.price > 0 && (Q.refi ? Q.bal > 0 : Q.dep > 0)), op: (Q.price > 0 && (Q.refi ? Q.bal > 0 : Q.dep > 0)) ? 1 : 0.4,
+      heroKicker: rec ? 'Recommended for you' : 'No published product fits', recName: rec ? rec.name : 'Talk to ' + s.broker.firstName, recLender: rec ? rec.lender + ' · ' + rec.type : '',
+      bestRate: rec ? rec.rate.toFixed(2) + '%' : '—', bestComp: rec ? rec.comp.toFixed(2) + '%' : '—', bestRepay: rec ? this.money(rec.repayN) : '—', repayTxt: Q.io ? 'interest only' : '',
+      power: Q.inc ? this.money(Q.inc * 6.1) : 'add income',
+      hasSaving: Q.refi && saving > 20, saving: this.money(saving), savingYr: this.money(saving * 12), curRateTxt: curRate.toFixed(2) + '%',
+      noSaving: Q.refi && !!rec && curRate > 0 && saving <= 20, hasSooner: Q.refi && saving > 20 && isFinite(sooner) && sooner >= 0.5, sooner: halfYrs(sooner), payTxt: this.money(payA),
+      hasRec: !!rec, why: why.map(t => ({ t })), selName: sel ? sel.name : '', count: Q.rows.length,
+      hasOut: Q.out.length > 0, outTxt: Q.out.join(' · '),
+      marketNote: srcs.length ? 'We show ' + Q.rows.length + ' published MyState Bank products that fit your answers, sorted by comparison rate. ' + s.broker.firstName + ' works with more lenders on the ' + (s.broker.licensee || 'licensee') + ' panel and compares those when you talk.'
+        : 'We compare ' + Q.rows.length + ' products from the lenders on ' + s.broker.firstName + '\'s panel, sorted by comparison rate. “White label” products are ' + b.name + '-branded and may pay us a different commission.',
+      ratesNote: srcs.length ? 'Rates from ' + srcs.join('; ') + ', and can change at any time.' : 'Sample rates for demonstration.',
+      tmdNote: (Q.inv && s.products.some(p => p.show && p.tmd === 'Owner-occupiers only')) ? 'Some products are hidden because you are outside their target market (owner-occupiers only).' : '',
+      rows: Q.rows.map(p => { const isSel = sel && p.id === sel.id, isRec = rec && p.id === rec.id, hi = isRec || p.tag === 'White label';
+        return { name: p.name, lender: p.lender, type: p.type, tag: isRec ? 'Recommended' : p.tag, rateTxt: p.rate.toFixed(2) + '%', compTxt: p.comp.toFixed(2) + '%', repay: this.money(p.repayN), featTxt: p.feat,
+          bd: isSel ? b.accent : '#E7E2DA', tagBg: hi ? b.accent : '#F1EEE9', tagFg: hi ? '#fff' : '#4B4B4B', onClick: () => this.setState({ selProduct: p.id }) }; })
     };
-
     // reports
     const rep = [
       { key: 'core', name: 'Property report', source: 'CoreLogic RP Data · value, sales history, comparables', status: 'Ready' },
@@ -1138,7 +1296,7 @@ class Component extends DCLogic {
     const setP = (grp, k) => (e) => { const val = e.target.value; this.setState(st2 => ({ [grp]: { ...st2[grp], [k]: val } })); };
     const setSharer = (k) => (e) => { const val = e.target.value; this.setState(st2 => { const all = { ...(st2.partners || {}) }; all[st2.partnerType] = { ...sharer, ...(all[st2.partnerType] || {}), [k]: val }; return { partners: all }; }); };
     const peopleFields = [{ label: 'Your name', value: sharer.name, onChange: setSharer('name') }, { label: 'Business / office', value: sharer.agency, onChange: setSharer('agency') }]
-      .concat([['broker', 'name', 'Broker name'], ['broker', 'phone', 'Broker mobile'], ['broker', 'email', 'Broker email'], ['broker', 'acl', 'ACL number']].map(([g, k, l]) => ({ label: l, value: s[g][k], onChange: setP(g, k) })));
+      .concat([['broker', 'name', 'Broker name'], ['broker', 'phone', 'Broker mobile'], ['broker', 'email', 'Broker email'], ['broker', 'acl', 'ACL number'], ['broker', 'licensee', 'Licensee'], ['broker', 'crn', 'Credit representative number'], ['broker', 'bookingUrl', 'Booking link (https://, optional)']].map(([g, k, l]) => ({ label: l, value: s[g][k], onChange: setP(g, k) })));
     const crmList = P.ints;
     const crmRows = crmList.map(([n, kind]) => { const c = s.crm.includes(n); return { name: n, kind, label: c ? 'Connected' : 'Connect', bg: c ? '#2E7D4F' : '#fff', fg: c ? '#fff' : b.ink, bd: c ? '#2E7D4F' : b.ink,
       onClick: () => { if (c) { this.setState(st2 => ({ crm: st2.crm.filter(x => x !== n) })); return; } this.log('crm.connect', 'OAuth → ' + n + ' · scopes: listings, contacts, open_homes, documents'); this.svc('crm.connect', n).then(() => this.setState(st2 => ({ crm: [...st2.crm, n] }))); } }; });
@@ -1184,7 +1342,9 @@ class Component extends DCLogic {
       reportNames: ['Property report (CoreLogic)', 'Building & pest inspection', L.strata ? 'Strata report' : 'Title search', 'Contract of sale', P.extra],
       needList: [{ n: 1, t: 'Driver\'s licence (photo of front & back)' }, { n: 2, t: selfEmp ? 'Last 2 tax returns or notices of assessment' : 'Your 2 latest payslips' }, { n: 3, t: 'Savings & debts (or connect your bank)' }],
       ch: {
-        purpose: chip('purpose', ['Owner-occupier', 'Investor']), title: chip('title', ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr']),
+        purpose: chip('purpose', ['Owner-occupier', 'Investor']), firstHome: chip('firstHome', ['Yes', 'No']), repay: chip('repay', ['Principal & interest', 'Interest only']),
+        want: chip('want', ['Lowest overall cost', 'Offset account', 'Fixed rate']), curRateType: chip('curRateType', ['Variable', 'Fixed']),
+        apptDay: chip('apptDay', ['Weekday', 'Saturday']), apptTime: chip('apptTime', ['Morning', 'Afternoon', 'Evening']), apptHow: chip('apptHow', ['Phone call', 'Video call', 'In person']), title: chip('title', ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr']),
         emp: chip('emp', ['Full-time', 'Part-time', 'Casual', 'Contract', 'Self-employed']), jobTime: chip('jobTime', ['Under 1 year', '1–3 years', '3+ years']),
         source: stChip('source', P.sources), partnerType: stChip('partnerType', Object.keys(PR), (o) => this.setPartner(o))
       },
@@ -1193,6 +1353,11 @@ class Component extends DCLogic {
         dataModeBadge: { 'Sandbox (test data)': 'SANDBOX: CoreLogic test data, not for decisions.', "Partner's own CoreLogic": 'Property data © CoreLogic, via ' + sharer.agency + '\'s subscription.', 'Platform licence': 'Property data © CoreLogic (RP Data Pty Ltd t/a Cotality).' }[s.dataMode || 'Sandbox (test data)'],
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
+        headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
+        mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we text your reports?', mobileConsent: consentTxt,
+        otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
+        hasBookUrl: /^https:\/\//.test(s.broker.bookingUrl || ''), bookUrl: s.broker.bookingUrl || '', bookInvalid: !f.first.trim(), bookOp: f.first.trim() ? 1 : 0.4,
+        apptTxt: ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : ''),
         mobileInvalid: f.mobile.replace(/\D/g, '').length < 9, mobileOp: f.mobile.replace(/\D/g, '').length < 9 ? 0.4 : 1,
         otpInvalid: f.otp.replace(/\D/g, '').length !== 4, otpOp: f.otp.replace(/\D/g, '').length !== 4 ? 0.4 : 1,
         finArranged: s.finance === 'Pre-approved', hasLoan: s.finance === 'Has a loan', reportOpen: !!rk, ocrBusy: s.ocrBusy,
@@ -1204,7 +1369,7 @@ class Component extends DCLogic {
         consentMissing: !consentOk, consentOp: consentOk ? 1 : 0.4, hasOffer: !!offer, offer: offer || {}, tel: 'tel:' + s.broker.phone.replace(/\s/g, ''),
         notApp: !this.appMode(), mainPad: this.appMode() ? '0' : '32px 24px 48px',
         fw: this.appMode() ? '100%' : '390px', fh: this.appMode() ? '100dvh' : '812px', fb: this.appMode() ? '0' : '10px solid #1B1B1B', fr: this.appMode() ? '0' : '48px', fs: this.appMode() ? 'none' : '0 30px 60px -20px rgba(0,0,0,.35)',
-        top: this.appMode() ? '0px' : '40px', bot: (['landing', 'mobile', 'otp'].includes(s.step) ? 0 : 68) + 'px', showNav: !['landing', 'mobile', 'otp'].includes(s.step),
+        top: this.appMode() ? '0px' : '40px', bot: (s.loanCheck || ['landing', 'mobile', 'otp'].includes(s.step) ? 0 : 68) + 'px', showNav: !s.loanCheck && !['landing', 'mobile', 'otp'].includes(s.step),
         showInstall: !s.installDismissed && !this.standalone(),
         installHint: this.installEvt ? 'Opens full-screen like an app. No app store, nothing to download.' : 'Opens like an app. On iPhone: Share → Add to Home Screen.',
         crmName: s.crm[0] || 'your CRM', qr: qr(L.id), showLog: this.props.showDevLog ?? true, logEmpty: s.log.length === 0, shareSent: s.shareSent
@@ -1221,9 +1386,10 @@ class Component extends DCLogic {
       sendOtp: () => { this.log('sms.sendOtp', '→ ' + f.mobile + ' · 4-digit code'); this.svc('sms.sendOtp', f.mobile); this.go('otp'); },
       verifyOtp: () => {
         this.svc('sms.verifyOtp', 'otp', f.otp);
-        this.svc('api.startLead', { listingCode: L.code || null, listing: L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: 'By continuing you consent to ' + sharer.agency + ' and ' + b.name + ' ' + b.sub + ' contacting you about this property and your finance. Mobile ' + f.mobile + ' verified by SMS code.' }] });
+        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Mobile ' + f.mobile + ' verified by SMS code.' }] });
         this.log('sms.verifyOtp', 'verified ✓ · buyer token issued');
         this.setLC('sms'); this.audit('Demo buyer', 'SMS & contact consent', 'Mobile verified ' + f.mobile + ' · opt-out in every message');
+        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.go(s.cgAccepted ? 'quote' : 'credit_guide'); return; }
         this.log('corelogic.getPropertyReport', L.street + ', ' + L.suburb + ' → branded PDF generated');
         this.log('crm.writeLead', 'Contact ' + f.mobile + ' → ' + (s.crm[0] || 'CRM') + ' listing ' + L.id + ' (' + s.source + ')');
         this.log('sms.sendLink', 'Vault link with 5 reports → ' + f.mobile);
@@ -1235,7 +1401,17 @@ class Component extends DCLogic {
       cgToggle: () => this.setState(st2 => ({ cgChecked: !st2.cgChecked })),
       cgAccept: () => { this.setState({ cgAccepted: true }); this.setLC('cg'); this.setLC('privacy'); this.audit(f.first || 'Demo buyer', 'Credit Guide received', 'v1.2 shown before any rates · privacy collection notice accepted'); this.log('compliance.creditGuide', 'Credit Guide v1.2 acknowledged → audit trail'); this.go('quote'); },
       cgPdf: () => this.log('compliance.creditGuide', 'Full Credit Guide PDF opened'),
-      showRates: () => { this.go('compare'); this.upsertLive({ stage: 'Indicative rate', product: best && best.name, rate: best && best.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); },
+      showRates: () => { this.go('compare'); this.svc('api.update', { stage: 'indicative', data: { facts } }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); },
+      goBook: () => this.go('book'),
+      backToCompare: () => this.go('compare'),
+      requestAppt: () => {
+        const name = [f.first, f.surname].filter(Boolean).join(' '), when = f.apptHow + ' · ' + f.apptDay + ' ' + f.apptTime.toLowerCase();
+        this.svc('api.update', { stage: 'indicative', name, email: f.email, data: { facts: [{ k: 'Appointment requested', v: when }].concat(facts), appointment: { day: f.apptDay, time: f.apptTime, how: f.apptHow } } });
+        this.upsertLive({ name, stage: 'Appointment requested', product: rec && rec.name, rate: rec && rec.rate });
+        this.audit(name, 'Appointment requested', when + ' · preliminary match ' + (rec ? rec.name : 'none'));
+        this.log('broker.notify', 'Loan check and appointment request → ' + s.broker.email);
+        this.go('booked');
+      },
       emailRates: () => { this.go('sent'); this.log('sms.sendLink', 'Rate comparison → ' + f.mobile); },
       goPA: () => { this.go('pa_intro'); this.upsertLive({ product: sel && sel.name, rate: sel && sel.rate }); },
       goID: () => this.go('pa_id'),
