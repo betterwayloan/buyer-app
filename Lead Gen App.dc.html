@@ -327,6 +327,7 @@ a:hover{color:#E8730C}
               <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">{{ q.sumKicker }}</div>
               <div style="font-size:30px;font-weight:800;line-height:1.1">{{ q.sumHead }}</div>
               <div style="font-size:15px;color:#4B4B4B;line-height:1.45">{{ q.sumSub }}</div>
+              <sc-if value="{{ q.hasCaution }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.45;background:#FDF3E7;color:#7A4A00;border-radius:10px;padding:10px 12px">{{ q.cautionTxt }}</div></sc-if>
               <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
               <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ q.sumNote }}</div>
               <button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">{{ v.lcDetailsBtn }}</button>
@@ -1501,6 +1502,10 @@ class Component extends DCLogic {
         : 'No published loan fits your answers. ' + s.broker.firstName + ' can look at lenders beyond this list.',
       sumNote: 'A preliminary match from your answers, not advice yet. Before you apply, ' + s.broker.firstName + ' checks the loan is in your best interests and suits your needs.'
     });
+    // Caution cases (unaffordable, debt-to-income 6+, tax debt, SMSF): say why in the summary, not only in the details
+    const cautionWhy = !caution ? [] : [hasAff && leftM < 0 && 'the repayments look unaffordable on these figures', hasAff && dti >= 6 && 'your debts would be ' + dti.toFixed(1) + ' times your income',
+      atoCase && 'you have a tax debt, which some lenders will not accept', smsfCase && 'buying through your super fund needs an SMSF lender'].filter(Boolean);
+    Object.assign(q, { hasCaution: cautionWhy.length > 0, cautionTxt: cautionWhy.length ? 'A possible match only: ' + cautionWhy.join('; ') + '. ' + s.broker.firstName + ' will check which lenders can help before you go further.' : '' });
     // Health Score explained: each answer that cost points, how many, and a general next step (same points as the website)
     const HQ = { hReviewed: ['Last loan review', 'Rates and lender offers change. Comparing your loan every year or two keeps you on a sharper rate.'],
       hFixEnd: ['Fixed rate ending within 12 months', 'When a fixed rate ends the loan moves to the lender\'s revert rate, which can be higher. Compare a few months before it ends.'],
@@ -1805,7 +1810,7 @@ class Component extends DCLogic {
           + '<h1>Your home loan check</h1><div class="mut">' + e(when) + ' · ' + e(f.mobile) + '</div>'
           + '<div class="hero"><div class="mut">' + e(q.heroKicker) + '</div><div style="font-size:18px;font-weight:700">' + e(q.recName) + '</div><div class="mut">' + e(q.recLender) + '</div>'
           + '<div class="big">' + e(q.bestRate) + ' p.a.</div><div>Comparison rate ' + e(q.bestComp) + ' p.a. · ' + e(q.bestRepay) + '/month ' + e(q.repayTxt) + '</div></div>'
-          + '<h2>' + e(q.sumKicker) + '</h2><div style="font-size:22px;font-weight:800">' + e(q.sumHead) + '</div><div>' + e(q.sumSub) + '</div><p class="mut">' + e(q.sumNote) + '</p>'
+          + '<h2>' + e(q.sumKicker) + '</h2><div style="font-size:22px;font-weight:800">' + e(q.sumHead) + '</div><div>' + e(q.sumSub) + '</div>' + (q.hasCaution ? '<p style="background:#FDF3E7;color:#7A4A00;padding:8px 10px;border-radius:8px">' + e(q.cautionTxt) + '</p>' : '') + '<p class="mut">' + e(q.sumNote) + '</p>'
           + (q.hasScore ? sec('Your Loan Health Score', '<div>' + e(q.hScore) + '/100 · ' + e(q.hBand) + '</div>' + (q.hasLost ? '<table>' + q.hLost.map(h => '<tr><td><b>' + e(h.what) + '</b><br><span class="mut">' + e(h.tip) + '</span></td><td>' + e(h.ptsTxt) + '</td></tr>').join('') + '</table>' : '')) : '')
           + (q.hasSav ? sec('Your potential savings', '<div>' + e(q.savSub) + '</div><table>' + kv(q.savRows) + '</table><p class="mut">' + e(q.savNote) + '</p>') : '')
           + (q.hasWays ? sec('Ways to lower your monthly repayments', '<p class="mut">' + e(q.waysIntro) + '</p><table>' + q.ways.map(w => '<tr><td><b>' + e(w.title) + '</b><br><span class="mut">' + e(w.note) + '</span></td><td>' + e(w.payTxt) + '<br><span class="mut">' + e(w.chgTxt) + '</span></td></tr>').join('') + '</table>') : '')

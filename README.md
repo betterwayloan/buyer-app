@@ -29,7 +29,7 @@ This is the demo build. Integrations are simulated, and the demo data is saved i
 The shopper verifies their mobile, receives the Credit Guide, and answers the fewest questions that decide the result: property value, balance owing, current lender and rate, fixed or variable, monthly repayment and years left (both optional), how they repay, and what matters most. Then the website's own Loan Health Score questions, scored the same way (optional, one tap each). The app then:
 
 - matches their LVR, owner-occupied or investment use, and P&I or interest-only repayments against each product's published tier, and lists the products that don't fit along with the reason;
-- recommends one product (the lowest comparison rate, or the lowest-rate fixed or offset product if they asked for one), gives the reasons, and labels it preliminary pending the broker's best-interests check;
+- recommends one product (the lowest interest rate among the loans that fit and have every feature they asked for; equal rates go to the lower comparison rate), gives the reasons, and labels it preliminary pending the broker's best-interests check;
 - shows the monthly saving against their current rate, and how much sooner they'd be debt-free if they keep paying what they pay now;
 - sends every answer, the recommendation and the products considered to the broker's lead (`PATCH /api/app/leads/<ref>`, stage `indicative`, `data.facts`), then asks them to book an appointment. The platform emails the broker when the check completes, and emails and texts when an appointment is requested.
 
