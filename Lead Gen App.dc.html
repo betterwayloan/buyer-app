@@ -125,6 +125,10 @@ a:hover{color:#E8730C}
             </div>
             <button onClick="{{ sendOtp }}" disabled="{{ v.mobileInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.mobileOp }}">{{ v.sendBtn }}</button>
             <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
+            <sc-if value="{{ v.canSkipCode }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px;border:1.5px solid #D6D1C9;border-radius:12px;padding:12px">
+              <div style="font-size:14px;line-height:1.45">You can carry on without a code. You'll see the lenders' published rates now, and {{ broker.firstName }} can share any broker-only rates when he calls.</div>
+              <button onClick="{{ skipCode }}" style="height:48px;border:0;border-radius:12px;background:{{ b.ink }};color:#fff;font-size:16px;font-weight:700;cursor:pointer">Continue without a code</button>
+            </div></sc-if>
             <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.mobileConsent }} We never sell your details.</div>
           </div>
         </sc-if>
@@ -1860,6 +1864,7 @@ class Component extends DCLogic {
         headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
         mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we send your reports?', mobileConsent: consentTxt,
         sendBtn: s.codeBusy ? 'Sending…' : 'Email me a code', codeErr: s.codeErr || '', hasCodeErr: !!s.codeErr,
+        canSkipCode: !!s.codeSendFailed && !s.codeBusy && f.mobile.replace(/\D/g, '').length >= 9,
         otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
         hasBookUrl: /^https:\/\//.test(s.broker.bookingUrl || ''), bookUrl: s.broker.bookingUrl || '', bookInvalid: !f.first.trim(), bookOp: f.first.trim() ? 1 : 0.4,
         apptTxt: ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : ''),
@@ -1894,12 +1899,23 @@ class Component extends DCLogic {
         this.setState({ codeBusy: true, codeErr: '' });
         this.svc('api.verifyStart', f.email.trim()).then(r => {
           this.setState({ codeBusy: false });
-          if (r && r.ok) { this.setF('otp', ''); this.log('email.code', '→ ' + f.email.trim() + ' · 6-digit code'); this.go('otp'); }
-          else this.setState({ codeErr: (r && r.error) || 'We could not send the email just now. Please try again in a minute.' });
+          if (r && r.ok) { this.setState({ codeSendFailed: false }); this.setF('otp', ''); this.log('email.code', '→ ' + f.email.trim() + ' · 6-digit code'); this.go('otp'); }
+          else this.setState({ codeErr: (r && r.error) || 'We could not send the email just now. Please try again in a minute.', codeSendFailed: !r || !/valid email/i.test(r.error || '') });
         });
       },
       resendCode: () => { this.setState({ codeBusy: true, codeErr: '' }); this.svc('api.verifyStart', f.email.trim()).then(r => { this.setState({ codeBusy: false, codeErr: r && r.ok ? 'A new code is on its way.' : ((r && r.error) || 'We could not send the email just now.') }); this.setF('otp', ''); }); },
       changeEmail: () => { this.setState({ codeErr: '' }); this.go('mobile'); },
+      // Email could not be sent: carry on unverified. The server gives an unverified lead the published lenders only,
+      // so the broker-only rates stay locked; the broker sees the lead and can share them on the call.
+      skipCode: () => {
+        this.setState({ codeErr: '', codeSendFailed: false });
+        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' NOT verified (the code email could not be sent); mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts());
+        this.log('email.verify', 'skipped: code email could not be sent · published rates only');
+        this.setLC('sms'); this.audit(f.first || 'Buyer', 'Contact consent (email not verified)', 'Code email could not be sent · published rates only');
+        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.go(s.cgAccepted ? 'quote' : 'credit_guide'); return; }
+        this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Reports sent', time: 'Just now' });
+        this.go('reports'); this.startBp();
+      },
       verifyOtp: () => {
         this.setState({ codeBusy: true, codeErr: '' });
         this.svc('api.verifyCheck', f.email.trim(), f.otp.replace(/\D/g, '')).then(r => {
