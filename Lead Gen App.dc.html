@@ -228,6 +228,29 @@ a:hover{color:#E8730C}
             </div>
                 <input inputmode="numeric" placeholder="Monthly repayment $ (optional)" value="{{ f.curRepay }}" onChange="{{ on.curRepay }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
                 <input inputmode="numeric" placeholder="Years left on the loan (optional)" value="{{ f.curYears }}" onChange="{{ on.curYears }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px">
+                <div style="font-size:15px;font-weight:700;margin-top:6px">Quick loan health check</div>
+                <div style="font-size:13px;color:#6B6B6B;margin-top:-6px">Optional, one tap each: the same Loan Health Score as on our website.</div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">When did you last review your loan?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hReviewed }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <sc-if value="{{ v.fixedNow }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Does your fixed rate end within 12 months?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFixEnd }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div></sc-if>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Do you use an offset or redraw?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hOffset }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Paying monthly or annual account fees?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFees }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Other debts (cards, car or personal loans)?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hDebts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Could you cope if rates rose 1%?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hCope }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Happy with your lender?</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hHappy }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+            </div>
               </div>
             </sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.repayQ }}</span>
@@ -258,6 +281,7 @@ a:hover{color:#E8730C}
               <sc-if value="{{ q.hasSooner }}" hint-placeholder-val="{{ false }}"><div style="margin-top:8px;font-size:14px;opacity:.9">Keep paying {{ q.payTxt }} a month and you could be debt-free about {{ q.sooner }} sooner.</div></sc-if>
               <sc-if value="{{ q.noSaving }}" hint-placeholder-val="{{ false }}"><div style="margin-top:10px;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45">Your current rate already looks competitive against these published rates. {{ broker.firstName }} can still compare other lenders and ask yours for a better deal.</div></sc-if>
             </div>
+            <sc-if value="{{ q.hasScore }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:13px;color:#6B6B6B;font-weight:600">Your Loan Health Score</div><div style="font-size:15px;font-weight:700">{{ q.hBand }}</div></div><div style="font-size:30px;font-weight:800">{{ q.hScore }}<span style="font-size:15px;font-weight:600;color:#6B6B6B">/100</span></div></div></sc-if>
             <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}">
             <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:15px;font-weight:700">Why this loan</div>
@@ -974,7 +998,7 @@ class Component extends DCLogic {
     ];
   }
   defaultsF(price) {
-    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '', curBalance: '', curRepay: '', curYears: '', curRateType: 'Variable', repay: 'Principal & interest', firstHome: 'No', want: 'Lowest overall cost', apptDay: 'Weekday', apptTime: 'Morning', apptHow: 'Phone call',
+    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '', curBalance: '', curRepay: '', curYears: '', curRateType: 'Variable', repay: 'Principal & interest', firstHome: 'No', want: 'Lowest overall cost', apptDay: 'Weekday', apptTime: 'Morning', apptHow: 'Phone call', hReviewed: '', hFixEnd: '', hOffset: '', hFees: '', hDebts: '', hCope: '', hHappy: '',
       title: '', first: '', surname: '', dob: '', licNo: '', licState: '', licExp: '', email: '', address: '', living: '', addrTime: '', prevAddress: '', residency: '', marital: '', dependants: '', joint: '', partnerMobile: '',
       emp: 'Full-time', employer: '', jobTitle: '', jobTime: '', prevEmployer: '', abn: '', salary: '', otherIncome: '', savings: '', cards: '', loans: '', hecs: '', hecsAmt: '', otherProp: '' };
   }
@@ -1121,9 +1145,10 @@ class Component extends DCLogic {
       rows.push({ ...p, rate, comp, repayN: this.pmt(rate, loan, yrs, io) });
     });
     rows.sort((a, b) => a.comp - b.comp || a.rate - b.rate);
+    const offsetPref = f.want === 'Offset account' || (refi && f.hOffset === 'Yes' && f.want !== 'Fixed rate');
     const pick = f.want === 'Fixed rate' ? rows.filter(p => /^Fixed/.test(p.type)).sort((a, b) => a.rate - b.rate || (b.fixYrs || 0) - (a.fixYrs || 0))[0]
-      : f.want === 'Offset account' ? rows.find(p => p.offset) : rows[0];
-    return { price, dep, inc, bal, loan, lvr, rows, out, rec: pick || rows[0], prefMissed: !pick && rows.length > 0, refi, inv, io, yrs, scheme };
+      : offsetPref ? rows.find(p => p.offset) : rows[0];
+    return { price, dep, inc, bal, loan, lvr, rows, out, rec: pick || rows[0], prefMissed: !pick && rows.length > 0, offsetPref, refi, inv, io, yrs, scheme };
   }
 
   renderVals() {
@@ -1158,15 +1183,24 @@ class Component extends DCLogic {
     const why = [];
     if (rec) {
       const kind = (Q.inv ? 'investment' : 'owner-occupied') + ' loan at ' + Math.round(Q.lvr) + '% LVR with ' + (Q.io ? 'interest-only' : 'principal and interest') + ' repayments';
-      why.push((f.want === 'Fixed rate' && isFixed(rec) ? 'Lowest fixed rate we found' : f.want === 'Offset account' && rec.offset ? 'Lowest-cost loan with an offset account we found' : 'Lowest comparison rate we found') + ' for an ' + kind + '.');
+      why.push((f.want === 'Fixed rate' && isFixed(rec) ? 'Lowest fixed rate we found' : Q.offsetPref && rec.offset ? 'Lowest-cost loan with an offset account we found' : 'Lowest comparison rate we found') + ' for an ' + kind + '.');
       if (Q.prefMissed) why.push('None of these products offers ' + (f.want === 'Fixed rate' ? 'a fixed rate' : 'an offset account') + ' for your situation, so this is the lowest-cost option instead.');
-      if (rec.offset) why.push('Includes an offset account: money in it reduces the interest you pay.');
+      if (rec.offset) why.push(Q.refi && f.hOffset === 'Yes' ? 'You use an offset now, so this keeps one: money in it reduces the interest you pay.' : 'Includes an offset account: money in it reduces the interest you pay.');
       if (isFixed(rec)) why.push('Rate fixed for ' + halfYrs(rec.fixYrs || 0) + ', then it moves to a variable rate. The higher comparison rate reflects that.');
       if (Q.scheme) why.push('Under the 5% Deposit Scheme you avoid lenders mortgage insurance, subject to the scheme\'s eligibility rules and property price caps.');
       else if (Q.lvr > 80) why.push('Above 80% LVR, lenders mortgage insurance (LMI) usually applies and adds to the cost.');
       if (Q.refi && f.curRateType === 'Fixed') why.push('You are on a fixed rate now, so break costs may apply if you switch early. ' + s.broker.firstName + ' checks this first.');
+      if (Q.refi && f.curRateType === 'Fixed' && f.hFixEnd === 'Yes') why.push('Your fixed rate ends within 12 months, so this is a good time to compare.');
+      if (f.hCope === 'Tight' || f.hCope === 'No') why.push('If rates rose 1%, this loan would be about ' + this.money(this.pmt(rec.rate + 1, Q.loan, Q.yrs, Q.io)) + ' a month. ' + s.broker.firstName + ' checks it fits your budget.');
+      if (f.hFees === 'Yes') why.push('You pay account fees now. ' + s.broker.firstName + ' compares the total cost, fees included.');
       if (Q.refi && saving > 20) why.push('About ' + this.money(saving) + ' a month less than your current ' + curRate.toFixed(2) + '% on the same balance and term.');
     }
+    // Loan Health Score: the website's own questions and points (health.js), so both give the same score
+    const HS = { hReviewed: { 'Under 2 years': 15, '2–5 years': 7, '5+ years or never': 0 }, hFixEnd: { No: 10, Yes: 3 }, hOffset: { Yes: 15, Rarely: 7, No: 0 },
+      hFees: { No: 10, Yes: 3 }, hDebts: { No: 15, Some: 8, Several: 0 }, hCope: { Easily: 15, Tight: 7, No: 0 }, hHappy: { Yes: 10, Meh: 5, No: 0 } };
+    const hKeys = Object.keys(HS).filter(k => k !== 'hFixEnd' || f.curRateType === 'Fixed');
+    const hScore = Q.refi && hKeys.every(k => f[k]) ? (curRate ? 10 : 0) + (f.curRateType === 'Fixed' ? 0 : 10) + hKeys.reduce((t, k) => t + (HS[k][f[k]] || 0), 0) : null;
+    const hBand = hScore == null ? '' : hScore >= 80 ? 'Healthy' : hScore >= 55 ? 'Room to improve' : 'Needs attention';
     const srcs = [...new Set(Q.rows.map(p => p.src).filter(Boolean))];
     const disc = s.broker.name + ', ' + bn + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee')
       + (s.broker.licenseeAbn ? ' (ABN ' + s.broker.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + s.broker.acl + '.';
@@ -1181,6 +1215,9 @@ class Component extends DCLogic {
       .concat([{ k: 'Loan · LVR', v: this.money(Q.loan) + ' · ' + Q.lvr.toFixed(0) + '%' }, { k: 'Purpose · repayments', v: f.purpose + ' · ' + f.repay },
         { k: 'Matters most', v: f.want },
         { k: 'Preliminary match', v: rec ? rec.name + ', ' + rec.lender + ' · ' + rec.rate.toFixed(2) + '% (comp. ' + rec.comp.toFixed(2) + '%) · ' + this.money(rec.repayN) + '/month' : 'no product fits' }])
+      .concat(Q.refi && hKeys.some(k => f[k]) ? [{ k: 'Loan Health Score', v: hScore == null ? 'partly answered' : hScore + '/100 · ' + hBand },
+        { k: 'Health answers', v: 'Reviewed ' + (f.hReviewed || '—') + (f.curRateType === 'Fixed' ? ' · Fixed ends <12 months ' + (f.hFixEnd || '—') : '') + ' · Offset/redraw ' + (f.hOffset || '—') + ' · Fees ' + (f.hFees || '—')
+          + ' · Other debts ' + (f.hDebts || '—') + ' · Cope with +1% ' + (f.hCope || '—') + ' · Happy with lender ' + (f.hHappy || '—') }] : [])
       .concat(Q.refi && curRate ? [{ k: 'Est. saving', v: saving > 0 ? this.money(saving) + '/month' : 'none at published rates' }] : [])
       .concat([{ k: 'Products considered', v: Q.rows.map(p => p.name + ' ' + p.rate.toFixed(2) + '%').join('; ') || 'none' }])
       .concat(Q.out.length ? [{ k: 'Not offered', v: Q.out.join('; ') }] : []);
@@ -1194,7 +1231,7 @@ class Component extends DCLogic {
       power: Q.inc ? this.money(Q.inc * 6.1) : 'add income',
       hasSaving: Q.refi && saving > 20, saving: this.money(saving), savingYr: this.money(saving * 12), curRateTxt: curRate.toFixed(2) + '%',
       noSaving: Q.refi && !!rec && curRate > 0 && saving <= 20, hasSooner: Q.refi && saving > 20 && isFinite(sooner) && sooner >= 0.5, sooner: halfYrs(sooner), payTxt: this.money(payA),
-      hasRec: !!rec, why: why.map(t => ({ t })), selName: sel ? sel.name : '', count: Q.rows.length,
+      hasRec: !!rec, why: why.map(t => ({ t })), hasScore: hScore != null, hScore: hScore == null ? '' : String(hScore), hBand, selName: sel ? sel.name : '', count: Q.rows.length,
       hasOut: Q.out.length > 0, outTxt: Q.out.join(' · '),
       marketNote: srcs.length ? 'We show ' + Q.rows.length + ' published MyState Bank products that fit your answers, sorted by comparison rate. ' + s.broker.firstName + ' works with more lenders on the ' + (s.broker.licensee || 'licensee') + ' panel and compares those when you talk.'
         : 'We compare ' + Q.rows.length + ' products from the lenders on ' + s.broker.firstName + '\'s panel, sorted by comparison rate. “White label” products are ' + b.name + '-branded and may pay us a different commission.',
@@ -1344,7 +1381,9 @@ class Component extends DCLogic {
       ch: {
         purpose: chip('purpose', ['Owner-occupier', 'Investor']), firstHome: chip('firstHome', ['Yes', 'No']), repay: chip('repay', ['Principal & interest', 'Interest only']),
         want: chip('want', ['Lowest overall cost', 'Offset account', 'Fixed rate']), curRateType: chip('curRateType', ['Variable', 'Fixed']),
-        apptDay: chip('apptDay', ['Weekday', 'Saturday']), apptTime: chip('apptTime', ['Morning', 'Afternoon', 'Evening']), apptHow: chip('apptHow', ['Phone call', 'Video call', 'In person']), title: chip('title', ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr']),
+        apptDay: chip('apptDay', ['Weekday', 'Saturday']), apptTime: chip('apptTime', ['Morning', 'Afternoon', 'Evening']), apptHow: chip('apptHow', ['Phone call', 'Video call', 'In person']),
+        hReviewed: chip('hReviewed', ['Under 2 years', '2–5 years', '5+ years or never']), hFixEnd: chip('hFixEnd', ['No', 'Yes']), hOffset: chip('hOffset', ['Yes', 'Rarely', 'No']),
+        hFees: chip('hFees', ['No', 'Yes']), hDebts: chip('hDebts', ['No', 'Some', 'Several']), hCope: chip('hCope', ['Easily', 'Tight', 'No']), hHappy: chip('hHappy', ['Yes', 'Meh', 'No']), title: chip('title', ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr']),
         emp: chip('emp', ['Full-time', 'Part-time', 'Casual', 'Contract', 'Self-employed']), jobTime: chip('jobTime', ['Under 1 year', '1–3 years', '3+ years']),
         source: stChip('source', P.sources), partnerType: stChip('partnerType', Object.keys(PR), (o) => this.setPartner(o))
       },
@@ -1353,6 +1392,7 @@ class Component extends DCLogic {
         dataModeBadge: { 'Sandbox (test data)': 'SANDBOX: CoreLogic test data, not for decisions.', "Partner's own CoreLogic": 'Property data © CoreLogic, via ' + sharer.agency + '\'s subscription.', 'Platform licence': 'Property data © CoreLogic (RP Data Pty Ltd t/a Cotality).' }[s.dataMode || 'Sandbox (test data)'],
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
+        fixedNow: f.curRateType === 'Fixed',
         headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
         mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we text your reports?', mobileConsent: consentTxt,
         otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
