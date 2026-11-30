@@ -1466,6 +1466,19 @@ class Component extends DCLogic {
     // Loan check result summary (top of the result): the saving, or the repayment, then the book button. The rest
     // of the result is folded behind "See the full details" (s.lcDetails).
     const sumSave = Q.refi && !!rec && curRate > rec.rate;
+    // Switching costs and break-even (savings box): only fees the lender file states as amounts (upfrontKnown);
+    // everything else is listed as still to confirm. Break-even uses the interest saving less any yearly package fee.
+    const F0 = (rec && rec.features) || {}, upK = typeof F0.upfrontKnown === 'number' ? F0.upfrontKnown : null;
+    const netSaveM = sumSave ? Q.bal * (curRate - rec.rate) / 1200 - (F0.annualFee || 0) / 12 : 0;
+    const beM = sumSave && upK != null && netSaveM > 0 ? Math.max(1, Math.ceil(upK / netSaveM)) : null;
+    const stillToConfirm = [F0.upfront && /application/i.test(F0.upfront) ? 'valuation (price on application)' : null, 'government registration and settlement charges',
+      'any discharge fee on your current loan', f.curRateType === 'Fixed' ? 'any break cost on your fixed rate (ask ' + (lenderName || 'your lender') + ')' : null].filter(Boolean);
+    if (sumSave) {
+      q.savRows = q.savRows.concat([{ k: 'Switching costs on file', v: upK != null ? this.money(upK) + ' (' + (F0.upfrontKnownWhat || 'upfront fees') + ')' : 'Not on ' + rec.lender + '\'s rate sheet: ' + s.broker.firstName + ' confirms them' }])
+        .concat(beM ? [{ k: 'Break-even', v: 'About ' + beM + (beM === 1 ? ' month' : ' months') + ' of savings' + (F0.annualFee ? ', after the $' + F0.annualFee + ' yearly package fee' : '') }]
+          : upK != null && netSaveM <= 0 ? [{ k: 'Break-even', v: 'The saving does not cover the yearly fee' }] : []);
+      q.savNote = 'Estimates on your balance of ' + this.money(Q.bal) + '. Switching costs still to confirm: ' + stillToConfirm.join(', ') + '. ' + s.broker.firstName + ' confirms the full cost before you decide.';
+    }
     Object.assign(q, {
       sumKicker: sumSave ? 'Your potential saving' : (Q.refi && rec && curRate > 0) ? 'Your rate already compares well' : rec ? 'Your repayments' : 'Your next step',
       sumHead: sumSave ? q.savHead : (Q.refi && rec && curRate > 0) ? 'No saving at these rates' : rec ? this.money(rec.repayN) + ' a month' : 'Talk to ' + s.broker.firstName,
