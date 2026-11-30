@@ -1321,7 +1321,7 @@ class Component extends DCLogic {
     // lower comparison rate. When only fixed loans were asked for, the lowest comparison rate, which counts the revert.
     const full = rows.filter(p => p.match.every(m => m.v === true));
     if (rateType === 'Fixed') full.sort(byComp);
-    const rec = full[0] || rows.slice().sort((a, b) => b.score - a.score || a.rate - b.rate || a.comp - b.comp)[0];
+    const rec = full[0] || rows.slice().sort((a, b) => b.score - a.score || (rateType === 'Fixed' ? byComp(a, b) : byRate(a, b)))[0];
     // Three picks from the loans that fit: best variable and best fixed (with every feature asked for where one exists,
     // otherwise the best that fits, its missing features named), and the cheapest over 5 years among all that fit
     const firstOf = (list, by) => list.filter(p => p.match.every(m => m.v === true)).sort(by)[0] || list.slice().sort(by)[0];
