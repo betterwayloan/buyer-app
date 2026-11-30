@@ -37,3 +37,10 @@ Public rates only: the products are MyState Bank's published rate sheet (effecti
 
 Before go-live, set the broker's **credit representative number** (and optionally a booking link) in the dashboard's broker settings. The disclosure line reads it from there.
 
+The result also shows the remaining term against the new loan term (the shopper can choose 25 to 40 years), a
+"Your potential savings" box (interest saved a month and a year, repayments now against new, interest left to pay
+on each, years sooner) and "Ways to lower your monthly repayments": switch rate, reset the term, roll in other
+debts, interest only, use the offset, each with its new monthly amount, the change and its trade-off.
+
+Lenders come from the platform's catalogue (`betterwayloan-platform/lenders/*.json`, one file per lender); the
+products built into this file are only the fallback when the platform cannot be reached.

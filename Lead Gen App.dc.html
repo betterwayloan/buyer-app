@@ -260,6 +260,7 @@ a:hover{color:#E8730C}
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.repayQ }}</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.repay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.termQ }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ q.termChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Loan features you want (tap any)</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.wants }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
@@ -318,9 +319,18 @@ a:hover{color:#E8730C}
             <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">Your potential savings</div>
               <div style="font-size:30px;font-weight:800;line-height:1.1">{{ q.savHead }}</div>
+              <div style="font-size:18px;font-weight:700;color:{{ b.accent }}">{{ q.savYear }}</div>
               <div style="font-size:14px;color:#5B5B5B;line-height:1.45">{{ q.savSub }}</div>
               <sc-for list="{{ q.savRows }}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0;border-bottom:1px solid #F1EEE9"><span style="color:#5B5B5B">{{ r.k }}</span><strong style="text-align:right">{{ r.v }}</strong></div></sc-for>
               <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ q.savNote }}</div>
+            </div>
+            </sc-if>
+            <sc-if value="{{ q.hasWays }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #E7E2DA;border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:15px;font-weight:700">Ways to lower your monthly repayments</div>
+              <div style="font-size:13px;color:#6B6B6B;line-height:1.45">{{ q.waysIntro }}</div>
+              <sc-for list="{{ q.ways }}" as="w" hint-placeholder-count="4"><div style="border-radius:12px;background:{{ w.bg }};border:1px solid {{ w.bd }};padding:12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><strong style="font-size:15px">{{ w.title }}</strong><strong style="font-size:17px;white-space:nowrap">{{ w.payTxt }}</strong></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4"><span style="color:#5B5B5B">{{ w.note }}</span><span style="font-weight:700;color:{{ w.chgCol }};white-space:nowrap">{{ w.chgTxt }}</span></div></div></sc-for>
+              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Lower repayments can mean more interest over the life of the loan. {{ broker.firstName }} works out which mix suits you before anything changes.</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasAff }}" hint-placeholder-val="{{ false }}">
@@ -1059,7 +1069,7 @@ class Component extends DCLogic {
     ];
   }
   defaultsF(price) {
-    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '', curBalance: '', curRepay: '', curYears: '', curRateType: 'Variable', repay: 'Principal & interest', firstHome: 'No', wants: [], lcSuburb: '', debts: [], curRepayType: 'Principal & interest', apptDay: 'Weekday', apptTime: 'Morning', apptHow: 'Phone call', hReviewed: '', hFixEnd: '', hOffset: '', hFees: '', hDebts: '', hCope: '', hHappy: '', lcReason: '', curLenderPick: '', salary2: '', emp2: 'Full-time', lcLiving: '', lcOffset: '', lcSuper: '', lcOtherPropVal: '', lcShares: '', lcVehicles: '',
+    return { mobile: '', otp: '', price: this.money(price), deposit: '', income: '', purpose: 'Owner-occupier', curLender: '', curRate: '', curBalance: '', curRepay: '', curYears: '', curRateType: 'Variable', repay: 'Principal & interest', firstHome: 'No', wants: [], lcSuburb: '', newTerm: '', debts: [], curRepayType: 'Principal & interest', apptDay: 'Weekday', apptTime: 'Morning', apptHow: 'Phone call', hReviewed: '', hFixEnd: '', hOffset: '', hFees: '', hDebts: '', hCope: '', hHappy: '', lcReason: '', curLenderPick: '', salary2: '', emp2: 'Full-time', lcLiving: '', lcOffset: '', lcSuper: '', lcOtherPropVal: '', lcShares: '', lcVehicles: '',
       lcOtherLoanBal: '', lcOtherLoanPay: '', lcPersBal: '', lcBnpl: '', lcAto: '', lcAtoPay: '', lcOtherDebt: '',
       title: '', first: '', surname: '', dob: '', licNo: '', licState: '', licExp: '', email: '', address: '', living: '', addrTime: '', prevAddress: '', residency: '', marital: '', dependants: '', joint: '', partnerMobile: '',
       emp: 'Full-time', employer: '', jobTitle: '', jobTime: '', prevEmployer: '', abn: '', salary: '', otherIncome: '', savings: '', cards: '', loans: '', hecs: '', hecsAmt: '', otherProp: '' };
@@ -1193,7 +1203,8 @@ class Component extends DCLogic {
     const inc = s.loanCheck ? this.num(f.salary) + this.num(f.otherIncome) + (f.joint === 'With partner / co-buyer' ? this.num(f.salary2) : 0) : this.num(f.income);
     const loan = refi ? bal : Math.max(price - dep, 0), lvr = price ? loan / price * 100 : 0;
     const inv = f.purpose === 'Investor', io = f.repay === 'Interest only';
-    const yrs = refi && this.num(f.curYears) ? Math.min(Math.max(Math.round(this.num(f.curYears)), 1), 30) : 30;
+    const curYrs = refi && this.num(f.curYears) ? Math.min(Math.max(Math.round(this.num(f.curYears)), 1), 40) : 30;
+    const yrs = this.num(f.newTerm) ? Math.min(Math.max(Math.round(this.num(f.newTerm)), 1), 40) : (refi ? curYrs : 30);
     const scheme = !refi && !inv && !io && f.firstHome === 'Yes' && lvr > 80 && lvr <= 95;
     const lv = Math.round(lvr) + '% LVR', rows = [], out = [];
     // Every lender the platform serves: all of them once the shopper has enquired, the public ones before. The built-in
@@ -1206,6 +1217,9 @@ class Component extends DCLogic {
         const t = ((p.r[inv ? 'inv' : 'oo'] || {})[io ? 'io' : 'pi'] || []).find(x => lvr <= x[0] + 1e-9);
         if (!t) { out.push(p.name + (io ? ' (no interest-only at ' + lv + ')' : ' (not offered at ' + lv + ')')); return; }
         if (p.min && loan < p.min) { out.push(p.name + ' (minimum loan ' + this.money(p.min) + ')'); return; }
+        if (p.max && loan > p.max) { out.push(p.name + ' (maximum loan ' + this.money(p.max) + ')'); return; }
+        const maxT = +(((p.features || {}).term || '').match(/(\d+) years/) || [])[1];
+        if (maxT ? yrs > maxT : yrs > 30) { out.push(p.name + (maxT ? ' (maximum term ' + maxT + ' years)' : ' (no term over 30 years on its rate sheet)')); return; }
         // a rate edited in the broker portal moves every tier of that product by the same amount
         rate = t[1] + (this.num(p.base) - (p.hl || this.num(p.base))); comp = t[2] + (this.num(p.comp) - (p.hlc || this.num(p.comp)));
       } else {
@@ -1226,7 +1240,7 @@ class Component extends DCLogic {
     rows.forEach(p => { p.match = wants.map(w => ({ w, v: has(p, w) })); p.score = p.match.reduce((t, m) => t + (m.v === true ? 1 : m.v == null ? 0.5 : 0), 0); });
     const full = rows.filter(p => p.match.every(m => m.v === true));
     const rec = full[0] || rows.slice().sort((a, b) => b.score - a.score || a.rate - b.rate || a.comp - b.comp)[0];
-    return { price, dep, inc, bal, loan, lvr, rows, out, rec, wants, implicitOffset, fullMatch: full.length > 0, refi, inv, io, yrs, scheme };
+    return { price, dep, inc, bal, loan, lvr, rows, out, rec, wants, implicitOffset, fullMatch: full.length > 0, refi, inv, io, yrs, curYrs, scheme };
   }
 
   renderVals() {
@@ -1255,7 +1269,7 @@ class Component extends DCLogic {
     const sel = Q.rows.find(p => p.id === s.selProduct) || rec;
     const curRate = this.num(f.curRate), curPay = this.num(f.curRepay);
     const curIO = f.curRepayType === 'Interest only';
-    const curMin = Q.refi && curRate ? this.pmt(curRate, Q.loan, Q.yrs, curIO) : 0;
+    const curMin = Q.refi && curRate ? this.pmt(curRate, Q.loan, Q.curYrs, curIO) : 0;
     const saving = Q.refi && rec && curRate ? curMin - rec.repayN : 0;
     const nper = (r, P, A) => { const i = r / 100 / 12; return i && A > P * i ? -Math.log(1 - P * i / A) / Math.log(1 + i) : Infinity; };
     const payA = curPay || curMin;
@@ -1295,6 +1309,33 @@ class Component extends DCLogic {
     const lenderName = f.curLenderPick === 'Other' ? f.curLender : (f.curLenderPick || f.curLender);
     const atoCase = f.lcReason === 'ATO / tax debt' || n('lcAto') > 0, seCase = f.lcReason === 'Self-employed loan' || f.emp === 'Self-employed' || (joint && f.emp2 === 'Self-employed');
     const smsfCase = f.lcReason === 'SMSF', caution = hasAff && (leftM < 0 || dti >= 6) || atoCase || smsfCase;
+    // Ways to lower the monthly repayment: each option's new monthly amount, the change, and its trade-off
+    const tierRate = (p, lvrX, io) => { const t = (((p.r || {})[Q.inv ? 'inv' : 'oo'] || {})[io ? 'io' : 'pi'] || []).find(x => lvrX <= x[0] + 1e-9); return t ? t[1] + (this.num(p.base) - (p.hl || this.num(p.base))) : null; };
+    const debtBal = Q.refi ? DV.lcPersBal + DV.cardOwing + DV.lcOtherDebt : 0;
+    const debtPayM = Q.refi ? DV.loans + DV.cardOwing * 0.03 + DV.lcOtherDebtPay : 0;   // card minimums taken as about 3% of the balance
+    const ways = [];
+    if (Q.refi && rec && curRate > 0 && payA > 0) {
+      const chg = (before, after) => ({ chgTxt: (before - after >= 0 ? '−' : '+') + this.money(Math.abs(before - after)) + ' a month', chgCol: before - after >= 0 ? '#1F7A4A' : '#B3261E' });
+      const w1 = this.pmt(rec.rate, Q.bal, Q.curYrs);
+      ways.push({ title: 'Switch to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%', payTxt: this.money(w1), note: 'Same balance, same ' + Q.curYrs + ' years left.', ...chg(payA, w1), v: payA - w1 });
+      const T2 = Math.max(30, Q.curYrs);
+      if (Q.curYrs < 30) { const w2 = this.pmt(rec.rate, Q.bal, 30);
+        ways.push({ title: '…and reset the term to 30 years', payTxt: this.money(w2), note: 'About ' + this.money(w2 * 360 - w1 * Q.curYrs * 12) + ' more interest in total than keeping ' + Q.curYrs + ' years.', ...chg(payA, w2), v: payA - w2 }); }
+      const recMaxT = +(((rec.features || {}).term || '').match(/(\d+) years/) || [])[1];
+      if (recMaxT >= 40 && Q.curYrs < 40) { const w2b = this.pmt(rec.rate, Q.bal, 40);
+        ways.push({ title: '…or stretch it to 40 years', payTxt: this.money(w2b), note: 'The lowest repayment on this loan, but about ' + this.money(w2b * 480 - w1 * Q.curYrs * 12) + ' more interest in total than keeping ' + Q.curYrs + ' years.', ...chg(payA, w2b), v: payA - w2b }); }
+      if (debtBal > 0) { const bal3 = Q.bal + debtBal, lvr3 = Q.price ? bal3 / Q.price * 100 : 0, r3 = tierRate(rec, lvr3, false);
+        if (r3) { const w3 = this.pmt(r3, bal3, T2);
+          ways.push({ title: '…and roll in your car, personal and card debts', payTxt: this.money(w3), note: 'Replaces about ' + this.money(debtPayM) + ' a month of other repayments. Spread over ' + T2 + ' years they cost more interest unless you pay them off faster.' + (lvr3 > 80 ? ' Takes your LVR to ' + lvr3.toFixed(0) + '%: LMI may apply.' : ''), ...chg(payA + debtPayM, w3), v: payA + debtPayM - w3 }); } }
+      const rIO = tierRate(rec, Q.lvr, true);
+      if (rIO) { const w4 = Q.bal * rIO / 1200;
+        ways.push({ title: 'Interest only for up to 5 years', payTxt: this.money(w4), note: 'At ' + rIO.toFixed(2) + '%. The balance does not go down, and repayments rise when it ends.', ...chg(payA, w4), v: payA - w4 }); }
+      const off = (rec.features || {}).offset === true ? n('lcOffset') + n('savings') : 0;
+      if (off > 0) { const i5 = Math.min(off, Q.bal) * rec.rate / 1200;
+        ways.push({ title: 'Keep ' + this.money(off) + ' of savings in the offset', payTxt: this.money(i5) + ' less interest', note: 'Your repayment stays the same, but more of it pays off the loan, so it finishes sooner.', chgTxt: '−' + this.money(i5) + ' interest', chgCol: '#1F7A4A', v: -Infinity }); }
+      const top = ways.filter(w => isFinite(w.v) && w.v > 0).sort((a, b) => b.v - a.v)[0];   // the biggest drop in monthly outgoings
+      if (top) top.best = true, top.title = top.title + ' · biggest drop';
+    }
     const why = [];
     if (rec && smsfCase) why.push('These are not SMSF loans: buying through your super fund needs an SMSF lender. ' + s.broker.firstName + ' arranges those separately.');
     if (rec && atoCase) why.push('With a tax debt, mainstream lenders such as MyState often decline or want it cleared first. ' + s.broker.firstName + ' works with lenders that can refinance around it.');
@@ -1314,7 +1355,7 @@ class Component extends DCLogic {
       if (Q.refi && f.curRateType === 'Fixed' && f.hFixEnd === 'Yes') why.push('Your fixed rate ends within 12 months, so this is a good time to compare.');
       if (f.hCope === 'Tight' || f.hCope === 'No') why.push('If rates rose 1%, this loan would be about ' + this.money(this.pmt(rec.rate + 1, Q.loan, Q.yrs, Q.io)) + ' a month. ' + s.broker.firstName + ' checks it fits your budget.');
       if (f.hFees === 'Yes') why.push('You pay account fees now. ' + s.broker.firstName + ' compares the total cost, fees included.');
-      if (Q.refi && saving > 20) why.push('About ' + this.money(saving) + ' a month less than your current ' + curRate.toFixed(2) + '% on the same balance and term.');
+      if (Q.refi && saving > 20) why.push('About ' + this.money(saving) + ' a month less than you pay at ' + curRate.toFixed(2) + '%' + (Q.yrs === Q.curYrs ? ', on the same balance and term.' : ', with the new ' + Q.yrs + '-year term.'));
     }
     // Loan Health Score: the website's own questions and points (health.js), so both give the same score
     const HS = { hReviewed: { 'Under 2 years': 15, '2–5 years': 7, '5+ years or never': 0 }, hFixEnd: { No: 10, Yes: 3 }, hOffset: { Yes: 15, Rarely: 7, No: 0 },
@@ -1369,19 +1410,25 @@ class Component extends DCLogic {
         { k: 'Other debt repayments', v: this.money(commitM) + '/mo' }, { k: 'This loan at ' + assessR.toFixed(2) + '%', v: this.money(testPay) + '/mo' }, { k: 'Left over', v: this.money(leftM) + '/mo' },
         { k: 'Debt to income', v: dti.toFixed(1) + ' times' }, { k: 'You own · you owe', v: this.money(ownN) + ' · ' + this.money(oweN) }]
         .concat(Q.refi ? [] : [{ k: 'Borrowing power (about)', v: this.money(maxLoan) }]), recName: rec ? rec.name : 'Talk to ' + s.broker.firstName, recLender: rec ? rec.lender + ' · ' + rec.type : '',
-      bestRate: rec ? rec.rate.toFixed(2) + '%' : '—', bestComp: rec ? rec.comp.toFixed(2) + '%' : '—', bestRepay: rec ? this.money(rec.repayN) : '—', repayTxt: Q.io ? 'interest only' : '',
+      bestRate: rec ? rec.rate.toFixed(2) + '%' : '—', bestComp: rec ? rec.comp.toFixed(2) + '%' : '—', bestRepay: rec ? this.money(rec.repayN) : '—', repayTxt: (Q.io ? 'interest only, ' : '') + 'over ' + Q.yrs + ' years',
       power: s.loanCheck && rec ? this.money(maxLoan) : Q.inc ? this.money(Q.inc * 6.1) : 'add income',
       hasSaving: Q.refi && saving > 20, saving: this.money(saving), savingYr: this.money(saving * 12), curRateTxt: curRate.toFixed(2) + '%',
       noSaving: Q.refi && !!rec && curRate > 0 && saving <= 20, hasSooner: Q.refi && saving > 20 && isFinite(sooner) && sooner >= 0.5, sooner: halfYrs(sooner), payTxt: this.money(payA),
+      termQ: Q.refi ? 'New loan term' : 'Loan term',
+      termChips: [['', Q.refi ? 'Same as now (' + Q.curYrs + ' yrs)' : '30 years']].concat((Q.refi ? ['25', '30', '35', '40'] : ['25', '35', '40']).filter(v => !(Q.refi && +v === Q.curYrs)).map(v => [v, v + ' years']))
+        .map(([v, l]) => { const sel = (f.newTerm || '') === v; return { label: l, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => this.setF('newTerm', v) }; }),
+      savYear: !(Q.refi && rec && curRate > rec.rate) ? '' : this.money(Q.bal * (curRate - rec.rate) / 100) + ' a year less interest',
+      hasWays: Q.refi && !!rec && curRate > 0 && ways.length > 0, ways: ways.map(w => ({ ...w, bg: w.best ? b.tint : '#FAF9F6', bd: w.best ? b.accent : '#EEEBE6' })),
+      waysIntro: 'You pay ' + this.money(payA) + ' a month now' + (debtPayM > 0 ? ', plus about ' + this.money(debtPayM) + ' on cards and other loans' : '') + '. Each option shows the new monthly amount and the change.',
       hasSav: Q.refi && !!rec && curRate > 0,
-      savHead: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? this.money(Q.bal * (curRate - rec.rate) / 100) + ' a year' : 'No saving at these rates',
+      savHead: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? this.money(Q.bal * (curRate - rec.rate) / 1200) + ' a month' : 'No saving at these rates',
       savSub: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? 'Less interest by moving from ' + (lenderName || 'your lender') + ' at ' + curRate.toFixed(2) + '% to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%.'
         : 'Your ' + curRate.toFixed(2) + '% already beats these rates. ' + s.broker.firstName + ' can still compare other lenders and ask yours for a better deal.',
-      savRows: !(Q.refi && rec && curRate > rec.rate) ? [] : [{ k: 'Interest saved each month', v: this.money(Q.bal * (curRate - rec.rate) / 1200) },
-        { k: 'Repayments now', v: this.money(payA) + ' a month (' + (curPay ? 'yours' : 'estimated') + ', ' + (curIO ? 'interest only' : 'P&I') + ')' },
-        { k: 'Repayments on the new loan', v: this.money(rec.repayN) + ' a month (' + (Q.io ? 'interest only' : 'P&I') + ')' }]
+      savRows: !(Q.refi && rec && curRate > rec.rate) ? [] : [{ k: 'Less interest', v: this.money(Q.bal * (curRate - rec.rate) / 1200) + ' a month · ' + this.money(Q.bal * (curRate - rec.rate) / 100) + ' a year' },
+        { k: 'Repayments', v: this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')' },
+        { k: 'Loan term', v: 'Now ' + Q.curYrs + ' years left · new loan ' + Q.yrs + ' years' }]
+        .concat(!curIO && !Q.io ? [{ k: 'Interest left to pay', v: 'Now ' + this.money(Math.max(0, this.pmt(curRate, Q.bal, Q.curYrs) * Q.curYrs * 12 - Q.bal)) + ' · new ' + this.money(Math.max(0, rec.repayN * Q.yrs * 12 - Q.bal)) }] : [])
         .concat(rec.features && rec.features.annualFee ? [{ k: 'Year one, after the $' + rec.features.annualFee + ' package fee', v: this.money(Q.bal * (curRate - rec.rate) / 100 - rec.features.annualFee) }] : [])
-        .concat(!curIO && !Q.io ? [{ k: 'Interest saved over ' + Q.yrs + ' years', v: this.money(Math.max(0, (this.pmt(curRate, Q.bal, Q.yrs) - this.pmt(rec.rate, Q.bal, Q.yrs)) * Q.yrs * 12)) }] : [])
         .concat(isFinite(sooner) && sooner >= 0.5 ? [{ k: 'Keep paying ' + this.money(payA) + ' a month', v: 'Debt-free about ' + halfYrs(sooner) + ' sooner' }] : []),
       savNote: 'Estimates on your balance of ' + this.money(Q.bal) + '. Not included: any fees or break costs on your current loan, and the new loan\'s upfront fees.',
       addDebt: Object.keys(DT).map(t => ({ label: '+ ' + t, onClick: () => this.setState(st2 => ({ f: { ...st2.f, debts: (st2.f.debts || []).concat([{ type: t, lender: '', amt: '', pay: '' }]) } })) })),
@@ -1518,11 +1565,12 @@ class Component extends DCLogic {
     const moneyChips = [{ label: 'Own other property?', opts: chip('otherProp', ['No', 'Yes']) }, { label: 'HECS / HELP debt?', opts: chip('hecs', ['No', 'Yes']) }];
 
     const fn = s.broker.firstName, ask = 'Ask ' + fn, yn = v => v === true ? '✓ Included' : v === false ? '✗ Not offered' : ask;
-    const featOf = p => { const F = p.features || {}; return [['Offset account', yn(F.offset)], ['Redraw', yn(F.redraw)], ['Split loan', yn(F.split)],
+    const featOf = p => { const F = p.features || {}; return [['Offset account', yn(F.offset)], ['Redraw', yn(F.redraw) + (F.redraw === true && F.redrawMin ? ' (minimum $' + F.redrawMin + ')' : '')], ['Split loan', yn(F.split)],
       ['Extra repayments', F.extra || ask], ['Interest only', F.io || ask], ['Annual fee', F.annualFee == null ? ask : F.annualFee ? '$' + F.annualFee + ' a year (package)' : 'None'],
       ['Upfront fees', F.upfront || ask], ['Discharge fee', F.discharge || ask], ['Maximum term', F.term || ask], ['Maximum LVR', F.lvr || ask], ['Repayments', F.frequency || ask]]
       .concat(F.after ? [['After the fixed period', F.after]] : []).concat(F.breakCosts ? [['Paying it off early', F.breakCosts]] : [])
-      .concat(F.rateLock ? [['Rate lock', F.rateLock]] : []).concat([['Credit provider', F.credit || p.lender]]); };
+      .concat(F.rateLock ? [['Rate lock', F.rateLock]] : []).concat(F.maxLoan ? [['Maximum loan', F.maxLoan]] : []).concat(F.otherFees ? [['Other fees', F.otherFees]] : [])
+      .concat([['Credit provider', F.credit || p.lender]]); };
     const matchTxt = p => (p.match || []).map(m => m.w + (m.v === true ? ' ✓' : m.v === false ? ' ✗' : ' ?')).join(' · ');
     Object.assign(q, { featTitle: rec ? 'What ' + rec.name + ' includes' : '', featRows: rec ? featOf(rec).map(r => ({ k: r[0], v: r[1] })) : [],
       hasWants: !!rec && Q.wants.length > 0, wantsTxt: rec ? 'Your features: ' + matchTxt(rec) + (Q.wants.length && !Q.fullMatch ? ' (? = ask ' + fn + ')' : '') : '' });
@@ -1533,7 +1581,7 @@ class Component extends DCLogic {
     const sections = [
       { h: 'Contact', rows: [R('Name', nm), R('Mobile', f.mobile + ' (verified by SMS code)'), R('Email', f.email), R('Came from', s.loanCheck ? 'Loan check QR' : s.source), R('What brings them in', f.lcReason)] },
       Q.refi ? { h: 'Current loan', rows: [R('Lender', lenderName), R('Balance owing', M(Q.bal)), R('Rate', curRate ? curRate.toFixed(2) + '% · ' + f.curRateType : ''),
-          R('Repayment', curPay ? M(curPay) + ' a month' : (curRate ? 'not given (about ' + M(curMin) + ' a month at that rate)' : '')), R('Years left', f.curYears),
+          R('Repayment', curPay ? M(curPay) + ' a month' : (curRate ? 'not given (about ' + M(curMin) + ' a month at that rate)' : '')), R('Years left', f.curYears ? f.curYears + ' years' : 'not given (30 assumed)'), R('New loan term', Q.yrs + ' years'),
           R('Repays now', f.curRepayType), R('New loan repayments', f.repay), R('Property value', M(Q.price)), R('LVR', Q.lvr.toFixed(0) + '%'), R('Suburb or postcode', f.lcSuburb), R('Purpose', f.purpose)] }
         : { h: 'Purchase', rows: [R('Price', M(Q.price)), R('Deposit', M(Q.dep)), R('Loan', M(Q.loan)), R('LVR', Q.lvr.toFixed(0) + '%'), R('First home buyer', f.firstHome),
           R('Purpose', f.purpose), R('Repayment type', f.repay), R('Suburb or postcode', f.lcSuburb)] }]
@@ -1558,6 +1606,7 @@ class Component extends DCLogic {
           .concat(Q.refi && curRate ? [R('Saving vs current', saving > 0 ? M(saving) + ' a month (' + M(saving * 12) + ' a year)' : 'none at these rates')] : [])
           .concat(Q.wants.length ? [R('Features asked for', matchTxt(rec))] : []).concat([R('Why', why.join(' '))]).concat(featOf(rec).map(r => R(r[0], r[1].replace(/^✓ |^✗ /, '')))) }])
       .concat(q.hasSav ? [{ h: 'Potential savings', rows: [R('Interest saved', q.savHead), R('In short', q.savSub)].concat(q.savRows.map(r => R(r.k, r.v))).concat([R('Note', q.savNote)]) }] : [])
+      .concat(q.hasWays ? [{ h: 'Ways to lower their monthly repayments', rows: [R('Now', q.waysIntro)].concat(ways.map(w => R(w.title, w.payTxt + ' (' + w.chgTxt + '). ' + w.note))) }] : [])
       .concat([{ h: 'How the match was chosen', rows: [R('Rule', 'Lowest interest rate among loans with every feature asked for that suit the LVR, purpose and repayments; equal rates go to the lower comparison rate.'), R('Lenders compared', [...new Set(Q.rows.map(p => p.lender))].join(', ') + ' (' + Q.rows.length + ' loans fit)')] }])
       .concat([{ h: 'Other loans that fit', rows: Q.rows.filter(p => p !== rec).slice(0, 6).map(p => R(p.name + ' · ' + p.lender, p.rate.toFixed(2) + '% · comparison ' + p.comp.toFixed(2) + '% · ' + M(p.repayN) + ' a month' + (Q.wants.length ? ' · ' + matchTxt(p) : ''))) }])
       .concat(Q.out.length ? [{ h: 'Not offered for their situation', rows: Q.out.map(o => R('Product', o)) }] : [])
