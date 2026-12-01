@@ -428,6 +428,7 @@ a:hover{color:#E8730C}
             <sc-if value="{{ v.lcNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button></sc-if>
             <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ saveCopy }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Save a copy of my results</button></sc-if>
             <sc-if value="{{ v.hasCopyMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#7A4A00;background:#FDF3E7;border-radius:10px;padding:10px 12px">{{ v.lcCopyMsg }}</div></sc-if>
+            <sc-if value="{{ v.hasEmailed }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#24553A;background:#EAF4EC;border-radius:10px;padding:10px 12px">We've emailed a copy of these results to {{ v.lcEmailedTo }}.</div></sc-if>
           </div>
         </sc-if>
 
@@ -1804,7 +1805,24 @@ class Component extends DCLogic {
       leftOut: Q.left || [], notOffered: Q.out, reasons: why, savings: q.hasSav ? { head: q.savHead, rows: q.savRows } : null, affordability: hasAff ? { verdict: q.affTxt, rows: q.affRows } : null,
       conflicts: 'Lenders on file: ' + [...new Set(Q.allRows.map(p => p.lender))].join(', ') + '. Includes the LJ Hooker Home Loans own-branded range (SCCU 5 Star). Ranking uses interest rate (comparison rate when only fixed loans were asked for) and, for the third pick, the 5-year cost; lender brand and commission are not inputs.',
       sources: srcs, shownAs: q.heroKicker };
-    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } })); this.go('compare'); this.svc('api.update', { stage: 'indicative', data: { facts, sections, decision } }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
+    // The results email: the platform emails the buyer a copy of these results (only to the address confirmed with the
+    // code), built from these plain text fields; the platform adds the comparison rate warning itself.
+    const resultsOut = () => ({
+      v: 1, first: f.first || '', loanTxt: q.loanTxt, yrs: q.yrs,
+      heroKicker: q.heroKicker, recName: q.recName, recLender: q.recLender, bestRate: q.bestRate, bestComp: q.bestComp, bestRepay: q.bestRepay, repayTxt: q.repayTxt,
+      sumKicker: q.sumKicker, sumHead: q.sumHead, sumSub: q.sumSub, caution: q.hasCaution ? q.cautionTxt : '', sumNote: q.sumNote,
+      score: q.hasScore ? q.hScore + '/100 · ' + q.hBand : '',
+      savSub: q.hasSav ? q.savSub : '', savRows: q.hasSav ? (q.savRows || []).map(r => [r.k, r.v]) : [], savNote: q.hasSav ? q.savNote : '',
+      affTxt: q.hasAff ? q.affTxt : '',
+      picks: q.hasPicks ? (q.picks || []).map(k => ({ label: k.label, name: k.name, lender: k.lender, fix: k.fixTxt, rate: k.rateTxt, comp: k.compTxt, repay: k.repay, cost: k.cost5 })) : [],
+      split: q.hasSplit ? q.splitTxt : '', lmi: q.hasLmi ? q.lmiTxt : '',
+      why: q.hasRec ? (q.why || []).map(w => w.t) : [],
+      rows: (q.rows || []).slice(0, 12).map(r => ({ name: r.name, lender: r.lender, type: r.type, rate: r.rateTxt, comp: r.compTxt, repay: r.repay })),
+      out: q.hasOut ? q.outTxt : '', left: q.hasLeft ? q.leftTxt : '',
+      marketNote: q.marketNote, tmdNote: q.tmdNote, ratesNote: q.ratesNote, disclosure: disc,
+      brokerFirst: s.broker.firstName, brokerPhone: s.broker.phone
+    });
+    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } })); this.go('compare'); this.setState({ lcEmailedTo: '' }); this.svc('api.update', { stage: 'indicative', data: { facts, sections, decision, results: resultsOut() } }).then(r => { if (r && r.resultsEmailedTo) this.setState({ lcEmailedTo: r.resultsEmailedTo }); }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
     return {
       b, L, f, on, q, s: st, rv, reports, finOpts, idTiles, incomeTiles, idFields, workFields, moneyFields, youChips, moneyChips, review, consents, timeline,
       agent: sharer, broker: s.broker, p: { ...P, hasKicker: !!P.kicker, isAgent: s.partnerType === 'Real estate agent' },
@@ -1849,7 +1867,7 @@ class Component extends DCLogic {
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck, lenderOther: f.curLenderPick === 'Other',
         askFix: f.rateType === 'Fixed' || f.rateType === 'Show me both', askSplit: (Array.isArray(f.wants) ? f.wants : []).includes('Split loan'),
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
-        lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg,
+        lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo,
         // Collection notices for steps 2 and 3: approved by the owner (director) on 1 Dec 2026; he advises any changes
         lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', credit representative of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         lcPriv3: 'Why we ask: lenders count everything you own and owe. ' + s.broker.firstName + ' uses these details only for your loan enquiry. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can ask to see, correct or delete them at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
