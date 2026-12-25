@@ -25,6 +25,7 @@
     config: () => quiet(call('GET', '/config?p=' + encodeURIComponent(partner))),
     getProducts: () => quiet(call('GET', '/config?p=' + encodeURIComponent(partner))).then(c => (c && c.products) || []),
     startLead: (lead) => quiet(call('POST', '/leads', Object.assign({ partner }, lead))).then(r => { if (r && r.ref) ls('bwl_lead_ref', r.ref); return r; }),
+    alerts: (on, text) => api.ref() ? quiet(call('POST', '/leads/' + api.ref() + '/alerts', { on: !!on, text })) : Promise.resolve(null),
     update: (patch) => api.ref() ? quiet(call('PATCH', '/leads/' + api.ref(), patch)) : Promise.resolve(null),
     upload: (file, type) => (api.ref() && file) ? shrink(file).then(data => quiet(call('POST', '/leads/' + api.ref() + '/docs', { type, filename: file.name, mime: data.slice(5, data.indexOf(';')), data }))) : Promise.resolve(null),
     login: (email, password) => quiet(call('POST', '/login', { email, password })).then(r => { if (r && r.token) ls('bwl_token', r.token); return r; }),
