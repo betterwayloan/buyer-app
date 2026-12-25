@@ -11,6 +11,8 @@
   "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react-18.3.1.production.min.js",
   "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom-18.3.1.production.min.js" });</script>
 <script src="./support.js"></script>
+<!-- Other languages (Arabic, Vietnamese, Chinese, Hindi): swaps the English text as the app draws it. See i18n.js. -->
+<script src="./i18n.js"></script>
 <script>
 // Keyboard users: links that act as buttons (role="button") work with Enter and Space, like real buttons.
 document.addEventListener('keydown', function (e) {
@@ -82,6 +84,7 @@ a:hover{color:#E8730C}
               <div style="font-size:12px;color:#595959;font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ v.stageLabel }}</div>
               <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.headTitle }}</div>
             </div>
+            <sc-if value="{{ v.hasLangs }}" hint-placeholder-val="{{ false }}"><select data-no-tr aria-label="Language" value="{{ v.curLang }}" onChange="{{ langPick }}" style="height:32px;max-width:112px;border:1px solid #E2DED8;border-radius:16px;background:#fff;color:#2B2B2B;font-size:13px;font-weight:600;padding:0 8px;cursor:pointer"><sc-for list="{{ v.langChips }}" as="c" hint-placeholder-count="5"><option value="{{ c.code }}" lang="{{ c.code }}">{{ c.label }}</option></sc-for></select></sc-if>
             <div style="display:flex;gap:2px"><span style="width:4px;height:14px;background:{{ b.bar1 }}"></span><span style="width:4px;height:14px;background:{{ b.bar2 }}"></span><span style="width:4px;height:14px;background:{{ b.bar3 }}"></span></div>
           </div>
           <sc-if value="{{ v.showProgress }}" hint-placeholder-val="{{ false }}">
@@ -219,6 +222,8 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.credit_guide }}" hint-placeholder-val="{{ false }}">
           <div style="padding:20px 18px;display:flex;flex-direction:column;gap:14px">
             <div>
+              <sc-if value="{{ v.hasLangs }}" hint-placeholder-val="{{ true }}"><div data-no-tr role="group" aria-label="Language" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px"><sc-for list="{{ v.langChips }}" as="c" hint-placeholder-count="5"><button aria-pressed="{{ c.pressed }}" lang="{{ c.code }}" onClick="{{ c.onClick }}" style="height:36px;padding:0 12px;border-radius:18px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></sc-if>
+              <sc-if value="{{ v.langNote }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;line-height:1.5;color:#4B4B4B;background:#fff;border:1px solid #E7E2DA;border-radius:12px;padding:10px 12px;margin-bottom:12px"><div>Legal notices on these screens (the Credit Guide, privacy notices, consents and the comparison rate warning) stay in English. For help reading them, call TIS National on 131 450 and ask for an interpreter to call Aneis on 0404 501 542.</div><div style="margin-top:4px">This translation was made by computer. If anything is unclear, ask Aneis.</div></div></sc-if>
               <sc-if value="{{ v.lcIntroOnCg }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
                 <div style="font-size:22px;font-weight:800;line-height:1.2">{{ v.introHead }}</div>
                 <div style="font-size:14px;color:#4B4B4B">About 3 minutes. Free, and no credit check. You see your first result before we ask for any contact details. You get:</div>
@@ -1454,6 +1459,9 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, b = s.brand, f = s.f, L = this.listing();
     const LC_ALERTS_TXT = 'Email me if rates move enough to save me money (at most once a week; every email has a link to stop).';
+    // Language buttons (i18n.js does the translating; the app itself stays in English)
+    const I18N = window.BWL_I18N, curLang = (I18N && I18N.lang) || 'en';
+    const langChips = I18N ? I18N.langs.map(l => { const sel = curLang === l.code; return { label: l.name, code: l.code, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => { I18N.set(l.code); this.setState({ langTick: Date.now() }); } }; }) : [];
     const PR = this.profiles(), P = PR[s.partnerType] || PR['Real estate agent'];
     const pov = (s.partners || {})[s.partnerType] || {};
     const sharer = { name: pov.name ?? P.who, agency: pov.agency ?? P.org };
@@ -1973,6 +1981,7 @@ class Component extends DCLogic {
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck,
+        hasLangs: !!s.loanCheck && langChips.length > 0, langChips, curLang, langNote: !!s.loanCheck && curLang !== 'en',
         lcIntroOnCg: !!s.loanCheck && !s.lcPreviewed, lcIntroOnMobile: !!s.loanCheck && !s.lcPreviewed, lcPvBox: !!s.loanCheck && !!s.lcPreviewed,
         pvKicker: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? 'You could save about' : rec ? 'Your repayments could be about' : 'No published loan fits these answers yet',
         pvHead: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? q.savHead : rec ? q.bestRepay + ' a month' : 'Talk to ' + s.broker.firstName,
@@ -2096,6 +2105,7 @@ class Component extends DCLogic {
       pvContinue: () => this.go('mobile'),
       lcAlertsToggle: () => { const on = !s.lcAlerts; this.setState({ lcAlerts: on }); this.svc('api.alerts', on, LC_ALERTS_TXT); this.audit(f.first || 'Buyer', on ? 'Rate-change emails: on' : 'Rate-change emails: off', LC_ALERTS_TXT); },
       pvBack: () => this.go('quote'),
+      langPick: (e) => { const c = e && e.target ? e.target.value : 'en'; if (window.BWL_I18N) { window.BWL_I18N.set(c); this.setState({ langTick: Date.now() }); } },
       quoteNext: () => s.loanCheck ? this.go('lc_you') : showRatesFn(),
       lcToAL: () => this.go('lc_al'),
       goBook: () => { this.go('book'); this.setState({ slotErr: '' }); this.svc('api.slots').then(r => this.setState({ slots: (r && Array.isArray(r.slots)) ? r.slots : [], slotsTried: true })); },

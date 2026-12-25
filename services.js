@@ -11,6 +11,9 @@
   const call = (method, url, body, tok) => fetch(API + url, { method, headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: body ? JSON.stringify(body) : undefined })
     .then(r => r.json().then(j => (r.ok ? j : Promise.reject(j))));
   const quiet = p => p.catch(e => { console.warn('[api]', e && e.error || e); return null; });
+  // The buyer's chosen language (i18n.js), so Aneis knows to arrange an interpreter if needed
+  const lang = () => (window.BWL_I18N && window.BWL_I18N.lang) || 'en';
+  const withLang = (patch) => (patch && patch.data && lang() !== 'en') ? Object.assign({}, patch, { data: Object.assign({}, patch.data, { language: lang() }) }) : patch;
   const toB64 = file => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); });
   const shrink = file => (!/^image\/(jpeg|png|webp)/.test(file.type) ? toB64(file) : new Promise(res => {
     const img = new Image(); img.onload = () => { const s = Math.min(1, 2000 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.85)); URL.revokeObjectURL(img.src); };
@@ -24,12 +27,12 @@
     token: () => ls('bwl_token'),
     config: () => quiet(call('GET', '/config?p=' + encodeURIComponent(partner))),
     getProducts: () => quiet(call('GET', '/config?p=' + encodeURIComponent(partner))).then(c => (c && c.products) || []),
-    startLead: (lead) => quiet(call('POST', '/leads', Object.assign({ partner }, lead))).then(r => { if (r && r.ref) ls('bwl_lead_ref', r.ref); return r; }),
+    startLead: (lead) => quiet(call('POST', '/leads', Object.assign({ partner, language: lang() }, lead))).then(r => { if (r && r.ref) ls('bwl_lead_ref', r.ref); return r; }),
     slots: () => quiet(call('GET', '/slots')),
     // like update, but a refused booking comes back as { error, taken } instead of null
-    book: (patch) => api.ref() ? call('PATCH', '/leads/' + api.ref(), patch).catch(e => ({ error: (e && e.error) || 'Could not book just now.', taken: !!(e && e.taken) })) : Promise.resolve(null),
+    book: (patch) => api.ref() ? call('PATCH', '/leads/' + api.ref(), withLang(patch)).catch(e => ({ error: (e && e.error) || 'Could not book just now.', taken: !!(e && e.taken) })) : Promise.resolve(null),
     alerts: (on, text) => api.ref() ? quiet(call('POST', '/leads/' + api.ref() + '/alerts', { on: !!on, text })) : Promise.resolve(null),
-    update: (patch) => api.ref() ? quiet(call('PATCH', '/leads/' + api.ref(), patch)) : Promise.resolve(null),
+    update: (patch) => api.ref() ? quiet(call('PATCH', '/leads/' + api.ref(), withLang(patch))) : Promise.resolve(null),
     upload: (file, type) => (api.ref() && file) ? shrink(file).then(data => quiet(call('POST', '/leads/' + api.ref() + '/docs', { type, filename: file.name, mime: data.slice(5, data.indexOf(';')), data }))) : Promise.resolve(null),
     login: (email, password) => quiet(call('POST', '/login', { email, password })).then(r => { if (r && r.token) ls('bwl_token', r.token); return r; }),
     logout: () => ls('bwl_token', null),
