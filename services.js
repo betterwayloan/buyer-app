@@ -15,8 +15,11 @@
   const shrink = file => (!/^image\/(jpeg|png|webp)/.test(file.type) ? toB64(file) : new Promise(res => {
     const img = new Image(); img.onload = () => { const s = Math.min(1, 2000 / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = img.width * s; c.height = img.height * s; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.85)); URL.revokeObjectURL(img.src); };
     img.onerror = () => res(toB64(file)); img.src = URL.createObjectURL(file); }));
+  // Loan check drop-off counts: a random id per visit (nothing about the person) and the step reached.
+  const visit = () => { try { let v = sessionStorage.getItem('bwl_visit'); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('bwl_visit', v); } return v; } catch (e) { return ''; } };
   const api = {
     partner,
+    ev: (step, from) => { try { const body = JSON.stringify({ s: visit(), step, from: from || '' }); if (navigator.sendBeacon) navigator.sendBeacon(API + '/ev', body); else fetch(API + '/ev', { method: 'POST', body, keepalive: true }).catch(() => {}); } catch (e) {} return Promise.resolve(true); },
     ref: () => ls('bwl_lead_ref'),
     token: () => ls('bwl_token'),
     config: () => quiet(call('GET', '/config?p=' + encodeURIComponent(partner))),
