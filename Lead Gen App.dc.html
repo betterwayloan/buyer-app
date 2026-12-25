@@ -1237,11 +1237,13 @@ class Component extends DCLogic {
   // Broker and licence details. Credit representative numbers: authorisation letter from LJ Hooker Home Loans, 16 Dec 2026
   // (effective 15 Dec 2026): Aneis Samaan CRN 583159; Home Loans Sydney Pty Ltd CRN 583148.
   brokerDefaults() { return { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans Pty Ltd', licenseeAbn: '34 106 564 765', crn: '583159', corp: 'Home Loans Sydney Pty Ltd', corpCrn: '583148', bookingUrl: '', photo: './broker.jpg', member: 'FBAA member', reviewsUrl: '' }; }
-  // The credit representative disclosure, as one noun phrase ("Credit assistance by ..."). place: the brand / office.
+  // The credit representative disclosure, as one noun phrase ("Credit assistance by ..."). It names only who LJ Hooker
+  // Home Loans authorised (owner, 25 Dec 2026: no brand name such as Better Way Loan in the legal wording).
+  // place: used only in the old single-representative form.
   crDisc(place) {
     const B = this.state.broker || {}, lic = (B.licensee || 'the licensee') + (B.licenseeAbn ? ' (ABN ' + B.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + B.acl;
     const cr = (who, n) => who + (n ? ' (Credit Representative ' + n + ')' : '');
-    if (B.corp) return cr(B.name, B.crn) + ', ' + place + ', and ' + cr(B.corp, B.corpCrn) + ', authorised credit representatives of ' + lic + '.';
+    if (B.corp) return cr(B.name, B.crn) + ' and ' + cr(B.corp, B.corpCrn) + ', authorised credit representatives of ' + lic + '.';
     return B.name + ', ' + place + ', ' + (B.crn ? 'Credit Representative ' + B.crn : 'credit representative') + ' of ' + lic + '.';
   }
   load() {
@@ -1604,8 +1606,9 @@ class Component extends DCLogic {
     const hBand = hScore == null ? '' : hScore >= 80 ? 'Healthy' : hScore >= 55 ? 'Room to improve' : 'Needs attention';
     const srcs = [...new Set(Q.rows.map(p => p.src).filter(Boolean))];
     const disc = this.crDisc(bn);
-    const consentTxt = s.loanCheck ? 'By continuing you consent to ' + bn + ' contacting you about your home loan.'
-      : 'By continuing you consent to ' + sharer.agency + ' and ' + bn + ' contacting you about this property and your finance.';
+    const reps = s.broker.corp ? s.broker.name + ' and ' + s.broker.corp : bn;
+    const consentTxt = s.loanCheck ? 'By continuing you consent to ' + reps + ' contacting you about your home loan.'
+      : 'By continuing you consent to ' + sharer.agency + ' and ' + reps + ' contacting you about this property and your finance.';
     const m$ = k => n(k) ? this.money(n(k)) : 'none';
     const pr = (bk, pk) => n(bk) || n(pk) ? m$(bk) + ' · ' + m$(pk) + ' a month' : 'none';
     const facts = [{ k: 'Loan check', v: (Q.refi ? 'Refinance' : 'Purchase') + (s.loanCheck ? ' · QR' : '') + (f.lcReason ? ' · ' + f.lcReason : '') },
@@ -2013,7 +2016,7 @@ class Component extends DCLogic {
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
         lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo, lcAlertsOn: !!s.lcAlerts, lcAlertsText: LC_ALERTS_TXT,
         // Collection notices for steps 2 and 3: approved by the owner (director) on 1 Dec 2026; he advises any changes
-        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
+        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + (s.broker.corp ? '' : bn + ', ') + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         lcPriv3: 'Why we ask: lenders count everything you own and owe. ' + s.broker.firstName + ' uses these details only for your loan enquiry. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can ask to see, correct or delete them at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         introHead: s.finance === 'Has a loan' ? 'Check your home loan' : 'Your home loan rates for a purchase',
         introGets: (s.finance === 'Has a loan'
