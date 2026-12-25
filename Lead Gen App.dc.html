@@ -1227,14 +1227,36 @@ class Component extends DCLogic {
         { t: '20 Oct, 11:20:12 am', lead: 'Priya & Tom Nair', event: 'Credit Guide received', detail: 'v1.2 shown before any rates' },
         { t: '20 Oct, 11:18:47 am', lead: 'Priya & Tom Nair', event: 'SMS & contact consent', detail: 'Mobile verified 0433 210 978' }], liveConsents: {}, bid: {}, notify: [], dataMode: 'Sandbox (test data)', intSearch: '', connecting: null, apiKey: '', cgChecked: false, cgAccepted: false,
       view: 'buyer', step: 'landing', photo: 0, brand: { ...(this.presets()[pk] || this.presets()['BetterWayLoan']) }, preset: pk,
-      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '', photo: './broker.jpg', member: 'FBAA member', reviewsUrl: '' },
+      broker: this.brokerDefaults(),
       agent: { name: 'Sarah Mitchell', agency: 'Example Realty' },
       listings, listingId: 'L1', source: 'Open-home QR', f: this.defaultsF(listings[0].price), finance: null, bp: 'Ordering…', reportKey: null, docs: {}, ocrBusy: false, bankDone: false,
       consent: { a: false, b: false, c: false }, selProduct: '', leadProducts: [], catalog: [], leads: this.seedLeads(), products: this.seedProducts(), log: [], brokerLeadId: 's2',
       offer: { productId: 'p1', rate: '5.69', note: 'Rate discount approved subject to valuation. I\'ll call to confirm next steps.' },
       crm: ['Rex'], partnerType: 'Real estate agent', share: { mobile: '', address: '' }, shareSent: false, site: '' };
   }
-  load() { try { const s = JSON.parse(localStorage.getItem('lg_demo_v1')); if (s && s.v === 4) { s.docs = {}; s.reportKey = null; return s; } } catch (e) {} return null; }
+  // Broker and licence details. Credit representative numbers: authorisation letter from LJ Hooker Home Loans, 16 Dec 2026
+  // (effective 15 Dec 2026): Aneis Samaan CRN 583159; Home Loans Sydney Pty Ltd CRN 583148.
+  brokerDefaults() { return { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans Pty Ltd', licenseeAbn: '34 106 564 765', crn: '583159', corp: 'Home Loans Sydney Pty Ltd', corpCrn: '583148', bookingUrl: '', photo: './broker.jpg', member: 'FBAA member', reviewsUrl: '' }; }
+  // The credit representative disclosure, as one noun phrase ("Credit assistance by ..."). place: the brand / office.
+  crDisc(place) {
+    const B = this.state.broker || {}, lic = (B.licensee || 'the licensee') + (B.licenseeAbn ? ' (ABN ' + B.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + B.acl;
+    const cr = (who, n) => who + (n ? ' (Credit Representative ' + n + ')' : '');
+    if (B.corp) return cr(B.name, B.crn) + ', ' + place + ', and ' + cr(B.corp, B.corpCrn) + ', authorised credit representatives of ' + lic + '.';
+    return B.name + ', ' + place + ', ' + (B.crn ? 'Credit Representative ' + B.crn : 'credit representative') + ' of ' + lic + '.';
+  }
+  load() {
+    try {
+      const s = JSON.parse(localStorage.getItem('lg_demo_v1'));
+      if (s && s.v === 4) {
+        s.docs = {}; s.reportKey = null;
+        // a saved visit keeps its answers, but the licence details always come from here (they must stay current)
+        const d = this.brokerDefaults();
+        s.broker = Object.assign({}, d, s.broker || {}, { acl: d.acl, licensee: d.licensee, licenseeAbn: d.licenseeAbn, crn: d.crn, corp: d.corp, corpCrn: d.corpCrn, photo: d.photo, member: d.member });
+        return s;
+      }
+    } catch (e) {}
+    return null;
+  }
   standalone() { try { return window.self === window.top && matchMedia('(display-mode: standalone)').matches; } catch (e) { return false; } }
   appMode() { try { const q = new URLSearchParams(location.search); return q.get('app') === 'buyer' || !!q.get('p') || !!q.get('l') || this.standalone(); } catch (e) { return false; } }
   componentDidMount() {
@@ -1581,8 +1603,7 @@ class Component extends DCLogic {
     const hScore = Q.refi && hKeys.every(k => f[k]) ? (curRate ? 10 : 0) + (f.curRateType === 'Fixed' ? 0 : 10) + hKeys.reduce((t, k) => t + (HS[k][f[k]] || 0), 0) : null;
     const hBand = hScore == null ? '' : hScore >= 80 ? 'Healthy' : hScore >= 55 ? 'Room to improve' : 'Needs attention';
     const srcs = [...new Set(Q.rows.map(p => p.src).filter(Boolean))];
-    const disc = s.broker.name + ', ' + bn + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee')
-      + (s.broker.licenseeAbn ? ' (ABN ' + s.broker.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + s.broker.acl + '.';
+    const disc = this.crDisc(bn);
     const consentTxt = s.loanCheck ? 'By continuing you consent to ' + bn + ' contacting you about your home loan.'
       : 'By continuing you consent to ' + sharer.agency + ' and ' + bn + ' contacting you about this property and your finance.';
     const m$ = k => n(k) ? this.money(n(k)) : 'none';
@@ -1992,7 +2013,7 @@ class Component extends DCLogic {
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
         lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo, lcAlertsOn: !!s.lcAlerts, lcAlertsText: LC_ALERTS_TXT,
         // Collection notices for steps 2 and 3: approved by the owner (director) on 1 Dec 2026; he advises any changes
-        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', credit representative of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
+        lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         lcPriv3: 'Why we ask: lenders count everything you own and owe. ' + s.broker.firstName + ' uses these details only for your loan enquiry. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can ask to see, correct or delete them at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         introHead: s.finance === 'Has a loan' ? 'Check your home loan' : 'Your home loan rates for a purchase',
         introGets: (s.finance === 'Has a loan'
@@ -2263,7 +2284,7 @@ class Component extends DCLogic {
     const chipS = (sel) => ({ bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9' });
     const cg = [
       // Same facts as the credit disclosure: the broker is a credit representative of the licensee, who holds the licence.
-      { h: 'Who we are', t: s.broker.name + ', ' + [b.name, b.sub, s.broker.office].filter(Boolean).join(' ') + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee') + (s.broker.licenseeAbn ? ' (ABN ' + s.broker.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + s.broker.acl + '.' },
+      { h: 'Who we are', t: this.crDisc([b.name, b.sub, s.broker.office].filter(Boolean).join(' ')) },
       { h: 'Lenders we compare', t: 'Products from the lenders on our panel, not the whole market. White-label products carry the ' + (s.broker.licensee || b.name) + ' brand and are funded by a partner lender.' },
       { h: 'How we are paid', t: 'No fee to you. The lender pays us an upfront commission (typically 0.50–0.70% of the loan) and an ongoing trail (typically 0.10–0.20% a year). We tell you the exact amounts before you apply.' },
       // Only when someone really referred them (an agent's listing QR); the loan check from the website has no referrer.

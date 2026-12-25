@@ -576,9 +576,9 @@
   ];
 
   // Legal notices: kept in English on purpose (see the top of this file)
-  var KEEP = [/^Products from the lenders on our panel/, /credit representative of LJ Hooker Home Loans \(ABN/, /^No fee to you\. The lender pays us/,
+  var KEEP = [/^Products from the lenders on our panel/, /credit representatives? of LJ Hooker Home Loans/i, /\(Credit Representative \d+\)/, /^No fee to you\. The lender pays us/,
     /^Call Aneis on .*AFCA/, /referred you and may receive a referral fee/, /^I have received the Credit Guide/, /^Why we ask:/, /^By continuing you consent/,
-    /^Based on published rates only/, /^Comparison rates are based on/, /WARNING: This comparison rate/, /^Credit representative of /, /^Credit provided by /,
+    /^Based on published rates only/, /^Comparison rates are based on/, /WARNING: This comparison rate/, /^Credit [Rr]epresentative /, /^Credit provided by /,
     /^Rates from .*(rate sheet|product schedule)/, /^Your answers and contact details go to$/, /Credit assistance by$/, /^Email me if rates move enough/];
   function isKeep(c) { for (var i = 0; i < KEEP.length; i++) if (KEEP[i].test(c)) return true; return false; }
 
