@@ -465,6 +465,7 @@ a:hover{color:#E8730C}
             <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ saveCopy }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Save a copy of my results</button></sc-if>
             <sc-if value="{{ v.hasCopyMsg }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#7A4A00;background:#FDF3E7;border-radius:10px;padding:10px 12px">{{ v.lcCopyMsg }}</div></sc-if>
             <sc-if value="{{ v.hasEmailed }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#24553A;background:#EAF4EC;border-radius:10px;padding:10px 12px">We've emailed a copy of these results to {{ v.lcEmailedTo }}.</div></sc-if>
+            <sc-if value="{{ v.hasEmailed }}" hint-placeholder-val="{{ false }}"><label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer;border:1.5px solid #D6D1C9;border-radius:12px;padding:12px"><input type="checkbox" checked="{{ v.lcAlertsOn }}" onChange="{{ lcAlertsToggle }}" style="width:22px;height:22px;margin:0;flex-shrink:0;accent-color:#2B2B2B"><span>{{ v.lcAlertsText }}</span></label></sc-if>
           </div>
         </sc-if>
 
@@ -1403,6 +1404,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, b = s.brand, f = s.f, L = this.listing();
+    const LC_ALERTS_TXT = 'Email me if rates move enough to save me money (at most once a week; every email has a link to stop).';
     const PR = this.profiles(), P = PR[s.partnerType] || PR['Real estate agent'];
     const pov = (s.partners || {})[s.partnerType] || {};
     const sharer = { name: pov.name ?? P.who, agency: pov.agency ?? P.org };
@@ -1930,7 +1932,7 @@ class Component extends DCLogic {
         pvFine: 'Based on published rates only, from your answers. Indicative only, not an offer of credit. Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.', lenderOther: f.curLenderPick === 'Other',
         askFix: f.rateType === 'Fixed' || f.rateType === 'Show me both', askSplit: (Array.isArray(f.wants) ? f.wants : []).includes('Split loan'),
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
-        lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo,
+        lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo, lcAlertsOn: !!s.lcAlerts, lcAlertsText: LC_ALERTS_TXT,
         // Collection notices for steps 2 and 3: approved by the owner (director) on 1 Dec 2026; he advises any changes
         lcPriv2: 'Why we ask: ' + s.broker.name + ' (' + bn + ', credit representative of ' + (s.broker.licensee || 'the licensee') + ') collects your income and household details to work out which loans could suit you and what you could afford. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can leave a question blank, but the result will be less accurate. Your details are stored on our website host\'s servers in Singapore, and our email provider, which sends your code and our emails, may handle your email address outside Australia. You can ask to see, correct or delete your details at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
         lcPriv3: 'Why we ask: lenders count everything you own and owe. ' + s.broker.firstName + ' uses these details only for your loan enquiry. We may share them with ' + (s.broker.licensee || 'our licensee') + ', and with a lender only if you choose to apply. You can ask to see, correct or delete them at any time; we delete them unless the law requires us to keep them. More in the Privacy Policy in our Credit Guide.',
@@ -2021,6 +2023,7 @@ class Component extends DCLogic {
       cgPdf: () => this.log('compliance.creditGuide', 'Full Credit Guide PDF opened'),
       showRates: showRatesFn,
       pvContinue: () => this.go('mobile'),
+      lcAlertsToggle: () => { const on = !s.lcAlerts; this.setState({ lcAlerts: on }); this.svc('api.alerts', on, LC_ALERTS_TXT); this.audit(f.first || 'Buyer', on ? 'Rate-change emails: on' : 'Rate-change emails: off', LC_ALERTS_TXT); },
       pvBack: () => this.go('quote'),
       quoteNext: () => s.loanCheck ? this.go('lc_you') : showRatesFn(),
       lcToAL: () => this.go('lc_al'),
