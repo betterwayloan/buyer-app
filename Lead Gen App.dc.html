@@ -1202,7 +1202,9 @@ class Component extends DCLogic {
       const sub = String(P.get('suburb') || '').replace(/[^A-Za-z0-9 ,'-]/g, '').trim().slice(0, 40); if (sub) o.lcSuburb = sub;
       return { f: o, from: String(P.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30) };
     } catch (e) { return { f: {}, from: '' }; } })();
-    if (ck) this.setState(st => ({ loanCheck: true, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR' + (pre.from ? ' · ' + pre.from : ''),
+    const lcFrom = pre.from || ((() => { try { return new URLSearchParams(location.search).get('l'); } catch (e) { return ''; } })() ? 'listing' : 'direct');
+    if (ck) this.svc('api.ev', 'open', lcFrom);
+    if (ck) this.setState(st => ({ loanCheck: true, lcFrom, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR' + (pre.from ? ' · ' + pre.from : ''),
       step: st.loanCheck && st.step !== 'landing' ? st.step : (st.cgAccepted ? 'quote' : 'credit_guide'), f: st.loanCheck ? { ...st.f, ...pre.f } : { ...st.f, price: '', ...pre.f } }));
     const lc = (() => { try { return new URLSearchParams(location.search).get('l') || ''; } catch (e) { return ''; } })();
     if (lc) this.svc('api.listing', lc).then(d => {
@@ -1233,6 +1235,9 @@ class Component extends DCLogic {
   componentDidUpdate(pp) {
     // the runtime passes only prevProps (support.js), so keep the previous state here
     pp = pp || {}; const ps = this._ps || this.state; this._ps = this.state;
+    // drop-off counts: each loan check step reached, once per visit (the server keeps one row per visit and step)
+    const EV = { quote: 'questions', lcpreview: 'first_result', mobile: 'contact_form', otp: 'code_sent', compare: 'full_result', book: 'book_open', booked: 'booked' };
+    if (this.state.loanCheck && ps.step !== this.state.step && EV[this.state.step]) this.svc('api.ev', EV[this.state.step], this.state.lcFrom || 'direct');
     if (this.state.lcAutoShow && this.state.step === 'quote' && this._showRates) { this.setState({ lcAutoShow: false }); setTimeout(() => this._showRates && this._showRates(), 0); }
     if (ps.products !== this.state.products && this.state.products !== this._srvProducts) { clearTimeout(this._pt); this._pt = setTimeout(() => this.svc('api.saveProducts', this.state.products), 1200); }
     try { localStorage.setItem('lg_demo_v1', JSON.stringify({ ...this.state, docs: {} })); } catch (e) {}
