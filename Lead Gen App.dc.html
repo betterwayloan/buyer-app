@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,14 @@
   "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react-18.3.1.production.min.js",
   "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom-18.3.1.production.min.js" });</script>
 <script src="./support.js"></script>
+<script>
+// Keyboard users: links that act as buttons (role="button") work with Enter and Space, like real buttons.
+document.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (!t || !t.getAttribute || t.getAttribute('role') !== 'button' || t.tagName === 'BUTTON') return;
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); t.click(); }
+});
+</script>
 </head>
 <body>
 <x-dc>
@@ -31,6 +39,10 @@ input,button,textarea{font-family:inherit}
 a{color:#2B2B2B}
 a:hover{color:#E8730C}
 @keyframes lgspin{to{transform:rotate(360deg)}}
+/* accessibility: a clear keyboard focus ring (inline outline:0 is overridden), and no animation for people who ask for less motion */
+:focus-visible{outline:3px solid #E8730C !important;outline-offset:2px !important}
+[role=button]{cursor:pointer}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 </style>
 </helmet>
 
@@ -67,7 +79,7 @@ a:hover{color:#E8730C}
           <div style="position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #EEEBE6;padding:10px 16px;display:flex;align-items:center;gap:10px">
             <sc-if value="{{ v.hasBack }}" hint-placeholder-val="{{ true }}"><button onClick="{{ back }}" style="width:36px;height:36px;border-radius:18px;border:1px solid #E2DED8;background:#fff;font-size:18px;cursor:pointer">‹</button></sc-if>
             <div style="flex:1;min-width:0">
-              <div style="font-size:12px;color:#6B6B6B;font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ v.stageLabel }}</div>
+              <div style="font-size:12px;color:#595959;font-weight:600;text-transform:uppercase;letter-spacing:.06em">{{ v.stageLabel }}</div>
               <div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ v.headTitle }}</div>
             </div>
             <div style="display:flex;gap:2px"><span style="width:4px;height:14px;background:{{ b.bar1 }}"></span><span style="width:4px;height:14px;background:{{ b.bar2 }}"></span><span style="width:4px;height:14px;background:{{ b.bar3 }}"></span></div>
@@ -84,7 +96,7 @@ a:hover{color:#E8730C}
               <div style="display:flex;gap:2px"><span style="width:5px;height:18px;background:{{ b.bar1 }}"></span><span style="width:5px;height:18px;background:{{ b.bar2 }}"></span><span style="width:5px;height:18px;background:{{ b.bar3 }}"></span></div>
               <span style="font-weight:700;font-size:16px">{{ b.name }}</span>
             </div>
-            <span style="font-size:13px;color:#6B6B6B">{{ agent.agency }}</span>
+            <span style="font-size:13px;color:#595959">{{ agent.agency }}</span>
           </div>
           <sc-if value="{{ p.hasKicker }}" hint-placeholder-val="{{ false }}">
             <div style="margin:0 16px 10px;padding:10px 12px;border-radius:10px;background:{{ b.tint }};font-size:14px;line-height:1.4"><strong>{{ agent.name }}, {{ agent.agency }}</strong><br>{{ p.kicker }}</div>
@@ -99,7 +111,7 @@ a:hover{color:#E8730C}
           <div style="padding:18px 20px 8px">
             <div style="font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-0.01em">{{ L.street }}</div>
             <div style="font-size:16px;color:#5B5B5B;margin-top:2px">{{ L.suburb }}</div>
-            <div style="display:flex;gap:14px;margin-top:12px;font-size:15px;font-weight:600"><span>{{ L.beds }} bed</span><span>{{ L.baths }} bath</span><span>{{ L.cars }} car</span><span style="color:#6B6B6B;font-weight:500">{{ L.type }}</span></div>
+            <div style="display:flex;gap:14px;margin-top:12px;font-size:15px;font-weight:600"><span>{{ L.beds }} bed</span><span>{{ L.baths }} bath</span><span>{{ L.cars }} car</span><span style="color:#595959;font-weight:500">{{ L.type }}</span></div>
             <div style="font-size:17px;font-weight:700;margin-top:10px">{{ L.guide }}</div>
           </div>
           <div style="margin:14px 16px;border:1px solid #E7E2DA;border-radius:16px;padding:18px;background:{{ b.tint }}">
@@ -112,7 +124,7 @@ a:hover{color:#E8730C}
             <button onClick="{{ goMobile }}" style="width:100%;height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">{{ p.cta }}</button>
             <div style="font-size:13px;color:#5B5B5B;text-align:center;margin-top:10px">No app to download. We text them to your phone.</div>
           </div>
-          <div style="padding:6px 20px 28px;font-size:12px;color:#7A7A7A;line-height:1.5">Shared by {{ agent.name }}, {{ agent.agency }}. Finance options by {{ v.disclosure }}</div>
+          <div style="padding:6px 20px 28px;font-size:12px;color:#5E5E5E;line-height:1.5">Shared by {{ agent.name }}, {{ agent.agency }}. Finance options by {{ v.disclosure }}</div>
         </sc-if>
 
         <!-- MOBILE -->
@@ -130,18 +142,18 @@ a:hover{color:#E8730C}
             </div></sc-if>
             <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.mobileTitle }}</div>
             <div style="font-size:15px;color:#5B5B5B">Your email and mobile are all we need. We email you a code to confirm it's you.</div>
-            <input type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="{{ f.email }}" onChange="{{ on.email }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0">
+            <input type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="you@example.com" value="{{ f.email }}" onChange="{{ on.email }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0">
             <div style="display:flex;border:1.5px solid {{ b.ink }};border-radius:12px;height:56px;align-items:center;overflow:hidden">
               <span style="padding:0 12px;font-size:17px;font-weight:600;border-right:1px solid #E2DED8;height:100%;display:flex;align-items:center">+61</span>
-              <input type="tel" inputmode="numeric" placeholder="0412 345 678" value="{{ f.mobile }}" onChange="{{ on.mobile }}" style="flex:1;border:0;outline:0;font-size:19px;padding:0 12px;height:100%;min-width:0">
+              <input type="tel" inputmode="numeric" autocomplete="tel-national" aria-label="Mobile number" placeholder="0412 345 678" value="{{ f.mobile }}" onChange="{{ on.mobile }}" style="flex:1;border:0;outline:0;font-size:19px;padding:0 12px;height:100%;min-width:0">
             </div>
             <button onClick="{{ sendOtp }}" disabled="{{ v.mobileInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.mobileOp }}">{{ v.sendBtn }}</button>
-            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
+            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
             <sc-if value="{{ v.canSkipCode }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:8px;border:1.5px solid #D6D1C9;border-radius:12px;padding:12px">
               <div style="font-size:14px;line-height:1.45">You can carry on without a code. You'll see the lenders' published rates now, and {{ broker.firstName }} can share any broker-only rates when he calls.</div>
               <button onClick="{{ skipCode }}" style="height:48px;border:0;border-radius:12px;background:{{ b.ink }};color:#fff;font-size:16px;font-weight:700;cursor:pointer">Continue without a code</button>
             </div></sc-if>
-            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.mobileConsent }} We never sell your details.</div>
+            <div style="font-size:12px;color:#595959;line-height:1.5">{{ v.mobileConsent }} We never sell your details.</div>
           </div>
         </sc-if>
 
@@ -150,10 +162,10 @@ a:hover{color:#E8730C}
           <div style="padding:28px 22px;display:flex;flex-direction:column;gap:16px">
             <div style="font-size:26px;font-weight:700;line-height:1.15">Enter the 6-digit code</div>
             <div style="font-size:15px;color:#5B5B5B">We emailed it to {{ f.email }}. It can take a minute; check your junk folder if it isn't there.</div>
-            <input type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="• • • • • •" value="{{ f.otp }}" onChange="{{ on.otp }}" style="height:64px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:30px;letter-spacing:.4em;text-align:center;outline:0">
+            <input type="tel" inputmode="numeric" autocomplete="one-time-code" aria-label="6-digit code" maxlength="6" placeholder="• • • • • •" value="{{ f.otp }}" onChange="{{ on.otp }}" style="height:64px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:30px;letter-spacing:.4em;text-align:center;outline:0">
             <button onClick="{{ verifyOtp }}" disabled="{{ v.otpInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.otpOp }}">{{ v.otpBtn }}</button>
-            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
-            <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><a onClick="{{ resendCode }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Send a new code</a><a onClick="{{ changeEmail }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Change email</a></div>
+            <sc-if value="{{ v.hasCodeErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.codeErr }}</div></sc-if>
+            <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><a role="button" tabindex="0" onClick="{{ resendCode }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Send a new code</a><a role="button" tabindex="0" onClick="{{ changeEmail }}" style="text-decoration:underline;cursor:pointer;color:{{ b.ink }}">Change email</a></div>
           </div>
         </sc-if>
 
@@ -164,7 +176,7 @@ a:hover{color:#E8730C}
               <img src="icon-512.png" alt="" style="width:44px;height:44px;border-radius:10px">
               <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">Add to your home screen</div><div style="font-size:12px;color:#5B5B5B;line-height:1.35">{{ v.installHint }}</div></div>
               <button onClick="{{ install }}" style="height:36px;padding:0 14px;border-radius:18px;border:0;background:{{ b.accent }};color:#fff;font-weight:700;font-size:14px;cursor:pointer">Add</button>
-              <button onClick="{{ dismissInstall }}" aria-label="Dismiss" style="width:28px;height:28px;border:0;background:transparent;font-size:18px;color:#6B6B6B;cursor:pointer">×</button>
+              <button onClick="{{ dismissInstall }}" aria-label="Dismiss" style="width:28px;height:28px;border:0;background:transparent;font-size:18px;color:#595959;cursor:pointer">×</button>
             </div>
           </sc-if>
           <div style="padding:20px 18px 8px">
@@ -177,13 +189,13 @@ a:hover{color:#E8730C}
                 <div style="width:40px;height:48px;border-radius:6px;background:{{ b.tint }};border:1px solid #E7E2DA;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:{{ b.ink }};flex-shrink:0">PDF</div>
                 <div style="flex:1;min-width:0">
                   <div style="font-size:15px;font-weight:700">{{ r.name }}</div>
-                  <div style="font-size:12px;color:#6B6B6B;line-height:1.35">{{ r.source }}</div>
+                  <div style="font-size:12px;color:#595959;line-height:1.35">{{ r.source }}</div>
                 </div>
                 <sc-if value="{{ r.ready }}" hint-placeholder-val="{{ true }}">
                   <button onClick="{{ r.onView }}" style="height:36px;padding:0 14px;border-radius:18px;border:1.5px solid {{ b.ink }};background:#fff;font-weight:700;font-size:14px;cursor:pointer">View</button>
                 </sc-if>
                 <sc-if value="{{ r.notReady }}" hint-placeholder-val="{{ false }}">
-                  <span style="font-size:12px;font-weight:600;color:#6B6B6B;background:#F1EEE9;padding:6px 10px;border-radius:12px;white-space:nowrap">{{ r.status }}</span>
+                  <span style="font-size:12px;font-weight:600;color:#595959;background:#F1EEE9;padding:6px 10px;border-radius:12px;white-space:nowrap">{{ r.status }}</span>
                 </sc-if>
               </div>
             </sc-for>
@@ -197,7 +209,7 @@ a:hover{color:#E8730C}
               </sc-for>
             </div>
             <sc-if value="{{ v.finArranged }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:14px;font-size:14px;line-height:1.5;background:rgba(255,255,255,.1);border-radius:10px;padding:12px">Great, we've let {{ agent.name }} know you're pre-approved. Want to check you're on a sharp rate anyway? <a onClick="{{ goQuote }}" style="color:#fff;font-weight:700;text-decoration:underline;cursor:pointer">Compare in 30 sec</a></div>
+              <div style="margin-top:14px;font-size:14px;line-height:1.5;background:rgba(255,255,255,.1);border-radius:10px;padding:12px">Great, we've let {{ agent.name }} know you're pre-approved. Want to check you're on a sharp rate anyway? <a role="button" tabindex="0" onClick="{{ goQuote }}" style="color:#fff;font-weight:700;text-decoration:underline;cursor:pointer">Compare in 30 sec</a></div>
             </sc-if>
           </div>
           <div style="height:20px"></div>
@@ -212,6 +224,15 @@ a:hover{color:#E8730C}
                 <div style="font-size:14px;color:#4B4B4B">About 3 minutes. Free, and no credit check. You see your first result before we ask for any contact details. You get:</div>
                 <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
               </div></sc-if>
+              <sc-if value="{{ v.lcIntroOnCg }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:16px"><div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#595959;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div></div></sc-if>
               <div style="font-size:24px;font-weight:700;line-height:1.15">Before we talk rates</div>
               <div style="font-size:14px;color:#5B5B5B;margin-top:4px">We're required to give you our Credit Guide first. It's a 30-second read.</div>
             </div>
@@ -220,7 +241,7 @@ a:hover{color:#E8730C}
                 <div style="padding:10px 0;border-bottom:1px solid #F1EEE9"><div style="font-size:14px;font-weight:700">{{ c.h }}</div><div style="font-size:13px;color:#4B4B4B;line-height:1.45;margin-top:2px">{{ c.t }}</div></div>
               </sc-for>
             </div>
-            <a onClick="{{ cgPdf }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">Read the full Credit Guide &amp; Privacy Policy (PDF)</a>
+            <a role="button" tabindex="0" onClick="{{ cgPdf }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">Read the full Credit Guide &amp; Privacy Policy (PDF)</a>
             <label style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer"><input type="checkbox" checked="{{ v.cgChecked }}" onChange="{{ cgToggle }}" style="width:22px;height:22px;margin:0;flex-shrink:0;accent-color:#2B2B2B">I have received the Credit Guide and agree to the collection of my information as described.</label>
             <button onClick="{{ cgAccept }}" disabled="{{ v.cgMissing }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.cgOp }}">Continue to rates</button>
           </div>
@@ -233,7 +254,7 @@ a:hover{color:#E8730C}
               <div style="font-size:24px;font-weight:700;line-height:1.15">{{ q.title }}</div>
               <div style="font-size:14px;color:#5B5B5B;margin-top:4px">{{ q.subTxt }}</div>
             </div>
-            <sc-if value="{{ v.lcMode }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">What brings you in?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcReason }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
+            <sc-if value="{{ v.lcMode }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">What brings you in?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcReason }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
             <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.priceLabel }}</span><input inputmode="numeric" value="{{ f.price }}" onChange="{{ on.price }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
             <sc-if value="{{ v.lcMode }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Property suburb or postcode</span><input value="{{ f.lcSuburb }}" onChange="{{ on.lcSuburb }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label></sc-if>
             <sc-if value="{{ q.isBuy }}" hint-placeholder-val="{{ true }}">
@@ -241,11 +262,11 @@ a:hover{color:#E8730C}
             <sc-if value="{{ q.showIncome }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Household income (gross, per year)</span><input inputmode="numeric" placeholder="$" value="{{ f.income }}" onChange="{{ on.income }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label></sc-if>
             </sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.purposeLabel }}</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.purpose }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.purpose }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <sc-if value="{{ q.showFirstHome }}" hint-placeholder-val="{{ false }}">
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">First home?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.firstHome }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.firstHome }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             </sc-if>
             <sc-if value="{{ v.hasLoan }}" hint-placeholder-val="{{ false }}">
@@ -256,46 +277,46 @@ a:hover{color:#E8730C}
                 <sc-if value="{{ v.lenderOther }}" hint-placeholder-val="{{ false }}"><input placeholder="Lender name" value="{{ f.curLender }}" onChange="{{ on.curLender }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></sc-if>
                 <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Current interest rate (% a year)</span><input inputmode="decimal" placeholder="%" value="{{ f.curRate }}" onChange="{{ on.curRate }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Rate type now</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.curRateType }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.curRateType }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
-                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">How do you repay it now?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.curRepayType }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+                <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">How do you repay it now?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.curRepayType }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
                 <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Monthly repayment now (optional)</span><input inputmode="numeric" placeholder="$" value="{{ f.curRepay }}" onChange="{{ on.curRepay }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
                 <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Years left on the loan (optional)</span><input inputmode="numeric" placeholder="years" value="{{ f.curYears }}" onChange="{{ on.curYears }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
                 <div style="font-size:15px;font-weight:700;margin-top:6px">Quick loan health check</div>
-                <div style="font-size:13px;color:#6B6B6B;margin-top:-6px">Optional, one tap each: the same Loan Health Score as on our website.</div>
+                <div style="font-size:13px;color:#595959;margin-top:-6px">Optional, one tap each: the same Loan Health Score as on our website.</div>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">When did you last review your loan?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hReviewed }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hReviewed }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
                 <sc-if value="{{ v.fixedNow }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Does your fixed rate end within 12 months?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFixEnd }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFixEnd }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div></sc-if>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Do you use an offset or redraw?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hOffset }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hOffset }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Paying monthly or annual account fees?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFees }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hFees }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Other debts (cards, car or personal loans)?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hDebts }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hDebts }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Could you cope if rates rose 1%?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hCope }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hCope }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
                 <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Happy with your lender?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hHappy }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.hHappy }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
               </div>
             </sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.repayQ }}</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.repay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.repay }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ q.termQ }}</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ q.termChips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Variable or fixed rate?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.rateType }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
-            <sc-if value="{{ v.askFix }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Fix for how long?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.fixYrs }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Variable or fixed rate?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.rateType }}" as="c" hint-placeholder-count="3"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <sc-if value="{{ v.askFix }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Fix for how long?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.fixYrs }}" as="c" hint-placeholder-count="4"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Loan features you want (tap any)</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.wants }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.wants }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
-            <sc-if value="{{ v.askSplit }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">In a split, how much to fix?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.splitFix }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
+            <sc-if value="{{ v.askSplit }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">In a split, how much to fix?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.splitFix }}" as="c" hint-placeholder-count="3"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div></sc-if>
             <div style="border-radius:14px;background:{{ b.tint }};padding:14px;display:flex;justify-content:space-between;font-size:15px">
               <span>Loan <strong>{{ q.loanTxt }}</strong></span><span>LVR <strong>{{ q.lvrTxt }}</strong></span>
             </div>
@@ -308,12 +329,12 @@ a:hover{color:#E8730C}
           <div style="padding:20px 18px;display:flex;flex-direction:column;gap:14px">
             <div><div style="font-size:24px;font-weight:700;line-height:1.15">Your income and household</div><div style="font-size:14px;color:#5B5B5B;margin-top:4px">Lenders work out what you can afford from this. Close estimates are fine.</div></div>
             <div style="font-size:12px;color:#5B5B5B;line-height:1.5;background:#F6F4F0;border-radius:10px;padding:10px 12px">{{ v.lcPriv2 }}</div>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Who is on the loan?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcJoint }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Your work</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcEmp }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Who is on the loan?</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcJoint }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Your work</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcEmp }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
             <label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Your income per year, before tax</span><input inputmode="numeric" placeholder="$" value="{{ f.salary }}" onChange="{{ on.salary }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
             <sc-if value="{{ v.isJoint }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Partner's work</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcEmp2 }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Partner's income per year, before tax</span><input inputmode="numeric" placeholder="$" value="{{ f.salary2 }}" onChange="{{ on.salary2 }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label></div></sc-if>
             <label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Other income per year (rent, investments, optional)</span><input inputmode="numeric" placeholder="$" value="{{ f.otherIncome }}" onChange="{{ on.otherIncome }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Dependent children</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcDependants }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Dependent children</span><div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.lcDependants }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div></div>
             <label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Living expenses per month (optional: we use a benchmark if blank)</span><input inputmode="numeric" placeholder="$" value="{{ f.lcLiving }}" onChange="{{ on.lcLiving }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label>
             <button onClick="{{ lcToAL }}" disabled="{{ v.lcYouInvalid }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.lcYouOp }}">Next: what you own and owe</button>
           </div>
@@ -329,7 +350,7 @@ a:hover{color:#E8730C}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Superannuation (total)</span><input inputmode="numeric" placeholder="$" value="{{ f.lcSuper }}" onChange="{{ on.lcSuper }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Other property (value)</span><input inputmode="numeric" placeholder="$" value="{{ f.lcOtherPropVal }}" onChange="{{ on.lcOtherPropVal }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Shares and investments</span><input inputmode="numeric" placeholder="$" value="{{ f.lcShares }}" onChange="{{ on.lcShares }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Cars and other assets</span><input inputmode="numeric" placeholder="$" value="{{ f.lcVehicles }}" onChange="{{ on.lcVehicles }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label></div>
             <div style="font-size:17px;font-weight:700;margin-top:8px">What you owe, apart from this loan</div>
-            <div style="font-size:13px;color:#6B6B6B;margin-top:-6px">Tap each type you have: once for every card or loan. Lenders see them all on your credit file.</div>
+            <div style="font-size:13px;color:#595959;margin-top:-6px">Tap each type you have: once for every card or loan. Lenders see them all on your credit file.</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ q.addDebt }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 14px;border-radius:19px;border:1.5px dashed #B9B2A6;background:#fff;color:{{ b.ink }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             <sc-if value="{{ q.noDebts }}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:#5B5B5B;padding:10px 12px;background:#F6F4F0;border-radius:10px">No other debts added yet. If you have none, carry on.</div></sc-if>
             <sc-for list="{{ q.debtRows }}" as="d" hint-placeholder-count="2"><div style="border:1px solid #E7E2DA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:15px">{{ d.label }}</strong><button onClick="{{ d.onRemove }}" style="border:0;background:transparent;color:#B3261E;font-size:14px;font-weight:600;cursor:pointer">Remove</button></div><label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Lender or provider</span><input value="{{ d.lender }}" onChange="{{ d.onLender }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ d.amtLabel }}</span><input inputmode="numeric" placeholder="$" value="{{ d.amt }}" onChange="{{ d.onAmt }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><sc-if value="{{ d.hasPay }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ d.payLabel }}</span><input inputmode="numeric" placeholder="$" value="{{ d.pay }}" onChange="{{ d.onPay }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label></sc-if></div></div></sc-for>
@@ -351,9 +372,18 @@ a:hover{color:#E8730C}
               <div style="font-size:16px;font-weight:700">Your full result also shows:</div>
               <sc-for list="{{ v.pvGets }}" as="g" hint-placeholder-count="5"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
             </div>
+<div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#595959;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div>
             <button onClick="{{ pvContinue }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Show my full result</button>
-            <a onClick="{{ pvBack }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center">Change my answers</a>
-            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.pvFine }}</div>
+            <a role="button" tabindex="0" onClick="{{ pvBack }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center">Change my answers</a>
+            <div style="font-size:12px;color:#595959;line-height:1.5">{{ v.pvFine }}</div>
           </div>
         </sc-if>
 
@@ -375,15 +405,15 @@ a:hover{color:#E8730C}
               <div style="font-size:15px;color:#4B4B4B;line-height:1.45">{{ q.sumSub }}</div>
               <sc-if value="{{ q.hasCaution }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.45;background:#FDF3E7;color:#7A4A00;border-radius:10px;padding:10px 12px">{{ q.cautionTxt }}</div></sc-if>
               <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ q.sumNote }}</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">{{ q.sumNote }}</div>
               <button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">{{ v.lcDetailsBtn }}</button>
-              <sc-if value="{{ v.lcDetailsClosed }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5;text-align:center">{{ v.lcDetailsList }}</div></sc-if>
-              <a onClick="{{ changeAnswers }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center;color:{{ b.ink }}">Change my answers</a>
+              <sc-if value="{{ v.lcDetailsClosed }}" hint-placeholder-val="{{ true }}"><div style="font-size:12px;color:#595959;line-height:1.5;text-align:center">{{ v.lcDetailsList }}</div></sc-if>
+              <a role="button" tabindex="0" onClick="{{ changeAnswers }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center;color:{{ b.ink }}">Change my answers</a>
             </div>
             </sc-if>
             <sc-if value="{{ v.lcShowDetails }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-direction:column;gap:12px">
-            <sc-if value="{{ q.hasScore }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:13px;color:#6B6B6B;font-weight:600">Your Loan Health Score</div><div style="font-size:15px;font-weight:700">{{ q.hBand }}</div></div><div style="font-size:30px;font-weight:800">{{ q.hScore }}<span style="font-size:15px;font-weight:600;color:#6B6B6B">/100</span></div></div><sc-if value="{{ q.hasLost }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#6B6B6B;font-weight:600">{{ q.hIntro }}</div></sc-if><sc-for list="{{ q.hLost }}" as="h" hint-placeholder-count="3"><div style="display:flex;gap:10px;font-size:14px;line-height:1.4;padding:6px 0;border-top:1px solid #F1EEE9"><strong style="color:#B3261E;white-space:nowrap;min-width:30px">{{ h.ptsTxt }}</strong><div><div style="font-weight:700">{{ h.what }}</div><div style="color:#5B5B5B">{{ h.tip }}</div></div></div></sc-for><sc-if value="{{ q.hFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#1F5E3A">Full marks on every question.</div></sc-if><div style="font-size:12px;color:#6B6B6B;line-height:1.5">The same eight questions and points as the Loan Health Score on our website. General information, not advice about your situation.</div></div></sc-if>
+            <sc-if value="{{ q.hasScore }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:13px;color:#595959;font-weight:600">Your Loan Health Score</div><div style="font-size:15px;font-weight:700">{{ q.hBand }}</div></div><div style="font-size:30px;font-weight:800">{{ q.hScore }}<span style="font-size:15px;font-weight:600;color:#595959">/100</span></div></div><sc-if value="{{ q.hasLost }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#595959;font-weight:600">{{ q.hIntro }}</div></sc-if><sc-for list="{{ q.hLost }}" as="h" hint-placeholder-count="3"><div style="display:flex;gap:10px;font-size:14px;line-height:1.4;padding:6px 0;border-top:1px solid #F1EEE9"><strong style="color:#B3261E;white-space:nowrap;min-width:30px">{{ h.ptsTxt }}</strong><div><div style="font-weight:700">{{ h.what }}</div><div style="color:#5B5B5B">{{ h.tip }}</div></div></div></sc-for><sc-if value="{{ q.hFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#1F5E3A">Full marks on every question.</div></sc-if><div style="font-size:12px;color:#595959;line-height:1.5">The same eight questions and points as the Loan Health Score on our website. General information, not advice about your situation.</div></div></sc-if>
             <sc-if value="{{ q.hasSav }}" hint-placeholder-val="{{ false }}">
             <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">Your potential savings</div>
@@ -391,15 +421,15 @@ a:hover{color:#E8730C}
               <div style="font-size:18px;font-weight:700;color:{{ b.accent }}">{{ q.savYear }}</div>
               <div style="font-size:14px;color:#5B5B5B;line-height:1.45">{{ q.savSub }}</div>
               <sc-for list="{{ q.savRows }}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0;border-bottom:1px solid #F1EEE9"><span style="color:#5B5B5B">{{ r.k }}</span><strong style="text-align:right">{{ r.v }}</strong></div></sc-for>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ q.savNote }}</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">{{ q.savNote }}</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasWays }}" hint-placeholder-val="{{ false }}">
             <div style="border:1px solid #E7E2DA;border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px">
               <div style="font-size:15px;font-weight:700">Ways to lower your monthly repayments</div>
-              <div style="font-size:13px;color:#6B6B6B;line-height:1.45">{{ q.waysIntro }}</div>
+              <div style="font-size:13px;color:#595959;line-height:1.45">{{ q.waysIntro }}</div>
               <sc-for list="{{ q.ways }}" as="w" hint-placeholder-count="4"><div style="border-radius:12px;background:{{ w.bg }};border:1px solid {{ w.bd }};padding:12px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><strong style="font-size:15px">{{ w.title }}</strong><strong style="font-size:17px;white-space:nowrap">{{ w.payTxt }}</strong></div><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.4"><span style="color:#5B5B5B">{{ w.note }}</span><span style="font-weight:700;color:{{ w.chgCol }};white-space:nowrap">{{ w.chgTxt }}</span></div></div></sc-for>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Lower repayments can mean more interest over the life of the loan. {{ broker.firstName }} works out which mix suits you before anything changes.</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">Lower repayments can mean more interest over the life of the loan. {{ broker.firstName }} works out which mix suits you before anything changes.</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasAff }}" hint-placeholder-val="{{ false }}">
@@ -407,27 +437,27 @@ a:hover{color:#E8730C}
               <div style="font-size:15px;font-weight:700">Can you afford it?</div>
               <div style="border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;background:{{ q.affBg }};color:{{ q.affFg }}">{{ q.affTxt }}</div>
               <sc-for list="{{ q.affRows }}" as="r" hint-placeholder-count="6"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:4px 0;border-bottom:1px solid #F1EEE9"><span style="color:#5B5B5B">{{ r.k }}</span><strong style="white-space:nowrap">{{ r.v }}</strong></div></sc-for>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Estimates from your answers: tax at 2026-27 resident rates with the Medicare levy, card and buy-now-pay-later limits at 3.8% a month, and this loan at its rate plus the 3% buffer lenders must test. Each lender assesses differently.</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">Estimates from your answers: tax at 2026-27 resident rates with the Medicare levy, card and buy-now-pay-later limits at 3.8% a month, and this loan at its rate plus the 3% buffer lenders must test. Each lender assesses differently.</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}">
             <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:15px;font-weight:700">Why this loan</div>
               <sc-for list="{{ q.why }}" as="w" hint-placeholder-count="3"><div style="font-size:14px;line-height:1.45;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:700">✓</span><span>{{ w.t }}</span></div></sc-for>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">A preliminary match from your answers, not advice yet. Before you apply, {{ broker.firstName }} checks the loan is in your best interests and suits your needs.</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">A preliminary match from your answers, not advice yet. Before you apply, {{ broker.firstName }} checks the loan is in your best interests and suits your needs.</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasPicks }}" hint-placeholder-val="{{ false }}">
             <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px">
               <div style="font-size:15px;font-weight:700">Your three picks</div>
               <sc-for list="{{ q.picks }}" as="k" hint-placeholder-count="3"><div style="border:2px solid {{ k.bd }};border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px">
-                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#6B6B6B">{{ k.label }}</div>
-                <div style="font-size:15px;font-weight:700">{{ k.name }}</div><div style="font-size:13px;color:#6B6B6B">{{ k.lender }} · {{ k.fixTxt }}</div>
+                <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#595959">{{ k.label }}</div>
+                <div style="font-size:15px;font-weight:700">{{ k.name }}</div><div style="font-size:13px;color:#595959">{{ k.lender }} · {{ k.fixTxt }}</div>
                 <div style="font-size:14px"><strong>{{ k.rateTxt }}</strong> p.a. · comparison {{ k.compTxt }} · {{ k.repay }}/month</div>
                 <div style="font-size:13px;color:#4B4B4B">Cost: {{ k.cost5 }}</div>
                 <div style="font-size:13px;color:#0D6E6E;font-weight:600;line-height:1.4">{{ k.whyNot }}</div>
               </div></sc-for>
-              <div style="font-size:12px;color:#6B6B6B;line-height:1.5">5-year costs are estimates on your balance: interest month by month (for a fixed loan, its rate after the fixed period, at today's rates) plus the fees its rate sheet states. Not included: government charges, valuation and any costs on your current loan.</div>
+              <div style="font-size:12px;color:#595959;line-height:1.5">5-year costs are estimates on your balance: interest month by month (for a fixed loan, its rate after the fixed period, at today's rates) plus the fees its rate sheet states. Not included: government charges, valuation and any costs on your current loan.</div>
             </div>
             </sc-if>
             <sc-if value="{{ q.hasSplit }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:6px"><div style="font-size:15px;font-weight:700">Split loan</div><div style="font-size:14px;line-height:1.45">{{ q.splitTxt }}</div></div></sc-if>
@@ -440,11 +470,11 @@ a:hover{color:#E8730C}
             </div>
             </sc-if>
             <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
-            <div style="font-size:13px;color:#6B6B6B;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Compare loans · {{ q.loanTxt }} over {{ q.yrs }} yrs</div>
+            <div style="font-size:13px;color:#595959;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-top:6px">Compare loans · {{ q.loanTxt }} over {{ q.yrs }} yrs</div>
             <sc-for list="{{ q.rows }}" as="p" hint-placeholder-count="4">
               <button onClick="{{ p.onClick }}" style="text-align:left;border:2px solid {{ p.bd }};border-radius:14px;background:#fff;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px">
                 <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
-                  <div><div style="font-size:16px;font-weight:700">{{ p.name }}</div><div style="font-size:13px;color:#6B6B6B">{{ p.lender }} · {{ p.type }}</div></div>
+                  <div><div style="font-size:16px;font-weight:700">{{ p.name }}</div><div style="font-size:13px;color:#595959">{{ p.lender }} · {{ p.type }}</div></div>
                   <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:6px;background:{{ p.tagBg }};color:{{ p.tagFg }};white-space:nowrap">{{ p.tag }}</span>
                 </div>
                 <div style="display:flex;gap:16px;font-size:14px"><span><strong style="font-size:20px">{{ p.rateTxt }}</strong> p.a.</span><span style="color:#5B5B5B">Comp. {{ p.compTxt }}</span><span style="color:#5B5B5B;margin-left:auto">{{ p.repay }}/mo</span></div>
@@ -452,13 +482,22 @@ a:hover{color:#E8730C}
                 <sc-if value="{{ p.hasMatch }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#0D6E6E;font-weight:700">{{ p.matchTxt }}</div></sc-if>
               </button>
             </sc-for>
-            <sc-if value="{{ q.hasOut }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Not offered for your situation:</strong> {{ q.outTxt }}</div></sc-if>
-            <sc-if value="{{ q.hasLeft }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#6B6B6B;line-height:1.5"><strong>Left out by your choices:</strong> {{ q.leftTxt }}</div></sc-if>
+            <sc-if value="{{ q.hasOut }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#595959;line-height:1.5"><strong>Not offered for your situation:</strong> {{ q.outTxt }}</div></sc-if>
+            <sc-if value="{{ q.hasLeft }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#595959;line-height:1.5"><strong>Left out by your choices:</strong> {{ q.leftTxt }}</div></sc-if>
             <sc-if value="{{ v.lcSummary }}" hint-placeholder-val="{{ true }}"><button onClick="{{ toggleDetails }}" style="height:46px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer;color:{{ b.ink }}">Hide the details ▴</button></sc-if>
             </div>
             </sc-if>
             <div style="border-radius:12px;background:#F6F4F0;padding:12px;font-size:12px;color:#4B4B4B;line-height:1.5"><strong>Not the whole market.</strong> {{ q.marketNote }} {{ q.tmdNote }}</div>
-            <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
+            <div style="font-size:11px;color:#5E5E5E;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
+            <div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#595959;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div>
             <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
             <button onClick="{{ goPA }}" style="height:50px;border:1.5px solid {{ b.ink }};border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer">Start a pre-approval: {{ q.selName }}</button>
             <sc-if value="{{ v.lcNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button></sc-if>
@@ -480,7 +519,7 @@ a:hover{color:#E8730C}
                 <div style="display:flex;gap:12px;align-items:center;font-size:15px"><span style="width:28px;height:28px;border-radius:14px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{ n.n }}</span><span>{{ n.t }}</span></div>
               </sc-for>
             </div>
-            <div style="font-size:13px;color:#6B6B6B">We've filled in what we already know. Your progress saves as you go.</div>
+            <div style="font-size:13px;color:#595959">We've filled in what we already know. Your progress saves as you go.</div>
             <button onClick="{{ goID }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Start: photo of licence</button>
           </div>
         </sc-if>
@@ -498,15 +537,15 @@ a:hover{color:#E8730C}
                     <sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img src="{{ d.url }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
                     <span style="font-size:22px;position:relative">{{ d.icon }}</span>
                     <span style="font-size:13px;font-weight:700;position:relative">{{ d.label }}</span>
-                    <span style="font-size:12px;color:#6B6B6B;position:relative">{{ d.hint }}</span>
+                    <span style="font-size:12px;color:#595959;position:relative">{{ d.hint }}</span>
                   </label>
-                  <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ true }}"><a onClick="{{ d.onSample }}" style="font-size:12px;color:#6B6B6B;text-align:center;cursor:pointer;text-decoration:underline">Demo: use sample</a></sc-if>
+                  <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ true }}"><a role="button" tabindex="0" onClick="{{ d.onSample }}" style="font-size:12px;color:#595959;text-align:center;cursor:pointer;text-decoration:underline">Demo: use sample</a></sc-if>
                 </div>
               </sc-for>
             </div>
             <sc-if value="{{ v.ocrBusy }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#5B5B5B">Reading your licence…</div></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Title</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.title }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.title }}" as="c" hint-placeholder-count="5"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <sc-for list="{{ idFields }}" as="x" hint-placeholder-count="6">
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ x.label }}</span><input value="{{ x.value }}" onChange="{{ x.onChange }}" placeholder="{{ x.ph }}" style="height:46px;border:1px solid {{ x.bd }};background:{{ x.bg }};border-radius:10px;padding:0 14px;font-size:16px"></label>
@@ -541,13 +580,13 @@ a:hover{color:#E8730C}
           <div style="padding:20px 18px;display:flex;flex-direction:column;gap:16px">
             <div style="font-size:22px;font-weight:700">Work &amp; income</div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Employment type</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.emp }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.emp }}" as="c" hint-placeholder-count="5"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <sc-for list="{{ workFields }}" as="x" hint-placeholder-count="3">
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ x.label }}</span><input value="{{ x.value }}" onChange="{{ x.onChange }}" placeholder="{{ x.ph }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px"></label>
             </sc-for>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ v.timeLabel }}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.jobTime }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.jobTime }}" as="c" hint-placeholder-count="3"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <sc-if value="{{ v.needPrevJob }}" hint-placeholder-val="{{ false }}">
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Previous employer</span><input value="{{ f.prevEmployer }}" onChange="{{ on.prevEmployer }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px"></label>
@@ -562,9 +601,9 @@ a:hover{color:#E8730C}
                       <input type="file" accept="image/*,application/pdf" onChange="{{ d.onFile }}" style="display:none">
                       <span style="font-size:20px">{{ d.icon }}</span>
                       <span style="font-size:13px;font-weight:700">{{ d.label }}</span>
-                      <span style="font-size:11px;color:#6B6B6B">{{ d.hint }}</span>
+                      <span style="font-size:11px;color:#595959">{{ d.hint }}</span>
                     </label>
-                    <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ true }}"><a onClick="{{ d.onSample }}" style="font-size:12px;color:#6B6B6B;text-align:center;cursor:pointer;text-decoration:underline">Demo: use sample</a></sc-if>
+                    <sc-if value="{{ d.empty }}" hint-placeholder-val="{{ true }}"><a role="button" tabindex="0" onClick="{{ d.onSample }}" style="font-size:12px;color:#595959;text-align:center;cursor:pointer;text-decoration:underline">Demo: use sample</a></sc-if>
                   </div>
                 </sc-for>
               </div>
@@ -581,7 +620,7 @@ a:hover{color:#E8730C}
               <span style="font-size:16px;font-weight:700">{{ v.bankLabel }}</span>
               <span style="font-size:13px;color:#5B5B5B">Securely shares balances and debts via Open Banking (CDR). Read-only, and you can revoke it any time.</span>
             </button>
-            <div style="font-size:13px;color:#6B6B6B;text-align:center">or enter totals</div>
+            <div style="font-size:13px;color:#595959;text-align:center">or enter totals</div>
             <sc-for list="{{ moneyFields }}" as="x" hint-placeholder-count="4">
               <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ x.label }}</span><input inputmode="numeric" value="{{ x.value }}" onChange="{{ x.onChange }}" placeholder="$" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px"></label>
             </sc-for>
@@ -604,7 +643,7 @@ a:hover{color:#E8730C}
             <div style="font-size:22px;font-weight:700">Check &amp; send to {{ broker.firstName }}</div>
             <sc-for list="{{ review }}" as="r" hint-placeholder-count="4">
               <div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px">
-                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:700">{{ r.title }}</span><a onClick="{{ r.onEdit }}" style="font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline">Edit</a></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;font-weight:700">{{ r.title }}</span><a role="button" tabindex="0" onClick="{{ r.onEdit }}" style="font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline">Edit</a></div>
                 <div style="font-size:14px;color:#4B4B4B;margin-top:6px;line-height:1.5">{{ r.text }}</div>
               </div>
             </sc-for>
@@ -635,7 +674,7 @@ a:hover{color:#E8730C}
               </sc-for>
             </div>
             <a href="{{ v.tel }}" style="height:52px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.callTxt }}</a>
-            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
+            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a role="button" tabindex="0" onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
           </div>
         </sc-if>
 
@@ -648,26 +687,26 @@ a:hover{color:#E8730C}
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">First name</span><input value="{{ f.first }}" onChange="{{ on.first }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px;width:100%"></label><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Last name</span><input value="{{ f.surname }}" onChange="{{ on.surname }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px;width:100%"></label></div>
             <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Email (optional)</span><input type="email" value="{{ f.email }}" onChange="{{ on.email }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
             <sc-if value="{{ v.hasSlots }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Pick a time (Sydney time)</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ v.slotDayChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
-              <sc-if value="{{ v.hasMoreSlots }}" hint-placeholder-val="{{ false }}"><a onClick="{{ moreSlots }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">More days</a></sc-if>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><sc-for list="{{ v.slotChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
-              <sc-if value="{{ v.hasSlotErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.slotErr }}</div></sc-if>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ v.slotDayChips }}" as="c" hint-placeholder-count="5"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <sc-if value="{{ v.hasMoreSlots }}" hint-placeholder-val="{{ false }}"><a role="button" tabindex="0" onClick="{{ moreSlots }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">More days</a></sc-if>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><sc-for list="{{ v.slotChips }}" as="c" hint-placeholder-count="6"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <sc-if value="{{ v.hasSlotErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.slotErr }}</div></sc-if>
             </div></sc-if>
             <sc-if value="{{ v.noSlots }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best day</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptDay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptDay }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best time</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptTime }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptTime }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             </div></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">How would you like to meet?</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptHow }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptHow }}" as="c" hint-placeholder-count="2"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <button onClick="{{ requestAppt }}" disabled="{{ v.bookInvalid }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.bookOp }}">{{ v.bookBtn }}</button>
             <sc-if value="{{ v.hasBookUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ v.bookUrl }}" target="_blank" rel="noopener" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.calTxt }}</a></sc-if>
             <a href="{{ v.tel }}" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.callNowTxt }}</a>
-            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Your answers and contact details go to {{ broker.name }} only, to prepare for your appointment. Credit assistance by {{ v.disclosure }}</div>
+            <div style="font-size:12px;color:#595959;line-height:1.5">Your answers and contact details go to {{ broker.name }} only, to prepare for your appointment. Credit assistance by {{ v.disclosure }}</div>
           </div>
         </sc-if>
 
@@ -678,7 +717,7 @@ a:hover{color:#E8730C}
             <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.bookedHead }}</div>
             <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ v.bookedTxt }} Your loan check is saved, so there is nothing to repeat.</div>
             <a href="{{ v.tel }}" style="height:52px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.callTxt }}</a>
-            <a onClick="{{ backToCompare }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my comparison</a>
+            <a role="button" tabindex="0" onClick="{{ backToCompare }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my comparison</a>
           </div>
         </sc-if>
 
@@ -688,7 +727,7 @@ a:hover{color:#E8730C}
             <div style="font-size:26px;font-weight:700;line-height:1.15">Rates sent to your phone</div>
             <div style="font-size:15px;color:#5B5B5B;line-height:1.5">Your link stays live. When you're ready, tap "Get pre-approved" from the text. Everything you've entered is saved.</div>
             <button onClick="{{ goPA }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Get pre-approved now</button>
-            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
+            <sc-if value="{{ v.hasReports }}" hint-placeholder-val="{{ true }}"><a role="button" tabindex="0" onClick="{{ backToReports }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my reports</a></sc-if>
           </div>
         </sc-if>
       </div>
@@ -700,7 +739,7 @@ a:hover{color:#E8730C}
             <button onClick="{{ n.onClick }}" style="border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;color:{{ n.fg }}">
               <span style="width:28px;height:4px;border-radius:2px;background:{{ n.bar }}"></span>
               <span style="font-size:13px;font-weight:700">{{ n.label }}</span>
-              <span style="font-size:11px;color:#6B6B6B">{{ n.sub }}</span>
+              <span style="font-size:11px;color:#595959">{{ n.sub }}</span>
             </button>
           </sc-for>
         </nav>
@@ -716,17 +755,17 @@ a:hover{color:#E8730C}
           <div style="padding:16px;display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;gap:10px;align-items:center">
               <img src="{{ v.cover }}" alt="" style="width:72px;height:56px;object-fit:cover;border-radius:8px;background:#DCD7CF">
-              <div><div style="font-size:15px;font-weight:700">{{ L.street }}</div><div style="font-size:13px;color:#6B6B6B">{{ L.suburb }}</div></div>
+              <div><div style="font-size:15px;font-weight:700">{{ L.street }}</div><div style="font-size:13px;color:#595959">{{ L.suburb }}</div></div>
             </div>
             <sc-if value="{{ rv.isCore }}" hint-placeholder-val="{{ true }}">
               <div style="border-radius:14px;background:{{ b.tint }};padding:14px">
-                <div style="font-size:12px;font-weight:700;color:#6B6B6B;text-transform:uppercase;letter-spacing:.06em">Estimated value range</div>
+                <div style="font-size:12px;font-weight:700;color:#595959;text-transform:uppercase;letter-spacing:.06em">Estimated value range</div>
                 <div style="font-size:24px;font-weight:700;margin-top:2px">{{ L.core.est }}</div>
                 <div style="font-size:13px;color:#5B5B5B">Confidence: {{ L.core.conf }}</div>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
                 <sc-for list="{{ L.core.facts }}" as="k" hint-placeholder-count="4">
-                  <div style="border:1px solid #E7E2DA;border-radius:10px;padding:10px"><div style="font-size:12px;color:#6B6B6B">{{ k.k }}</div><div style="font-size:15px;font-weight:700">{{ k.v }}</div></div>
+                  <div style="border:1px solid #E7E2DA;border-radius:10px;padding:10px"><div style="font-size:12px;color:#595959">{{ k.k }}</div><div style="font-size:15px;font-weight:700">{{ k.v }}</div></div>
                 </sc-for>
               </div>
               <div style="font-size:15px;font-weight:700">Sales history</div>
@@ -735,7 +774,7 @@ a:hover{color:#E8730C}
               </sc-for>
               <div style="font-size:15px;font-weight:700">Comparable sales</div>
               <sc-for list="{{ L.core.comps }}" as="c" hint-placeholder-count="3">
-                <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #F1EEE9;padding-bottom:6px"><span>{{ c.a }}<br><span style="color:#6B6B6B;font-size:12px">{{ c.m }}</span></span><strong>{{ c.p }}</strong></div>
+                <div style="display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid #F1EEE9;padding-bottom:6px"><span>{{ c.a }}<br><span style="color:#595959;font-size:12px">{{ c.m }}</span></span><strong>{{ c.p }}</strong></div>
               </sc-for>
             </sc-if>
             <sc-if value="{{ rv.isDoc }}" hint-placeholder-val="{{ false }}">
@@ -743,10 +782,10 @@ a:hover{color:#E8730C}
                 <div style="font-size:14px;font-weight:700">{{ rv.summary }}</div>
                 <div style="height:8px;background:#E7E2DA;border-radius:4px;width:92%"></div><div style="height:8px;background:#E7E2DA;border-radius:4px;width:78%"></div><div style="height:8px;background:#E7E2DA;border-radius:4px;width:85%"></div><div style="height:8px;background:#E7E2DA;border-radius:4px;width:60%"></div>
               </div>
-              <div style="font-size:13px;color:#6B6B6B">{{ rv.meta }}</div>
+              <div style="font-size:13px;color:#595959">{{ rv.meta }}</div>
             </sc-if>
             <button style="height:48px;border-radius:12px;border:1.5px solid {{ b.ink }};background:#fff;font-weight:700;font-size:15px;cursor:pointer">Download PDF</button>
-            <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ v.dataModeBadge }} Reports are provided for information only. Seek independent advice.</div>
+            <div style="font-size:11px;color:#5E5E5E;line-height:1.5">{{ v.dataModeBadge }} Reports are provided for information only. Seek independent advice.</div>
           </div>
         </div>
       </sc-if>
@@ -756,11 +795,11 @@ a:hover{color:#E8730C}
     <sc-if value="{{ v.notApp }}" hint-placeholder-val="{{ true }}">
     <aside style="width:420px;max-width:100%;display:flex;flex-direction:column;gap:16px">
       <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #E7E2DA;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">Version · who's sharing</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">Version · who's sharing</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ versionPick }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.onClick }}" style="height:36px;padding:0 12px;border-radius:18px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;margin-top:4px">How the buyer arrived</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.source }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:36px;padding:0 12px;border-radius:18px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;margin-top:4px">Listing (synced from {{ v.crmName }})</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959;margin-top:4px">How the buyer arrived</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.source }}" as="c" hint-placeholder-count="3"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:36px;padding:0 12px;border-radius:18px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959;margin-top:4px">Listing (synced from {{ v.crmName }})</div>
         <div style="display:flex;flex-direction:column;gap:6px">
           <sc-for list="{{ listingPick }}" as="l" hint-placeholder-count="3">
             <button onClick="{{ l.onClick }}" style="display:flex;gap:10px;align-items:center;text-align:left;border:1.5px solid {{ l.bd }};background:#fff;border-radius:12px;padding:6px;cursor:pointer">
@@ -804,7 +843,7 @@ a:hover{color:#E8730C}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
       <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
-        <div style="background:#fff;border:1px solid #E7E2DA;border-radius:14px;padding:16px"><div style="font-size:13px;color:#6B6B6B;font-weight:600">{{ k.label }}</div><div style="font-size:30px;font-weight:700">{{ k.value }}</div></div>
+        <div style="background:#fff;border:1px solid #E7E2DA;border-radius:14px;padding:16px"><div style="font-size:13px;color:#595959;font-weight:600">{{ k.label }}</div><div style="font-size:30px;font-weight:700">{{ k.value }}</div></div>
       </sc-for>
     </div>
     <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px">
@@ -833,7 +872,7 @@ a:hover{color:#E8730C}
           <div style="padding:14px;display:flex;gap:12px">
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
               <div style="font-size:16px;font-weight:700">{{ l.street }}</div>
-              <div style="font-size:13px;color:#6B6B6B">{{ l.suburb }}</div>
+              <div style="font-size:13px;color:#595959">{{ l.suburb }}</div>
               <div style="font-size:13px;color:#5B5B5B">{{ l.openHome }}</div>
               <div style="font-size:13px;font-weight:600;margin-top:4px">{{ l.leads }} buyers · {{ l.syncedAt }}</div>
               <div style="display:flex;flex-direction:column;gap:3px;margin-top:6px">
@@ -854,20 +893,20 @@ a:hover{color:#E8730C}
     <div style="font-size:18px;font-weight:700">Buyer leads</div>
     <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;overflow:auto">
       <div style="min-width:820px">
-        <div style="display:grid;grid-template-columns:1.3fr 1.4fr 1.4fr 1fr 1.2fr .8fr;gap:12px;padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;border-bottom:1px solid #EEEBE6"><span>Buyer</span><span>Property</span><span>Came from</span><span>Finance</span><span>Stage</span><span>When</span></div>
+        <div style="display:grid;grid-template-columns:1.3fr 1.4fr 1.4fr 1fr 1.2fr .8fr;gap:12px;padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959;border-bottom:1px solid #EEEBE6"><span>Buyer</span><span>Property</span><span>Came from</span><span>Finance</span><span>Stage</span><span>When</span></div>
         <sc-for list="{{ leadRows }}" as="r" hint-placeholder-count="4">
           <div style="display:grid;grid-template-columns:1.3fr 1.4fr 1.4fr 1fr 1.2fr .8fr;gap:12px;padding:12px 16px;font-size:14px;border-bottom:1px solid #F1EEE9;align-items:center;background:{{ r.bg }}">
-            <span><strong>{{ r.name }}</strong><br><span style="color:#6B6B6B;font-size:13px">{{ r.mobile }}</span></span>
+            <span><strong>{{ r.name }}</strong><br><span style="color:#595959;font-size:13px">{{ r.mobile }}</span></span>
             <span>{{ r.street }}</span>
             <span style="color:#5B5B5B">{{ r.source }}</span>
             <span>{{ r.finance }}</span>
             <span><span style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:{{ r.stageBg }};color:{{ r.stageFg }}">{{ r.stage }}</span></span>
-            <span style="color:#6B6B6B;font-size:13px">{{ r.time }}</span>
+            <span style="color:#595959;font-size:13px">{{ r.time }}</span>
           </div>
         </sc-for>
       </div>
     </div>
-    <div style="font-size:13px;color:#6B6B6B">Every lead is written back to {{ v.crmName }} as a contact and activity on the listing, so agents keep working in their own system.</div>
+    <div style="font-size:13px;color:#595959">Every lead is written back to {{ v.crmName }} as a contact and activity on the listing, so agents keep working in their own system.</div>
   </main>
   </sc-if>
 
@@ -877,7 +916,7 @@ a:hover{color:#E8730C}
     <div><div style="font-size:30px;font-weight:700;letter-spacing:-0.01em">Broker portal</div><div style="font-size:15px;color:#5B5B5B">{{ broker.name }} · {{ b.name }} {{ b.sub }} {{ broker.office }} · ACL {{ broker.acl }}</div></div>
     <div style="display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start">
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;overflow:hidden">
-        <div style="padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;border-bottom:1px solid #EEEBE6">Finance requests</div>
+        <div style="padding:12px 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959;border-bottom:1px solid #EEEBE6">Finance requests</div>
         <sc-for list="{{ brokerList }}" as="r" hint-placeholder-count="3">
           <button onClick="{{ r.onClick }}" style="display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid #F1EEE9;border-left:4px solid {{ r.bd }};background:{{ r.bg }};cursor:pointer">
             <span style="font-size:15px;font-weight:700">{{ r.name }}</span>
@@ -894,7 +933,7 @@ a:hover{color:#E8730C}
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">
             <sc-for list="{{ bl.facts }}" as="k" hint-placeholder-count="6">
-              <div style="border:1px solid #EEEBE6;border-radius:10px;padding:10px;background:#FAF9F6"><div style="font-size:12px;color:#6B6B6B">{{ k.k }}</div><div style="font-size:15px;font-weight:700">{{ k.v }}</div></div>
+              <div style="border:1px solid #EEEBE6;border-radius:10px;padding:10px;background:#FAF9F6"><div style="font-size:12px;color:#595959">{{ k.k }}</div><div style="font-size:15px;font-weight:700">{{ k.v }}</div></div>
             </sc-for>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -911,10 +950,10 @@ a:hover{color:#E8730C}
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">
             <sc-for list="{{ bid.svc }}" as="k" hint-placeholder-count="5">
-              <div style="border:1px solid #EEEBE6;border-radius:10px;padding:10px;background:{{ k.bg }}"><div style="font-size:12px;color:#6B6B6B">{{ k.k }}</div><div style="font-size:16px;font-weight:700;color:{{ k.col }}">{{ k.v }}</div></div>
+              <div style="border:1px solid #EEEBE6;border-radius:10px;padding:10px;background:{{ k.bg }}"><div style="font-size:12px;color:#595959">{{ k.k }}</div><div style="font-size:16px;font-weight:700;color:{{ k.col }}">{{ k.v }}</div></div>
             </sc-for>
           </div>
-          <div style="font-size:12px;color:#6B6B6B">Preliminary assessment, indicative only. The lender's serviceability calculator is final. Products considered: {{ bid.considered }}.</div>
+          <div style="font-size:12px;color:#595959">Preliminary assessment, indicative only. The lender's serviceability calculator is final. Products considered: {{ bid.considered }}.</div>
           <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Why this product suits the client</span><input value="{{ bid.reason }}" onChange="{{ bid.onReason }}" placeholder="e.g. Lowest rate on panel with offset; client wants to reduce interest using savings" style="height:44px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px"></label>
           <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer"><input type="checkbox" checked="{{ bid.signed }}" onChange="{{ bid.onSign }}" style="width:20px;height:20px;margin:0;flex-shrink:0;accent-color:#2B2B2B">I've assessed this credit as not unsuitable and recommend it in the client's best interests.</label>
         </div>
@@ -942,7 +981,7 @@ a:hover{color:#E8730C}
         <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;overflow:auto">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:18px;font-weight:700">Products in the comparison</div><button onClick="{{ addProduct }}" style="height:38px;padding:0 14px;border-radius:10px;border:1.5px solid {{ b.ink }};background:#fff;font-weight:700;font-size:14px;cursor:pointer">+ Add white-label product</button></div>
           <div style="min-width:720px;display:flex;flex-direction:column">
-            <div style="display:grid;grid-template-columns:1.6fr 1.4fr 1fr .8fr .8fr .8fr;gap:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;padding:6px 0;border-bottom:1px solid #EEEBE6"><span>Product</span><span>Lender</span><span>Type</span><span>Rate %</span><span>Comp. %</span><span>Show</span></div>
+            <div style="display:grid;grid-template-columns:1.6fr 1.4fr 1fr .8fr .8fr .8fr;gap:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959;padding:6px 0;border-bottom:1px solid #EEEBE6"><span>Product</span><span>Lender</span><span>Type</span><span>Rate %</span><span>Comp. %</span><span>Show</span></div>
             <sc-for list="{{ productRows }}" as="p" hint-placeholder-count="5">
               <div style="display:grid;grid-template-columns:1.6fr 1.4fr 1fr .8fr .8fr .8fr;gap:10px;padding:8px 0;border-bottom:1px solid #F1EEE9;align-items:center">
                 <input value="{{ p.name }}" onChange="{{ p.onName }}" style="height:38px;border:1px solid #E2DED8;border-radius:8px;padding:0 10px;font-size:14px;font-weight:600;min-width:0">
@@ -954,7 +993,7 @@ a:hover{color:#E8730C}
               </div>
             </sc-for>
           </div>
-          <div style="font-size:13px;color:#6B6B6B">Lender panel products can also sync from the Open Banking product data feed. White-label and broker-only products are entered here and go live in the buyer app straight away.</div>
+          <div style="font-size:13px;color:#595959">Lender panel products can also sync from the Open Banking product data feed. White-label and broker-only products are entered here and go live in the buyer app straight away.</div>
         </div>
       </div>
     </div>
@@ -973,18 +1012,18 @@ a:hover{color:#E8730C}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;align-items:start">
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">Disclosures in use</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">Disclosures in use</div>
         <sc-for list="{{ disclosures }}" as="d" hint-placeholder-count="8">
           <div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #F1EEE9;padding:6px 0">
             <div><div style="font-size:14px;font-weight:700">{{ d.name }}</div><div style="font-size:12px;color:#5B5B5B">{{ d.where }}</div></div>
-            <span style="font-size:12px;font-weight:700;color:#2E7D4F;white-space:nowrap">{{ d.v }}</span>
+            <span style="font-size:12px;font-weight:700;color:#276B43;white-space:nowrap">{{ d.v }}</span>
           </div>
         </sc-for>
       </div>
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;overflow:auto">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">Consent register</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">Consent register</div>
         <div style="min-width:480px">
-          <div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;color:#6B6B6B;padding:6px 0;border-bottom:1px solid #EEEBE6"><span>Buyer</span><span>SMS</span><span>Credit Guide</span><span>Privacy</span><span>Credit check</span><span>Declaration</span></div>
+          <div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;color:#595959;padding:6px 0;border-bottom:1px solid #EEEBE6"><span>Buyer</span><span>SMS</span><span>Credit Guide</span><span>Privacy</span><span>Credit check</span><span>Declaration</span></div>
           <sc-for list="{{ consentRows }}" as="r" hint-placeholder-count="4">
             <div style="display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:6px;font-size:13px;padding:8px 0;border-bottom:1px solid #F1EEE9;align-items:center"><strong>{{ r.name }}</strong><span style="color:{{ r.c1 }}">{{ r.sms }}</span><span style="color:{{ r.c2 }}">{{ r.cg }}</span><span style="color:{{ r.c3 }}">{{ r.privacy }}</span><span style="color:{{ r.c4 }}">{{ r.credit }}</span><span style="color:{{ r.c5 }}">{{ r.decl }}</span></div>
           </sc-for>
@@ -992,12 +1031,12 @@ a:hover{color:#E8730C}
       </div>
     </div>
     <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px">
-      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">Audit trail</div>
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">Audit trail</div>
       <sc-for list="{{ auditRows }}" as="a" hint-placeholder-count="5">
-        <div style="display:grid;grid-template-columns:150px 170px 220px minmax(0,1fr);gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #F1EEE9"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B6B6B">{{ a.t }}</span><strong>{{ a.lead }}</strong><span>{{ a.event }}</span><span style="color:#5B5B5B">{{ a.detail }}</span></div>
+        <div style="display:grid;grid-template-columns:150px 170px 220px minmax(0,1fr);gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid #F1EEE9"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#595959">{{ a.t }}</span><strong>{{ a.lead }}</strong><span>{{ a.event }}</span><span style="color:#5B5B5B">{{ a.detail }}</span></div>
       </sc-for>
     </div>
-    <div style="font-size:13px;color:#6B6B6B;line-height:1.5">Records kept 7 years. ID and income documents are encrypted and visible to the licensee only. Partners see contact and stage, never financials. Disclosure wording is a draft template for review by a credit and privacy lawyer before go-live.</div>
+    <div style="font-size:13px;color:#595959;line-height:1.5">Records kept 7 years. ID and income documents are encrypted and visible to the licensee only. Partners see contact and stage, never financials. Disclosure wording is a draft template for review by a credit and privacy lawyer before go-live.</div>
   </main>
   </sc-if>
 
@@ -1008,7 +1047,7 @@ a:hover{color:#E8730C}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px;align-items:start">
 
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">1 · Brand</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">1 · Brand</div>
         <div style="display:flex;gap:8px"><input value="{{ site }}" onChange="{{ onSite }}" placeholder="Paste your website, e.g. ljhooker.com.au" style="flex:1;height:44px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px;min-width:0"><button onClick="{{ fetchBrand }}" style="height:44px;padding:0 14px;border-radius:10px;border:0;background:{{ b.ink }};color:#fff;font-weight:700;cursor:pointer">Auto-brand</button></div>
         <div style="font-size:13px;font-weight:600;color:#5B5B5B">Or pick a preset</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ presetPick }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
@@ -1024,8 +1063,8 @@ a:hover{color:#E8730C}
       </div>
 
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">2 · Who's sharing &amp; who receives finance leads</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.partnerType }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">2 · Who's sharing &amp; who receives finance leads</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ ch.partnerType }}" as="c" hint-placeholder-count="3"><button aria-pressed="{{ c.pressed }}" onClick="{{ c.onClick }}" style="height:38px;padding:0 13px;border-radius:19px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <sc-for list="{{ peopleFields }}" as="x" hint-placeholder-count="6">
             <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ x.label }}</span><input value="{{ x.value }}" onChange="{{ x.onChange }}" style="height:42px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px;min-width:0"></label>
@@ -1034,41 +1073,41 @@ a:hover{color:#E8730C}
       </div>
 
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">3 · {{ p.intHead }}</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">3 · {{ p.intHead }}</div>
         <input value="{{ v.intSearch }}" onChange="{{ onIntSearch }}" placeholder="Search your platform…" style="height:42px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <sc-for list="{{ intTiles }}" as="c" hint-placeholder-count="8">
             <div style="display:flex;flex-direction:column;gap:6px;border:1px solid {{ c.tileBd }};border-radius:10px;padding:10px">
               <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><span style="font-size:14px;font-weight:700;line-height:1.2">{{ c.name }}</span><span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:{{ c.typeCol }};white-space:nowrap">{{ c.typeLabel }}</span></div>
-              <span style="font-size:11px;color:#6B6B6B">{{ c.kind }}</span>
+              <span style="font-size:11px;color:#595959">{{ c.kind }}</span>
               <button onClick="{{ c.onClick }}" style="height:30px;border-radius:15px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:12px;font-weight:700;cursor:pointer">{{ c.label }}</button>
             </div>
           </sc-for>
         </div>
-        <div style="font-size:13px;color:#6B6B6B;line-height:1.5">{{ p.intNote }} Connection types are planned and need confirming with each vendor.</div>
+        <div style="font-size:13px;color:#595959;line-height:1.5">{{ p.intNote }} Connection types are planned and need confirming with each vendor.</div>
       </div>
 
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">4 · Report sources</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">4 · Report sources</div>
         <div style="font-size:13px;font-weight:600;color:#5B5B5B">Property data (CoreLogic RP Data)</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ dataModes }}" as="c" hint-placeholder-count="3"><button onClick="{{ c.onClick }}" style="height:36px;padding:0 12px;border-radius:18px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
         <div style="font-size:13px;color:#4B4B4B;line-height:1.45;background:#FAF9F6;border-radius:10px;padding:10px">{{ v.dataModeDesc }}</div>
         <sc-for list="{{ sources }}" as="r" hint-placeholder-count="5">
           <div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #F1EEE9;padding-bottom:8px">
             <div><div style="font-size:15px;font-weight:700">{{ r.name }}</div><div style="font-size:13px;color:#5B5B5B;line-height:1.4">{{ r.how }}</div></div>
-            <span style="font-size:12px;font-weight:700;color:#2E7D4F;white-space:nowrap">{{ r.status }}</span>
+            <span style="font-size:12px;font-weight:700;color:#276B43;white-space:nowrap">{{ r.status }}</span>
           </div>
         </sc-for>
-        <div style="font-size:13px;color:#6B6B6B">Free to buyers. Reports are cached per address, so later buyers get them instantly.</div>
+        <div style="font-size:13px;color:#595959">Free to buyers. Reports are cached per address, so later buyers get them instantly.</div>
       </div>
 
       <div style="background:#fff;border:1px solid #E7E2DA;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B">5 · Send to a client (accountants &amp; conveyancers)</div>
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#595959">5 · Send to a client (accountants &amp; conveyancers)</div>
         <div style="font-size:14px;color:#5B5B5B">Two fields. The client gets a branded link with the reports and finance check.</div>
         <input type="tel" value="{{ share.mobile }}" onChange="{{ onShare.mobile }}" placeholder="Client mobile" style="height:44px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px">
         <input value="{{ share.address }}" onChange="{{ onShare.address }}" placeholder="Property address" style="height:44px;border:1px solid #D6D1C9;border-radius:10px;padding:0 12px;font-size:15px">
         <button onClick="{{ sendShare }}" style="height:46px;border-radius:10px;border:0;background:{{ b.accent }};color:#fff;font-weight:700;font-size:15px;cursor:pointer">Text link to client</button>
-        <sc-if value="{{ v.shareSent }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#2E7D4F">Sent. The lead appears in the dashboard.</div></sc-if>
+        <sc-if value="{{ v.shareSent }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;font-weight:600;color:#276B43">Sent. The lead appears in the dashboard.</div></sc-if>
       </div>
     </div>
   </main>
@@ -1100,7 +1139,7 @@ class Component extends DCLogic {
   img(id) { return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=900&q=70'; }
   presets() {
     return {
-      'LJ Hooker': { name: 'LJ Hooker', sub: 'Home Loans', ink: '#2B2B2B', accent: '#E8730C', bar1: '#FDB913', bar2: '#F58220', bar3: '#E2231A', tint: '#FFF5EA' },
+      'LJ Hooker': { name: 'LJ Hooker', sub: 'Home Loans', ink: '#2B2B2B', accent: '#B85500', bar1: '#FDB913', bar2: '#F58220', bar3: '#E2231A', tint: '#FFF5EA' },
       'BetterWayLoan': { name: 'Better Way Loan', sub: '', ink: '#0B1F33', accent: '#0D6E6E', bar1: '#D9B97E', bar2: '#A8834A', bar3: '#0B1F33', tint: '#F7F5F0' },
       'Neutral': { name: 'HomeReady', sub: 'Buyer reports', ink: '#25303B', accent: '#B5532C', bar1: '#E9C46A', bar2: '#B5532C', bar3: '#25303B', tint: '#F6F1EA' }
     };
@@ -1183,7 +1222,7 @@ class Component extends DCLogic {
         { t: '20 Oct, 11:20:12 am', lead: 'Priya & Tom Nair', event: 'Credit Guide received', detail: 'v1.2 shown before any rates' },
         { t: '20 Oct, 11:18:47 am', lead: 'Priya & Tom Nair', event: 'SMS & contact consent', detail: 'Mobile verified 0433 210 978' }], liveConsents: {}, bid: {}, notify: [], dataMode: 'Sandbox (test data)', intSearch: '', connecting: null, apiKey: '', cgChecked: false, cgAccepted: false,
       view: 'buyer', step: 'landing', photo: 0, brand: { ...(this.presets()[pk] || this.presets()['BetterWayLoan']) }, preset: pk,
-      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '' },
+      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '', photo: './broker.jpg', member: 'FBAA member', reviewsUrl: '' },
       agent: { name: 'Sarah Mitchell', agency: 'Example Realty' },
       listings, listingId: 'L1', source: 'Open-home QR', f: this.defaultsF(listings[0].price), finance: null, bp: 'Ordering…', reportKey: null, docs: {}, ocrBusy: false, bankDone: false,
       consent: { a: false, b: false, c: false }, selProduct: '', leadProducts: [], catalog: [], leads: this.seedLeads(), products: this.seedProducts(), log: [], brokerLeadId: 's2',
@@ -1418,10 +1457,10 @@ class Component extends DCLogic {
     const PR = this.profiles(), P = PR[s.partnerType] || PR['Real estate agent'];
     const pov = (s.partners || {})[s.partnerType] || {};
     const sharer = { name: pov.name ?? P.who, agency: pov.agency ?? P.org };
-    const chip = (field, opts, after) => opts.map(o => { const sel = f[field] === o; return { label: o, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => { this.setF(field, o); after && after(o); } }; });
+    const chip = (field, opts, after) => opts.map(o => { const sel = f[field] === o; return { label: o, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => { this.setF(field, o); after && after(o); } }; });
     const mchip = (field, opts) => opts.map(o => { const cur = Array.isArray(f[field]) ? f[field] : [], sel = cur.includes(o);
-      return { label: (sel ? '✓ ' : '') + o, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => this.setF(field, sel ? cur.filter(x => x !== o) : cur.concat([o])) }; });
-    const stChip = (key, opts, fn) => opts.map(o => { const sel = s[key] === o; return { label: o, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => fn ? fn(o) : this.setState({ [key]: o }) }; });
+      return { label: (sel ? '✓ ' : '') + o, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => this.setF(field, sel ? cur.filter(x => x !== o) : cur.concat([o])) }; });
+    const stChip = (key, opts, fn) => opts.map(o => { const sel = s[key] === o; return { label: o, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => fn ? fn(o) : this.setState({ [key]: o }) }; });
     const on = {}; Object.keys(f).forEach(k => { on[k] = e => this.setF(k, e.target.value); });
     const field = (k, label, ph) => ({ label, value: f[k], ph: ph || '', onChange: on[k], bd: '#D6D1C9', bg: '#fff' });
 
@@ -1717,7 +1756,7 @@ class Component extends DCLogic {
     // docs tiles
     const dv = (k, label, hint, icon) => { const d = s.docs[k]; const has = !!d; const isImg = has && d !== 'sample';
       return { label: has ? (isImg ? '' : label + ' ✓') : label, hint: has ? (isImg ? '' : 'Sample attached') : hint, icon: has ? (isImg ? '' : '✓') : icon, hasImg: isImg, url: isImg ? d : '', empty: !has,
-        bd: has ? '#2E7D4F' : '#B9B3A9', bg: has ? '#EEF7F1' : '#FAF9F6',
+        bd: has ? '#276B43' : '#B9B3A9', bg: has ? '#EEF7F1' : '#FAF9F6',
         onFile: (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; const url = URL.createObjectURL(file); this.gotDoc(k, file.type.startsWith('image') ? url : 'sample', file); },
         onSample: () => this.gotDoc(k, 'sample') }; };
     const selfEmp = f.emp === 'Self-employed';
@@ -1748,11 +1787,11 @@ class Component extends DCLogic {
     const timeline = tl.map((t, i) => ({ label: t, dot: i <= tIdx ? b.accent : '#D6D1C9', w: i === tIdx + 1 ? 700 : 500 }));
 
     // agent
-    const stageCol = (st3) => ({ 'Reports sent': ['#F1EEE9', '#4B4B4B'], 'Indicative rate': ['#FFF1D6', '#7A5200'], 'Pre-approval submitted': [b.accent, '#fff'], 'Offer sent': ['#2E7D4F', '#fff'] }[st3] || ['#F1EEE9', '#4B4B4B']);
+    const stageCol = (st3) => ({ 'Reports sent': ['#F1EEE9', '#4B4B4B'], 'Indicative rate': ['#FFF1D6', '#7A5200'], 'Pre-approval submitted': [b.accent, '#fff'], 'Offer sent': ['#276B43', '#fff'] }[st3] || ['#F1EEE9', '#4B4B4B']);
     const leadRows = s.leads.map(l => { const LL = s.listings.find(x => x.id === l.listingId) || L; const c = stageCol(l.stage);
       return { name: l.name, mobile: l.mobile, street: LL.street, source: l.source, finance: l.finance, stage: l.stage, stageBg: c[0], stageFg: c[1], time: l.time, bg: l.live ? b.tint : '#fff' }; });
     const qr = (id) => 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=' + encodeURIComponent('https://buy.' + b.name.toLowerCase().replace(/[^a-z]/g, '') + '.app/l/' + id);
-    const listingCards = s.listings.map(l => ({ ...l, img: l.photos[0], qr: qr(l.id), leads: s.leads.filter(x => x.listingId === l.id).length, syncedAt: l.syncedAt || 'Synced 9:02am', auto: [['Property report', 'CoreLogic API', true], ['Building & pest', l.bpUploaded ? 'From ' + (s.crm[0] || 'CRM') : 'Awaiting upload', l.bpUploaded], ['Strata', l.strata ? 'From CRM docs' : 'N/A', true], ['Title search', 'Auto-ordered', true], ['Contract of sale', 'From ' + (s.crm[0] || 'CRM'), true]].map(([name, src, ok]) => ({ name, status: (ok ? '✓ ' : '… ') + src, col: ok ? '#2E7D4F' : '#9A6A00' })), reportsTxt: l.bpUploaded ? '5 reports ready' : 'B&P ordered on demand',
+    const listingCards = s.listings.map(l => ({ ...l, img: l.photos[0], qr: qr(l.id), leads: s.leads.filter(x => x.listingId === l.id).length, syncedAt: l.syncedAt || 'Synced 9:02am', auto: [['Property report', 'CoreLogic API', true], ['Building & pest', l.bpUploaded ? 'From ' + (s.crm[0] || 'CRM') : 'Awaiting upload', l.bpUploaded], ['Strata', l.strata ? 'From CRM docs' : 'N/A', true], ['Title search', 'Auto-ordered', true], ['Contract of sale', 'From ' + (s.crm[0] || 'CRM'), true]].map(([name, src, ok]) => ({ name, status: (ok ? '✓ ' : '… ') + src, col: ok ? '#276B43' : '#9A6A00' })), reportsTxt: l.bpUploaded ? '5 reports ready' : 'B&P ordered on demand',
       onOpen: () => this.setState({ view: 'buyer', listingId: l.id, step: 'landing', photo: 0, f: { ...s.f, price: this.money(l.price) } }),
       onCopy: () => { try { navigator.clipboard.writeText('https://buy.app/l/' + l.id); } catch (e) {} this.log('share.copyLink', l.street + ' link copied'); } }));
     const kpis = [{ label: 'Buyers captured', value: s.leads.length }, { label: 'Finance not arranged', value: s.leads.filter(l => l.finance === 'Not arranged' || l.finance === 'Has a loan').length },
@@ -1765,11 +1804,11 @@ class Component extends DCLogic {
     const bl = { name: blRaw.name, mobile: blRaw.mobile, street: blL.street, source: blRaw.source, product: blRaw.product || '—', rateTxt: blRaw.rate ? Number(blRaw.rate).toFixed(2) + '%' : '—',
       facts: blRaw.facts || [{ k: 'Status', v: blRaw.stage }], docs: blRaw.docs || ['No documents yet'], offerTxt: blRaw.offer ? 'Sent: ' + blRaw.offer.productName + ' at ' + Number(blRaw.offer.rate).toFixed(2) + '%' : 'Not sent yet' };
     const brokerList = finLeads.map(l => { const isSel = l.id === blRaw.id; const LL = s.listings.find(x => x.id === l.listingId) || L;
-      return { name: l.name, street: LL.street, stage: l.stage, stageFg: l.stage === 'Offer sent' ? '#2E7D4F' : b.accent, bd: isSel ? b.accent : 'transparent', bg: isSel ? b.tint : '#fff', onClick: () => this.setState({ brokerLeadId: l.id }) }; });
+      return { name: l.name, street: LL.street, stage: l.stage, stageFg: l.stage === 'Offer sent' ? '#276B43' : b.accent, bd: isSel ? b.accent : 'transparent', bg: isSel ? b.tint : '#fff', onClick: () => this.setState({ brokerLeadId: l.id }) }; });
     const offerPick = s.products.map(p => { const isSel = s.offer.productId === p.id; return { label: p.name, bg: isSel ? b.ink : '#fff', fg: isSel ? '#fff' : b.ink, bd: isSel ? b.ink : '#D6D1C9', onClick: () => this.setState(st2 => ({ offer: { ...st2.offer, productId: p.id, rate: p.base } })) }; });
     const updP = (i, k) => (e) => { const val = e.target.value; this.setState(st2 => ({ products: st2.products.map((p, j) => j === i ? { ...p, [k]: val } : p) })); };
     const productRows = s.products.map((p, i) => ({ ...p, onName: updP(i, 'name'), onLender: updP(i, 'lender'), onType: updP(i, 'type'), onBase: updP(i, 'base'), onComp: updP(i, 'comp'),
-      showTxt: p.show ? 'Live' : 'Hidden', bg: p.show ? b.ink : '#fff', fg: p.show ? '#fff' : '#6B6B6B', bd: p.show ? b.ink : '#D6D1C9',
+      showTxt: p.show ? 'Live' : 'Hidden', bg: p.show ? b.ink : '#fff', fg: p.show ? '#fff' : '#595959', bd: p.show ? b.ink : '#D6D1C9',
       onToggle: () => this.setState(st2 => ({ products: st2.products.map((x, j) => j === i ? { ...x, show: !x.show } : x) })) }));
 
     // setup
@@ -1782,7 +1821,7 @@ class Component extends DCLogic {
     const peopleFields = [{ label: 'Your name', value: sharer.name, onChange: setSharer('name') }, { label: 'Business / office', value: sharer.agency, onChange: setSharer('agency') }]
       .concat([['broker', 'name', 'Broker name'], ['broker', 'phone', 'Broker mobile'], ['broker', 'email', 'Broker email'], ['broker', 'acl', 'ACL number'], ['broker', 'licensee', 'Licensee'], ['broker', 'crn', 'Credit representative number'], ['broker', 'bookingUrl', 'Booking link (https://, optional)']].map(([g, k, l]) => ({ label: l, value: s[g][k], onChange: setP(g, k) })));
     const crmList = P.ints;
-    const crmRows = crmList.map(([n, kind]) => { const c = s.crm.includes(n); return { name: n, kind, label: c ? 'Connected' : 'Connect', bg: c ? '#2E7D4F' : '#fff', fg: c ? '#fff' : b.ink, bd: c ? '#2E7D4F' : b.ink,
+    const crmRows = crmList.map(([n, kind]) => { const c = s.crm.includes(n); return { name: n, kind, label: c ? 'Connected' : 'Connect', bg: c ? '#276B43' : '#fff', fg: c ? '#fff' : b.ink, bd: c ? '#276B43' : b.ink,
       onClick: () => { if (c) { this.setState(st2 => ({ crm: st2.crm.filter(x => x !== n) })); return; } this.log('crm.connect', 'OAuth → ' + n + ' · scopes: listings, contacts, open_homes, documents'); this.svc('crm.connect', n).then(() => this.setState(st2 => ({ crm: [...st2.crm, n] }))); } }; });
     const sources = [
       { name: 'Property report', how: 'CoreLogic RP Data API: AVM, sales history, comparables, suburb data', status: 'Connected' },
@@ -1965,7 +2004,7 @@ class Component extends DCLogic {
           // slots grouped by day: day buttons (5 at first, "More days" for the rest), then the chosen day's times
           const sl = s.slots || [], dayOf = x => x.label.slice(0, x.label.lastIndexOf(', ')), timeOf = x => x.label.slice(x.label.lastIndexOf(', ') + 2);
           const days = [...new Set(sl.map(x => x.day))], pick = days.includes(s.slotDay) ? s.slotDay : days[0];
-          const chip = (sel, label, onClick) => ({ label, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick });
+          const chip = (sel, label, onClick) => ({ label, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick });
           return {
             slotDayChips: (s.slotsAll ? days : days.slice(0, 5)).map(d => chip(d === pick, dayOf(sl.find(x => x.day === d)), () => this.setState({ slotDay: d }))),
             slotChips: sl.filter(x => x.day === pick).map(x => chip(f.apptSlot === x.slot, timeOf(x), () => this.setF('apptSlot', x.slot))),
@@ -1975,6 +2014,10 @@ class Component extends DCLogic {
         bookInvalid: !f.first.trim() || ((s.slots || []).length > 0 && !(s.slots || []).some(x => x.slot === f.apptSlot)) || !!s.booking,
         bookOp: f.first.trim() && (!(s.slots || []).length || (s.slots || []).some(x => x.slot === f.apptSlot)) && !s.booking ? 1 : 0.4,
         bookIntro: (s.slots || []).length ? 'No obligation. Pick a time that suits you. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.' : 'No obligation. Pick what suits and ' + s.broker.firstName + ' will confirm a time. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.',
+        brPhoto: s.broker.photo || './broker.jpg',
+        brLine: 'Your mortgage broker in ' + (s.broker.office || 'Greater Western Sydney') + ' · ' + (s.broker.member || 'FBAA member') + ' · complaints go to AFCA (free and independent)',
+        brLicence: (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'Credit representative') + ' of ' + (s.broker.licensee || 'LJ Hooker Home Loans') + ', Australian Credit Licence ' + s.broker.acl,
+        hasReviews: /^https:\/\//.test(s.broker.reviewsUrl || ''), reviewsUrl: s.broker.reviewsUrl || '',
         bookBtn: s.booking ? 'Booking…' : (s.slots || []).length ? 'Book this time' : 'Request my appointment',
         bookedHead: s.bookedLabel ? 'You\'re booked' : 'Request sent to ' + s.broker.firstName,
         bookedTxt: s.bookedLabel ? s.bookedLabel + ' (Sydney time): a free 15-minute ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting' }[f.apptHow] || 'call') + ' with ' + s.broker.firstName + '.' + (f.email ? ' We\'ve emailed you a confirmation with a link to add it to your calendar.' : '') : s.broker.firstName + ' will contact you within 1 business day to confirm a ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : '') + '.',
@@ -2069,8 +2112,8 @@ class Component extends DCLogic {
         const when = new Date().toLocaleString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
         const html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your loan check · ' + e(when) + '</title><style>'
           + 'body{font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;color:#2B2B2B;max-width:680px;margin:0 auto;padding:20px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 6px;border-bottom:2px solid #E7E2DA;padding-bottom:4px}'
-          + '.hero{border:2px solid #0B1F33;border-radius:12px;padding:14px;margin-top:14px}.big{font-size:30px;font-weight:800}.mut{color:#6B6B6B;font-size:13px}table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px solid #F1EEE9;vertical-align:top}td+td{text-align:right;font-weight:600;padding-left:12px}'
-          + '.loan{border:1px solid #E7E2DA;border-radius:10px;padding:10px;margin:6px 0}.fine{font-size:11px;color:#6B6B6B;margin-top:18px}@media print{body{padding:0}.noprint{display:none}}</style></head><body>'
+          + '.hero{border:2px solid #0B1F33;border-radius:12px;padding:14px;margin-top:14px}.big{font-size:30px;font-weight:800}.mut{color:#595959;font-size:13px}table{width:100%;border-collapse:collapse}td{padding:5px 0;border-bottom:1px solid #F1EEE9;vertical-align:top}td+td{text-align:right;font-weight:600;padding-left:12px}'
+          + '.loan{border:1px solid #E7E2DA;border-radius:10px;padding:10px;margin:6px 0}.fine{font-size:11px;color:#595959;margin-top:18px}@media print{body{padding:0}.noprint{display:none}}</style></head><body>'
           + '<p class="noprint mut">To keep this: use Share or Print, then Save as PDF.</p>'
           + '<h1>Your home loan check</h1><div class="mut">' + e(when) + ' · ' + e(f.mobile) + '</div>'
           + '<div class="hero"><div class="mut">' + e(q.heroKicker) + '</div><div style="font-size:18px;font-weight:700">' + e(q.recName) + '</div><div class="mut">' + e(q.recLender) + '</div>'
@@ -2230,14 +2273,14 @@ class Component extends DCLogic {
     const repay = this.pmt(offRate + 3, loan), surplus = net - hem - commit - repay;
     const svc = [
       { k: 'Net income / month (est.)', v: this.money(net) }, { k: 'Living expenses (HEM benchmark)', v: this.money(hem) }, { k: 'Existing commitments', v: this.money(commit) },
-      { k: 'Repayment @ ' + (offRate + 3).toFixed(2) + '% assessment rate', v: this.money(repay) }, { k: 'Monthly surplus', v: this.money(surplus), col: surplus >= 0 ? '#2E7D4F' : '#B3261E', bg: surplus >= 0 ? '#EEF7F1' : '#FCEDEC' }
+      { k: 'Repayment @ ' + (offRate + 3).toFixed(2) + '% assessment rate', v: this.money(repay) }, { k: 'Monthly surplus', v: this.money(surplus), col: surplus >= 0 ? '#276B43' : '#B3261E', bg: surplus >= 0 ? '#EEF7F1' : '#FCEDEC' }
     ].map(x => ({ col: '#2B2B2B', bg: '#FAF9F6', ...x }));
     const bidOk = bidRec.reqs.length > 0 && (bidRec.reason || '').length > 5 && bidRec.signed;
     const bid = {
       reqs: reqOpts.map(o => ({ label: o, ...chipS(bidRec.reqs.includes(o)), onClick: () => setBid({ reqs: bidRec.reqs.includes(o) ? bidRec.reqs.filter(x => x !== o) : [...bidRec.reqs, o] }) })),
       svc, considered: Q.rows.slice(0, 3).map(p => p.name).join(', '), reason: bidRec.reason, signed: !!bidRec.signed,
       onReason: (e) => setBid({ reason: e.target.value }), onSign: () => setBid({ signed: !bidRec.signed }),
-      blocked: !bidOk, op: bidOk ? 1 : 0.4, status: bidOk ? '✓ Complete' : 'Incomplete: offer locked', statusCol: bidOk ? '#2E7D4F' : '#9A6A00'
+      blocked: !bidOk, op: bidOk ? 1 : 0.4, status: bidOk ? '✓ Complete' : 'Incomplete: offer locked', statusCol: bidOk ? '#276B43' : '#9A6A00'
     };
     const rateSteps = [
       { n: 1, t: 'Enter the product', d: 'Name, lender, rate and comparison rate in the table below. Rates feed straight from here.' },
@@ -2257,19 +2300,19 @@ class Component extends DCLogic {
       { name: 'Best interests record', where: 'Broker portal; required before an offer', v: 'Enforced' },
       { name: 'SMS consent & opt-out', where: 'Every text includes STOP to opt out', v: 'Active' }
     ];
-    const tick = (x) => x ? '✓ ' + x : '—', col = (x) => x ? '#2E7D4F' : '#B9B3A9';
+    const tick = (x) => x ? '✓ ' + x : '—', col = (x) => x ? '#276B43' : '#B9B3A9';
     const consentRows = s.leads.map(l => { const c = l.id === 'live' ? (s.liveConsents || {}) : (l.consents || {}); return { name: l.name, sms: tick(c.sms), cg: tick(c.cg), privacy: tick(c.privacy), credit: tick(c.credit), decl: tick(c.decl), c1: col(c.sms), c2: col(c.cg), c3: col(c.privacy), c4: col(c.credit), c5: col(c.decl) }; });
     const auditRows = (s.audit || []).slice(0, 40);
     const ITYPE = { 'Rex': 'oauth', 'VaultRE': 'apikey', 'Agentbox': 'partner', 'MyDesktop': 'zapier', 'Box+Dice': 'apikey', 'Eagle Software': 'partner', 'PropertyMe': 'oauth', 'PropertyTree': 'partner', 'Console Cloud': 'partner', 'HubSpot': 'oauth', 'Pipedrive': 'oauth', 'Salesforce': 'oauth', 'Domain listing URL': 'manual', 'realestate.com.au URL': 'manual', 'Xero Practice Manager': 'oauth', 'MYOB Practice': 'partner', 'FYI Docs': 'zapier', 'Karbon': 'apikey', 'APS': 'partner', 'Practice Ignition': 'zapier', 'Xplan': 'partner', 'AdviserLogic': 'apikey', 'Midwinter': 'partner', 'Salesforce FSC': 'oauth', 'Plutosoft': 'partner', 'LEAP': 'partner', 'Smokeball': 'partner', 'Actionstep': 'oauth', 'PEXA': 'partner', 'InfoTrack': 'apikey', 'Settle Easy': 'email', 'Email-in (any system)': 'email', 'Manual upload': 'manual' };
-    const TL = { oauth: ['1-click', '#2E7D4F'], apikey: ['API key', '#2F5F8A'], partner: ['Partner approval', '#9A6A00'], zapier: ['Zapier', '#B5532C'], email: ['Email-in', '#5B4B8A'], manual: ['Manual', '#6B6B6B'] };
+    const TL = { oauth: ['1-click', '#276B43'], apikey: ['API key', '#2F5F8A'], partner: ['Partner approval', '#9A6A00'], zapier: ['Zapier', '#B5532C'], email: ['Email-in', '#5B4B8A'], manual: ['Manual', '#595959'] };
     const all = [...P.ints, ['Email-in (any system)', 'Forward listing emails & PDFs'], ['Manual upload', 'Paste URL or drag PDFs']];
     const qy = (s.intSearch || '').toLowerCase();
     const notify = s.notify || [];
     const intTiles = all.filter(([n]) => !qy || n.toLowerCase().includes(qy)).map(([name, kind]) => {
       const type = ITYPE[name] || 'apikey', conn = s.crm.includes(name), nt = notify.includes(name);
-      return { name, kind, typeLabel: TL[type][0], typeCol: TL[type][1], tileBd: conn ? '#2E7D4F' : '#E7E2DA',
+      return { name, kind, typeLabel: TL[type][0], typeCol: TL[type][1], tileBd: conn ? '#276B43' : '#E7E2DA',
         label: conn ? 'Connected ✓' : type === 'partner' ? (nt ? 'We\'ll notify you' : 'Notify me') : 'Connect',
-        bg: conn ? '#2E7D4F' : '#fff', fg: conn ? '#fff' : b.ink, bd: conn ? '#2E7D4F' : b.ink,
+        bg: conn ? '#276B43' : '#fff', fg: conn ? '#fff' : b.ink, bd: conn ? '#276B43' : b.ink,
         onClick: () => conn ? this.setState(st2 => ({ crm: st2.crm.filter(x => x !== name) })) : this.setState({ connecting: name, apiKey: '' }) };
     });
     const cn = s.connecting, ct = cn ? (ITYPE[cn] || 'apikey') : 'oauth';
