@@ -196,6 +196,7 @@
     ['Where should we send your full loan check?', 'إلى أين نرسل فحص قرضك الكامل؟', 'Chúng tôi nên gửi kết quả kiểm tra đầy đủ đến đâu?', '我们应把完整的贷款检查结果发送到哪里？', 'हम आपका पूरा लोन चेक कहाँ भेजें?'],
     ["Your email and mobile are all we need. We email you a code to confirm it's you.", 'كل ما نحتاجه هو بريدك الإلكتروني ورقم جوالك. نرسل لك رمزًا بالبريد الإلكتروني للتأكد من هويتك.', 'Chúng tôi chỉ cần email và số di động của bạn. Chúng tôi gửi mã qua email để xác nhận đó là bạn.', '我们只需要您的电子邮箱和手机号。我们会通过电子邮件发送验证码，确认是您本人。', 'हमें बस आपका ईमेल और मोबाइल चाहिए। आपकी पुष्टि के लिए हम आपको ईमेल पर एक कोड भेजते हैं।'],
     ['Email address', 'البريد الإلكتروني', 'Địa chỉ email', '电子邮箱地址', 'ईमेल पता'],
+    ["Your name, email and mobile are all we need. We email you a code to confirm it's you.", 'كل ما نحتاجه هو اسمك وبريدك الإلكتروني ورقم جوالك. نرسل لك رمزًا بالبريد الإلكتروني للتأكد من هويتك.', 'Chúng tôi chỉ cần tên, email và số di động của bạn. Chúng tôi gửi mã qua email để xác nhận đó là bạn.', '我们只需要您的姓名、电子邮箱和手机号。我们会通过电子邮件发送验证码，确认是您本人。', 'हमें बस आपका नाम, ईमेल और मोबाइल चाहिए। आपकी पुष्टि के लिए हम आपको ईमेल पर एक कोड भेजते हैं।'],
     ['Mobile number', 'رقم الجوال', 'Số di động', '手机号码', 'मोबाइल नंबर'],
     ['6-digit code', 'رمز مكوّن من 6 أرقام', 'Mã 6 chữ số', '6 位验证码', '6 अंकों का कोड'],
     ['Email me a code', 'أرسل لي رمزًا بالبريد الإلكتروني', 'Gửi mã qua email cho tôi', '通过电子邮件给我发验证码', 'मुझे ईमेल पर कोड भेजें'],

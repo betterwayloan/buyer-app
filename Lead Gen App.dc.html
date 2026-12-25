@@ -144,7 +144,11 @@ a:hover{color:#E8730C}
               <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
             </div></sc-if>
             <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.mobileTitle }}</div>
-            <div style="font-size:15px;color:#5B5B5B">Your email and mobile are all we need. We email you a code to confirm it's you.</div>
+            <div style="font-size:15px;color:#5B5B5B">Your name, email and mobile are all we need. We email you a code to confirm it's you.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <input autocomplete="given-name" aria-label="First name" placeholder="First name" value="{{ f.first }}" onChange="{{ on.first }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0;width:100%">
+              <input autocomplete="family-name" aria-label="Last name" placeholder="Last name" value="{{ f.surname }}" onChange="{{ on.surname }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0;width:100%">
+            </div>
             <input type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="you@example.com" value="{{ f.email }}" onChange="{{ on.email }}" style="height:56px;border:1.5px solid {{ b.ink }};border-radius:12px;font-size:18px;padding:0 14px;outline:0;min-width:0">
             <div style="display:flex;border:1.5px solid {{ b.ink }};border-radius:12px;height:56px;align-items:center;overflow:hidden">
               <span style="padding:0 12px;font-size:17px;font-weight:600;border-right:1px solid #E2DED8;height:100%;display:flex;align-items:center">+61</span>
@@ -1483,6 +1487,11 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, b = s.brand, f = s.f, L = this.listing();
     const LC_ALERTS_TXT = 'Email me if rates move enough to save me money (at most once a week; every email has a link to stop).';
+    // Contact details: first name, last name, a real email and an Australian mobile, all required before a lead is
+    // created (owner, 26 Dec 2026). Same rule as the platform's leadrules.js, which refuses anything less.
+    const ausMobile = (m => { let d = String(m || '').replace(/[^\d+]/g, ''); if (d.startsWith('+61')) d = '0' + d.slice(3); else if (/^61\d{9}$/.test(d)) d = '0' + d.slice(2); d = d.replace(/\D/g, ''); if (/^4\d{8}$/.test(d)) d = '0' + d; return /^04\d{8}$/.test(d); })(f.mobile);
+    const hasLetters = (x, n) => (String(x || '').match(/\p{L}/gu) || []).length >= n;
+    const contactOk = hasLetters(f.first, 1) && hasLetters(f.surname, 1) && hasLetters([f.first, f.surname].join(''), 2) && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim()) && ausMobile;
     // Language buttons (i18n.js does the translating; the app itself stays in English)
     const I18N = window.BWL_I18N, curLang = (I18N && I18N.lang) || 'en';
     const langChips = I18N ? I18N.langs.map(l => { const sel = curLang === l.code; return { label: l.name, code: l.code, pressed: sel ? 'true' : 'false', bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => { I18N.set(l.code); this.setState({ langTick: Date.now() }); } }; }) : [];
@@ -2055,7 +2064,7 @@ class Component extends DCLogic {
         bookedHead: s.bookedLabel ? 'You\'re booked' : 'Request sent to ' + s.broker.firstName,
         bookedTxt: s.bookedLabel ? s.bookedLabel + ' (Sydney time): a free 15-minute ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting' }[f.apptHow] || 'call') + ' with ' + s.broker.firstName + '.' + (f.email ? ' We\'ve emailed you a confirmation with a link to add it to your calendar.' : '') : s.broker.firstName + ' will contact you within 1 business day to confirm a ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : '') + '.',
         apptTxt: ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : ''),
-        mobileInvalid: !!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim()), mobileOp: (!!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim())) ? 0.4 : 1,
+        mobileInvalid: !!s.codeBusy || !contactOk, mobileOp: (!!s.codeBusy || !contactOk) ? 0.4 : 1,
         otpInvalid: !!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6, otpOp: (!!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6) ? 0.4 : 1,
         finArranged: s.finance === 'Pre-approved', hasLoan: s.finance === 'Has a loan', reportOpen: !!rk, ocrBusy: s.ocrBusy,
         needPrevAddr: f.addrTime === 'Under 3 years', isJoint: f.joint === 'With partner / co-buyer', needPrevJob: f.jobTime && f.jobTime !== '3+ years',
