@@ -1,0 +1,40 @@
+# Fetches the exact React files the app runtime loads (React 18.3.1 browser builds), checks each against the
+# integrity hash already pinned in support.js, and commits them to vendor/ so the app serves them itself
+# instead of downloading them from unpkg.com on every visit. Runs when this file changes on the loan-check branch
+# (or by hand from the Actions tab once it is on main).
+name: Vendor React
+on:
+  workflow_dispatch:
+  push:
+    branches: [loan-check]
+    paths: ['.github/workflows/vendor-react.yml']
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: loan-check }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fetch and verify
+        run: |
+          set -e
+          mkdir -p /tmp/v vendor && cd /tmp/v
+          npm pack react@18.3.1 react-dom@18.3.1 --silent
+          tar xzf react-18.3.1.tgz && mv package r && tar xzf react-dom-18.3.1.tgz && mv package rd
+          cd "$GITHUB_WORKSPACE"
+          check() { want=$(grep -o "$2 = \"sha384-[^\"]*\"" support.js | sed 's/.*sha384-//; s/"//'); got=$(openssl dgst -sha384 -binary "$1" | openssl base64 -A); echo "$1 want $want got $got"; [ "$want" = "$got" ]; }
+          check /tmp/v/r/umd/react.production.min.js REACT_SRI
+          check /tmp/v/rd/umd/react-dom.production.min.js REACT_DOM_SRI
+          cp /tmp/v/r/umd/react.production.min.js vendor/react-18.3.1.production.min.js
+          cp /tmp/v/rd/umd/react-dom.production.min.js vendor/react-dom-18.3.1.production.min.js
+          cp /tmp/v/r/LICENSE vendor/REACT-LICENSE.txt
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor
+          git diff --cached --quiet || git commit -m "Vendor React 18.3.1 browser builds (checked against the pinned integrity hashes)"
+          git push origin HEAD:loan-check

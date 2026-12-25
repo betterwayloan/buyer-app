@@ -1,8 +1,9 @@
 // App shell cache so the buyer app opens instantly and works on weak open-home signal.
-const CACHE = 'buyer-app-v3';
-const SHELL = ['./Lead%20Gen%20App.dc.html?app=buyer', './support.js', './services.js', './icon-512.png', './manifest.webmanifest'];
+const CACHE = 'buyer-app-v4';
+const SHELL = ['./Lead%20Gen%20App.dc.html?app=buyer', './support.js', './services.js', './vendor/react-18.3.1.production.min.js', './vendor/react-dom-18.3.1.production.min.js', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// drop older app-shell caches so phones don't keep stale copies
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   // never cache API answers (lead products, config): only the app shell
   if (e.request.method !== 'GET' || e.request.url.includes('/api/')) return;

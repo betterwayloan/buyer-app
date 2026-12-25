@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- React is served from this site (vendor/, checked against the hashes pinned in support.js by the "Vendor React"
+     job) instead of unpkg.com: faster first load, and the app keeps working if unpkg is down. support.js uses these. -->
+<link rel="preload" href="./vendor/react-18.3.1.production.min.js" as="script">
+<link rel="preload" href="./vendor/react-dom-18.3.1.production.min.js" as="script">
+<script>window.__resources = Object.assign(window.__resources || {}, {
+  "https://unpkg.com/react@18.3.1/umd/react.production.min.js": "./vendor/react-18.3.1.production.min.js",
+  "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "./vendor/react-dom-18.3.1.production.min.js" });</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -111,7 +118,12 @@ a:hover{color:#E8730C}
         <!-- MOBILE -->
         <sc-if value="{{ s.mobile }}" hint-placeholder-val="{{ false }}">
           <div style="padding:28px 22px;display:flex;flex-direction:column;gap:16px">
-            <sc-if value="{{ v.lcMode }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:16px;display:flex;flex-direction:column;gap:8px">
+            <sc-if value="{{ v.lcPvBox }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+              <div style="font-size:13px;font-weight:700;color:#5B5B5B;text-transform:uppercase;letter-spacing:.04em">Your first result</div>
+              <div style="font-size:22px;font-weight:800;line-height:1.2">{{ v.pvHead }}</div>
+              <div style="font-size:14px;color:#4B4B4B">Confirm your email to see the full result.</div>
+            </div></sc-if>
+            <sc-if value="{{ v.lcIntroOnMobile }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:16px;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:22px;font-weight:800;line-height:1.2">{{ v.introHead }}</div>
               <div style="font-size:14px;color:#4B4B4B">About 3 minutes. Free, and no credit check. You get:</div>
               <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
@@ -195,6 +207,11 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.credit_guide }}" hint-placeholder-val="{{ false }}">
           <div style="padding:20px 18px;display:flex;flex-direction:column;gap:14px">
             <div>
+              <sc-if value="{{ v.lcIntroOnCg }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+                <div style="font-size:22px;font-weight:800;line-height:1.2">{{ v.introHead }}</div>
+                <div style="font-size:14px;color:#4B4B4B">About 3 minutes. Free, and no credit check. You see your first result before we ask for any contact details. You get:</div>
+                <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
+              </div></sc-if>
               <div style="font-size:24px;font-weight:700;line-height:1.15">Before we talk rates</div>
               <div style="font-size:14px;color:#5B5B5B;margin-top:4px">We're required to give you our Credit Guide first. It's a 30-second read.</div>
             </div>
@@ -318,6 +335,25 @@ a:hover{color:#E8730C}
             <sc-for list="{{ q.debtRows }}" as="d" hint-placeholder-count="2"><div style="border:1px solid #E7E2DA;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:15px">{{ d.label }}</strong><button onClick="{{ d.onRemove }}" style="border:0;background:transparent;color:#B3261E;font-size:14px;font-weight:600;cursor:pointer">Remove</button></div><label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Lender or provider</span><input value="{{ d.lender }}" onChange="{{ d.onLender }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ d.amtLabel }}</span><input inputmode="numeric" placeholder="$" value="{{ d.amt }}" onChange="{{ d.onAmt }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label><sc-if value="{{ d.hasPay }}" hint-placeholder-val="{{ true }}"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">{{ d.payLabel }}</span><input inputmode="numeric" placeholder="$" value="{{ d.pay }}" onChange="{{ d.onPay }}" style="height:46px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:16px;width:100%;background:#fff"></label></sc-if></div></div></sc-for>
             <div style="border-radius:14px;background:{{ b.tint }};padding:14px;display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap"><span>You own <strong>{{ q.ownTxt }}</strong></span><span>You owe <strong>{{ q.oweTxt }}</strong></span><span>Net <strong>{{ q.netTxt }}</strong></span></div>
             <button onClick="{{ showRates }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Show my result</button>
+          </div>
+        </sc-if>
+
+        <!-- LOAN CHECK: FIRST RESULT (published rates only, before any contact details) -->
+        <sc-if value="{{ s.lcpreview }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:22px 18px;display:flex;flex-direction:column;gap:14px">
+            <div style="font-size:13px;font-weight:700;color:#5B5B5B;text-transform:uppercase;letter-spacing:.04em">Your first result</div>
+            <div style="border:2px solid {{ b.ink }};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
+              <div style="font-size:14px;color:#5B5B5B">{{ v.pvKicker }}</div>
+              <div style="font-size:30px;font-weight:800;line-height:1.15">{{ v.pvHead }}</div>
+              <div style="font-size:15px;line-height:1.45">{{ v.pvSub }}</div>
+            </div>
+            <div style="border-radius:14px;background:{{ b.tint }};padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:16px;font-weight:700">Your full result also shows:</div>
+              <sc-for list="{{ v.pvGets }}" as="g" hint-placeholder-count="5"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
+            </div>
+            <button onClick="{{ pvContinue }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Show my full result</button>
+            <a onClick="{{ pvBack }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center">Change my answers</a>
+            <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.pvFine }}</div>
           </div>
         </sc-if>
 
@@ -1167,7 +1203,7 @@ class Component extends DCLogic {
       return { f: o, from: String(P.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30) };
     } catch (e) { return { f: {}, from: '' }; } })();
     if (ck) this.setState(st => ({ loanCheck: true, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR' + (pre.from ? ' · ' + pre.from : ''),
-      step: st.loanCheck && st.step !== 'landing' ? st.step : 'mobile', f: st.loanCheck ? { ...st.f, ...pre.f } : { ...st.f, price: '', ...pre.f } }));
+      step: st.loanCheck && st.step !== 'landing' ? st.step : (st.cgAccepted ? 'quote' : 'credit_guide'), f: st.loanCheck ? { ...st.f, ...pre.f } : { ...st.f, price: '', ...pre.f } }));
     const lc = (() => { try { return new URLSearchParams(location.search).get('l') || ''; } catch (e) { return ''; } })();
     if (lc) this.svc('api.listing', lc).then(d => {
       if (!d || !d.code) return;
@@ -1197,6 +1233,7 @@ class Component extends DCLogic {
   componentDidUpdate(pp) {
     // the runtime passes only prevProps (support.js), so keep the previous state here
     pp = pp || {}; const ps = this._ps || this.state; this._ps = this.state;
+    if (this.state.lcAutoShow && this.state.step === 'quote' && this._showRates) { this.setState({ lcAutoShow: false }); setTimeout(() => this._showRates && this._showRates(), 0); }
     if (ps.products !== this.state.products && this.state.products !== this._srvProducts) { clearTimeout(this._pt); this._pt = setTimeout(() => this.svc('api.saveProducts', this.state.products), 1200); }
     try { localStorage.setItem('lg_demo_v1', JSON.stringify({ ...this.state, docs: {} })); } catch (e) {}
     if (pp.brandPreset !== this.props.brandPreset && this.props.brandPreset) this.applyPreset(this.props.brandPreset);
@@ -1244,7 +1281,7 @@ class Component extends DCLogic {
   setF(k, val) { this.setState(s => ({ f: { ...s.f, [k]: val } })); }
   go(step) { this.setState({ step }); }
   // Broker-only products (LJ Hooker Home Loans schedule) come from the platform after the shopper has enquired; never in this public file.
-  loadLeadProducts() { this.svc('api.leadProducts').then(p => { if (Array.isArray(p) && p.length) this.setState({ leadProducts: p }); }); }
+  loadLeadProducts() { return this.svc('api.leadProducts').then(p => { if (Array.isArray(p) && p.length) this.setState({ leadProducts: p }); }); }
   listing() { return this.state.listings.find(l => l.id === this.state.listingId) || this.state.listings[0]; }
   upsertLive(patch) {
     this.setState(s => {
@@ -1372,7 +1409,7 @@ class Component extends DCLogic {
     const field = (k, label, ph) => ({ label, value: f[k], ph: ph || '', onChange: on[k], bd: '#D6D1C9', bg: '#fff' });
 
     // steps
-    const steps = ['landing', 'mobile', 'otp', 'reports', 'credit_guide', 'quote', 'compare', 'pa_intro', 'pa_id', 'pa_you', 'pa_work', 'pa_money', 'pa_review', 'pa_done', 'sent', 'book', 'booked', 'lc_you', 'lc_al'];
+    const steps = ['landing', 'mobile', 'otp', 'reports', 'credit_guide', 'quote', 'lcpreview', 'compare', 'pa_intro', 'pa_id', 'pa_you', 'pa_work', 'pa_money', 'pa_review', 'pa_done', 'sent', 'book', 'booked', 'lc_you', 'lc_al'];
     const st = {}; steps.forEach(x => st[x] = s.step === x);
     const backMap = { mobile: 'landing', otp: 'mobile', credit_guide: 'reports', quote: 'reports', compare: 'quote', pa_intro: 'compare', pa_id: 'pa_intro', pa_you: 'pa_id', pa_work: 'pa_you', pa_money: 'pa_work', pa_review: 'pa_money', sent: 'compare', book: 'compare', booked: 'compare' };
     let stageLabel = { book: 'Book a time', booked: 'Appointment requested', credit_guide: 'Credit Guide', mobile: 'Free reports', otp: 'Free reports', reports: 'Your reports', quote: 'Step 1 of 2 · Indicative rate', compare: 'Step 1 of 2 · Compare', pa_intro: 'Step 2 of 2 · Pre-approval', pa_id: 'Pre-approval · ID', pa_you: 'Pre-approval · About you', pa_work: 'Pre-approval · Income', pa_money: 'Pre-approval · Assets & debts', pa_review: 'Pre-approval · Review', pa_done: 'Submitted', sent: 'Rates sent' }[s.step] || '';
@@ -1833,7 +1870,11 @@ class Component extends DCLogic {
       marketNote: q.marketNote, tmdNote: q.tmdNote, ratesNote: q.ratesNote, disclosure: disc,
       brokerFirst: s.broker.firstName, brokerPhone: s.broker.phone
     });
-    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } })); this.go('compare'); this.setState({ lcEmailedTo: '' }); this.svc('api.update', { stage: 'indicative', data: { facts, sections, decision, results: resultsOut() } }).then(r => { if (r && r.resultsEmailedTo) this.setState({ lcEmailedTo: r.resultsEmailedTo }); }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
+    const showRatesFn = () => { if (s.loanCheck) this.setState(st2 => ({ f: { ...st2.f, cards: DV.cards ? String(DV.cards) : st2.f.cards, loans: DV.loans ? String(DV.loans) : st2.f.loans, hecs: DV.hecsAmt > 0 ? 'Yes' : st2.f.hecs } }));
+      // No contact details yet: a first result from published rates, then the contact step unlocks the full one.
+      if (s.loanCheck && !s.lcContact) { this.setState({ lcPreviewed: true }); this.go('lcpreview'); this.log('loancheck.preview', 'first result shown before contact details · published rates only'); return; }
+      this.go('compare'); this.setState({ lcEmailedTo: '' }); this.svc('api.update', { stage: 'indicative', data: { facts, sections, decision, results: resultsOut() } }).then(r => { if (r && r.resultsEmailedTo) this.setState({ lcEmailedTo: r.resultsEmailedTo }); }); this.upsertLive({ stage: 'Indicative rate', product: rec && rec.name, rate: rec && rec.rate }); this.log('pricing.quote', 'LVR ' + q.lvrTxt + ' · ' + Q.rows.length + ' products ranked · lead → broker queue'); this.audit(f.first || 'Demo buyer', 'Comparison displayed', Q.rows.length + ' products · comparison rate warning · not-whole-of-market notice'); };
+    this._showRates = showRatesFn;
     return {
       b, L, f, on, q, s: st, rv, reports, finOpts, idTiles, incomeTiles, idFields, workFields, moneyFields, youChips, moneyChips, review, consents, timeline,
       agent: sharer, broker: s.broker, p: { ...P, hasKicker: !!P.kicker, isAgent: s.partnerType === 'Real estate agent' },
@@ -1875,7 +1916,13 @@ class Component extends DCLogic {
         dataModeBadge: { 'Sandbox (test data)': 'SANDBOX: CoreLogic test data, not for decisions.', "Partner's own CoreLogic": 'Property data © CoreLogic, via ' + sharer.agency + '\'s subscription.', 'Platform licence': 'Property data © CoreLogic (RP Data Pty Ltd t/a Cotality).' }[s.dataMode || 'Sandbox (test data)'],
         dataModeDesc: { 'Sandbox (test data)': 'Free self-serve CoreLogic developer sandbox. Restricted test dataset, for demos and building. Every report is watermarked SANDBOX.', "Partner's own CoreLogic": 'Shoestring route: the agency connects the RP Data subscription it already pays for. Reports are generated under their licence and you pay no data cost.', 'Platform licence': 'Your own commercial data licence with CoreLogic. Switch on once volume justifies it; cost is built into partner fees.' }[s.dataMode || 'Sandbox (test data)'], hasBack: !!backMap[s.step], stageLabel, showProgress: !!prog, progress: prog || '0%',
         photo: L.photos[s.photo % L.photos.length], cover: L.photos[0], photoCount: (s.photo % L.photos.length + 1) + ' / ' + L.photos.length,
-        fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck, lenderOther: f.curLenderPick === 'Other',
+        fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck,
+        lcIntroOnCg: !!s.loanCheck && !s.lcPreviewed, lcIntroOnMobile: !!s.loanCheck && !s.lcPreviewed, lcPvBox: !!s.loanCheck && !!s.lcPreviewed,
+        pvKicker: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? 'You could save about' : rec ? 'Your repayments could be about' : 'No published loan fits these answers yet',
+        pvHead: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? q.savHead : rec ? q.bestRepay + ' a month' : 'Talk to ' + s.broker.firstName,
+        pvSub: rec ? 'With ' + rec.name + ' from ' + rec.lender + ' at ' + q.bestRate + ' p.a. (comparison rate ' + q.bestComp + ' p.a.), the lowest published rate that fits your answers.' : s.broker.firstName + ' can check the broker-only loans in the LJ Hooker Home Loans range for you.',
+        pvGets: [Q.refi ? 'Broker-only rates from the LJ Hooker Home Loans range, compared with your loan' : 'Broker-only rates from the LJ Hooker Home Loans range', 'Your three best picks and why each fits', Q.refi ? 'Your Loan Health Score and ways to lower your repayments' : 'How much you could comfortably borrow', 'Whether it is affordable, tested the way lenders test it', 'A copy emailed to you, and a free 15-minute call with ' + s.broker.firstName + ' if you want one'].map(t => ({ t })),
+        pvFine: 'Based on published rates only, from your answers. Indicative only, not an offer of credit. Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.', lenderOther: f.curLenderPick === 'Other',
         askFix: f.rateType === 'Fixed' || f.rateType === 'Show me both', askSplit: (Array.isArray(f.wants) ? f.wants : []).includes('Split loan'),
         lcSummary: !!s.loanCheck, lcShowDetails: !s.loanCheck || !!s.lcDetails, lcDetailsClosed: !!s.loanCheck && !s.lcDetails,
         lcNot: !s.loanCheck, lcCopyMsg: s.lcCopyMsg || '', hasCopyMsg: !!s.lcCopyMsg, lcEmailedTo: s.lcEmailedTo || '', hasEmailed: !!s.lcEmailedTo,
@@ -1891,7 +1938,7 @@ class Component extends DCLogic {
         callTxt: q.callTxt, callNowTxt: q.callNowTxt, calTxt: q.calTxt,
         lcYouInvalid: !(this.num(f.salary) > 0), lcYouOp: this.num(f.salary) > 0 ? 1 : 0.4,
         headTitle: s.loanCheck ? (Q.refi ? 'Home loan health check' : 'Home loan rates') : L.street,
-        mobileTitle: s.loanCheck ? 'Where should we send your loan check?' : 'Where should we send your reports?', mobileConsent: consentTxt,
+        mobileTitle: s.loanCheck ? (s.lcPreviewed ? 'Where should we send your full loan check?' : 'Where should we send your loan check?') : 'Where should we send your reports?', mobileConsent: consentTxt,
         sendBtn: s.codeBusy ? 'Sending…' : 'Email me a code', codeErr: s.codeErr || '', hasCodeErr: !!s.codeErr,
         canSkipCode: !!s.codeSendFailed && !s.codeBusy && f.mobile.replace(/\D/g, '').length >= 9,
         otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
@@ -1938,10 +1985,10 @@ class Component extends DCLogic {
       // so the broker-only rates stay locked; the broker sees the lead and can share them on the call.
       skipCode: () => {
         this.setState({ codeErr: '', codeSendFailed: false });
-        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' NOT verified (the code email could not be sent); mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts());
+        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' NOT verified (the code email could not be sent); mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts()).then(() => { if (this.state.loanCheck && this.state.lcPreviewed) this.setState({ lcAutoShow: true }); });
         this.log('email.verify', 'skipped: code email could not be sent · published rates only');
         this.setLC('sms'); this.audit(f.first || 'Buyer', 'Contact consent (email not verified)', 'Code email could not be sent · published rates only');
-        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.go(s.cgAccepted ? 'quote' : 'credit_guide'); return; }
+        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.setState({ lcContact: true }); this.go(s.lcPreviewed ? 'quote' : (s.cgAccepted ? 'quote' : 'credit_guide')); return; }
         this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Reports sent', time: 'Just now' });
         this.go('reports'); this.startBp();
       },
@@ -1951,10 +1998,10 @@ class Component extends DCLogic {
         this.setState({ codeBusy: false });
         if (!r || !r.ok) { this.setState({ codeErr: (r && r.error) || 'That code did not work. Please try again.' }); return; }
         this.setState({ codeErr: '' });
-        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), vtoken: r.vtoken, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' verified by emailed code; mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts());
+        this.svc('api.startLead', { listingCode: s.loanCheck ? null : (L.code || null), listing: s.loanCheck ? 'Loan check (no property)' : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), vtoken: r.vtoken, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' verified by emailed code; mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts()).then(() => { if (this.state.loanCheck && this.state.lcPreviewed) this.setState({ lcAutoShow: true }); });
         this.log('email.verify', 'verified ✓ · ' + f.email.trim());
         this.setLC('sms'); this.audit(f.first || 'Buyer', 'Email verified & contact consent', 'Email ' + f.email.trim() + ' verified by code · mobile ' + f.mobile);
-        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.go(s.cgAccepted ? 'quote' : 'credit_guide'); return; }
+        if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.setState({ lcContact: true }); this.go(s.lcPreviewed ? 'quote' : (s.cgAccepted ? 'quote' : 'credit_guide')); return; }
         this.log('corelogic.getPropertyReport', L.street + ', ' + L.suburb + ' → branded PDF generated');
         this.log('crm.writeLead', 'Contact ' + f.mobile + ' → ' + (s.crm[0] || 'CRM') + ' listing ' + L.id + ' (' + s.source + ')');
         this.log('sms.sendLink', 'Vault link with 5 reports → ' + f.mobile);
@@ -1968,6 +2015,8 @@ class Component extends DCLogic {
       cgAccept: () => { this.setState({ cgAccepted: true }); this.setLC('cg'); this.setLC('privacy'); this.audit(f.first || 'Demo buyer', 'Credit Guide received', 'v1.2 shown before any rates · privacy collection notice accepted'); this.log('compliance.creditGuide', 'Credit Guide v1.2 acknowledged → audit trail'); this.go('quote'); },
       cgPdf: () => this.log('compliance.creditGuide', 'Full Credit Guide PDF opened'),
       showRates: showRatesFn,
+      pvContinue: () => this.go('mobile'),
+      pvBack: () => this.go('quote'),
       quoteNext: () => s.loanCheck ? this.go('lc_you') : showRatesFn(),
       lcToAL: () => this.go('lc_al'),
       goBook: () => this.go('book'),
@@ -2110,10 +2159,12 @@ class Component extends DCLogic {
   compliance(s, b, f, P, Q, q, live, blRaw, sharer) {
     const chipS = (sel) => ({ bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9' });
     const cg = [
-      { h: 'Who we are', t: s.broker.name + ', ' + b.name + ' ' + b.sub + ' ' + s.broker.office + '. Australian Credit Licence ' + s.broker.acl + '.' },
-      { h: 'Lenders we compare', t: 'Products from the lenders on our panel, not the whole market. White-label products carry the ' + b.name + ' brand and are funded by a partner lender.' },
+      // Same facts as the credit disclosure: the broker is a credit representative of the licensee, who holds the licence.
+      { h: 'Who we are', t: s.broker.name + ', ' + [b.name, b.sub, s.broker.office].filter(Boolean).join(' ') + ', ' + (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'credit representative') + ' of ' + (s.broker.licensee || 'the licensee') + (s.broker.licenseeAbn ? ' (ABN ' + s.broker.licenseeAbn + ')' : '') + ', Australian Credit Licence ' + s.broker.acl + '.' },
+      { h: 'Lenders we compare', t: 'Products from the lenders on our panel, not the whole market. White-label products carry the ' + (s.broker.licensee || b.name) + ' brand and are funded by a partner lender.' },
       { h: 'How we are paid', t: 'No fee to you. The lender pays us an upfront commission (typically 0.50–0.70% of the loan) and an ongoing trail (typically 0.10–0.20% a year). We tell you the exact amounts before you apply.' },
-      { h: 'Referral', t: sharer.agency + ' referred you and may receive a referral fee from us if your loan settles. It costs you nothing and doesn\'t change your rate.' },
+      // Only when someone really referred them (an agent's listing QR); the loan check from the website has no referrer.
+      ...((!s.loanCheck || ((s.partners || {})[s.partnerType] || {}).agency) ? [{ h: 'Referral', t: sharer.agency + ' referred you and may receive a referral fee from us if your loan settles. It costs you nothing and doesn\'t change your rate.' }] : []),
       { h: 'Complaints', t: 'Call ' + s.broker.firstName + ' on ' + s.broker.phone + '. If it\'s not resolved, contact AFCA (free, independent): afca.org.au, 1800 931 678.' }
     ];
     const bidRec = (s.bid || {})[blRaw.id] || { reqs: [], reason: '', signed: false };
