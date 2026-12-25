@@ -643,20 +643,28 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.book }}" hint-placeholder-val="{{ false }}">
           <div style="padding:22px 20px;display:flex;flex-direction:column;gap:16px">
             <div style="font-size:26px;font-weight:700;line-height:1.15">Book a free 15-minute call</div>
-            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">No obligation. Pick what suits and {{ broker.firstName }} will confirm a time. {{ broker.firstName }} looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.</div>
+            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ v.bookIntro }}</div>
             <sc-if value="{{ q.hasRec }}" hint-placeholder-val="{{ true }}"><div style="border-radius:14px;background:{{ b.tint }};padding:14px;font-size:14px;line-height:1.5">Your preliminary match: <strong>{{ q.recName }}</strong>, {{ q.bestRate }} p.a. (comparison {{ q.bestComp }} p.a.)</div></sc-if>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">First name</span><input value="{{ f.first }}" onChange="{{ on.first }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px;width:100%"></label><label style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Last name</span><input value="{{ f.surname }}" onChange="{{ on.surname }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px;width:100%"></label></div>
             <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Email (optional)</span><input type="email" value="{{ f.email }}" onChange="{{ on.email }}" style="height:50px;border:1px solid #D6D1C9;border-radius:10px;padding:0 14px;font-size:17px"></label>
+            <sc-if value="{{ v.hasSlots }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Pick a time (Sydney time)</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ v.slotDayChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <sc-if value="{{ v.hasMoreSlots }}" hint-placeholder-val="{{ false }}"><a onClick="{{ moreSlots }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer">More days</a></sc-if>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><sc-for list="{{ v.slotChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 14px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
+              <sc-if value="{{ v.hasSlotErr }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A1F17;background:#FCEDEB;border-radius:10px;padding:10px 12px">{{ v.slotErr }}</div></sc-if>
+            </div></sc-if>
+            <sc-if value="{{ v.noSlots }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:16px">
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best day</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptDay }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">Best time</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptTime }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
+            </div></sc-if>
             <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5B5B5B">How would you like to meet?</span>
               <div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{ ch.apptHow }}" as="c" hint-placeholder-count="2"><button onClick="{{ c.onClick }}" style="height:42px;padding:0 16px;border-radius:21px;border:1.5px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:15px;font-weight:600;cursor:pointer">{{ c.label }}</button></sc-for></div>
             </div>
-            <button onClick="{{ requestAppt }}" disabled="{{ v.bookInvalid }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.bookOp }}">Request my appointment</button>
+            <button onClick="{{ requestAppt }}" disabled="{{ v.bookInvalid }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer;opacity:{{ v.bookOp }}">{{ v.bookBtn }}</button>
             <sc-if value="{{ v.hasBookUrl }}" hint-placeholder-val="{{ false }}"><a href="{{ v.bookUrl }}" target="_blank" rel="noopener" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.calTxt }}</a></sc-if>
             <a href="{{ v.tel }}" style="height:50px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.callNowTxt }}</a>
             <div style="font-size:12px;color:#6B6B6B;line-height:1.5">Your answers and contact details go to {{ broker.name }} only, to prepare for your appointment. Credit assistance by {{ v.disclosure }}</div>
@@ -667,8 +675,8 @@ a:hover{color:#E8730C}
         <sc-if value="{{ s.booked }}" hint-placeholder-val="{{ false }}">
           <div style="padding:26px 20px;display:flex;flex-direction:column;gap:16px">
             <div style="width:56px;height:56px;border-radius:28px;background:{{ b.accent }};color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">✓</div>
-            <div style="font-size:26px;font-weight:700;line-height:1.15">Request sent to {{ broker.firstName }}</div>
-            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ broker.firstName }} will contact you within 1 business day to confirm a {{ v.apptTxt }}. Your loan check is saved, so there is nothing to repeat.</div>
+            <div style="font-size:26px;font-weight:700;line-height:1.15">{{ v.bookedHead }}</div>
+            <div style="font-size:15px;color:#5B5B5B;line-height:1.5">{{ v.bookedTxt }} Your loan check is saved, so there is nothing to repeat.</div>
             <a href="{{ v.tel }}" style="height:52px;border-radius:12px;border:1.5px solid {{ b.ink }};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;text-decoration:none;color:{{ b.ink }}">{{ v.callTxt }}</a>
             <a onClick="{{ backToCompare }}" style="font-size:14px;text-align:center;cursor:pointer;text-decoration:underline">Back to my comparison</a>
           </div>
@@ -1421,7 +1429,7 @@ class Component extends DCLogic {
     const steps = ['landing', 'mobile', 'otp', 'reports', 'credit_guide', 'quote', 'lcpreview', 'compare', 'pa_intro', 'pa_id', 'pa_you', 'pa_work', 'pa_money', 'pa_review', 'pa_done', 'sent', 'book', 'booked', 'lc_you', 'lc_al'];
     const st = {}; steps.forEach(x => st[x] = s.step === x);
     const backMap = { mobile: 'landing', otp: 'mobile', credit_guide: 'reports', quote: 'reports', compare: 'quote', pa_intro: 'compare', pa_id: 'pa_intro', pa_you: 'pa_id', pa_work: 'pa_you', pa_money: 'pa_work', pa_review: 'pa_money', sent: 'compare', book: 'compare', booked: 'compare' };
-    let stageLabel = { book: 'Book a time', booked: 'Appointment requested', credit_guide: 'Credit Guide', mobile: 'Free reports', otp: 'Free reports', reports: 'Your reports', quote: 'Step 1 of 2 · Indicative rate', compare: 'Step 1 of 2 · Compare', pa_intro: 'Step 2 of 2 · Pre-approval', pa_id: 'Pre-approval · ID', pa_you: 'Pre-approval · About you', pa_work: 'Pre-approval · Income', pa_money: 'Pre-approval · Assets & debts', pa_review: 'Pre-approval · Review', pa_done: 'Submitted', sent: 'Rates sent' }[s.step] || '';
+    let stageLabel = { book: 'Book a time', booked: s.bookedLabel ? 'Call booked' : 'Appointment requested', credit_guide: 'Credit Guide', mobile: 'Free reports', otp: 'Free reports', reports: 'Your reports', quote: 'Step 1 of 2 · Indicative rate', compare: 'Step 1 of 2 · Compare', pa_intro: 'Step 2 of 2 · Pre-approval', pa_id: 'Pre-approval · ID', pa_you: 'Pre-approval · About you', pa_work: 'Pre-approval · Income', pa_money: 'Pre-approval · Assets & debts', pa_review: 'Pre-approval · Review', pa_done: 'Submitted', sent: 'Rates sent' }[s.step] || '';
     if (s.loanCheck) { stageLabel = { mobile: 'Loan check', otp: 'Loan check', quote: 'Step 1 of 3 · Your loan', lc_you: 'Step 2 of 3 · Income', lc_al: 'Step 3 of 3 · Own and owe', compare: 'Your result' }[s.step] || stageLabel;
       backMap.credit_guide = backMap.quote = null; backMap.lc_you = 'quote'; backMap.lc_al = 'lc_you'; backMap.compare = 'lc_al'; }
     const prog = { pa_id: '20%', pa_you: '40%', pa_work: '60%', pa_money: '80%', pa_review: '95%' }[s.step];
@@ -1951,7 +1959,25 @@ class Component extends DCLogic {
         sendBtn: s.codeBusy ? 'Sending…' : 'Email me a code', codeErr: s.codeErr || '', hasCodeErr: !!s.codeErr,
         canSkipCode: !!s.codeSendFailed && !s.codeBusy && f.mobile.replace(/\D/g, '').length >= 9,
         otpBtn: s.loanCheck ? 'Verify and continue' : 'Verify & get reports', disclosure: disc, hasReports: !s.loanCheck,
-        hasBookUrl: /^https:\/\//.test(s.broker.bookingUrl || ''), bookUrl: s.broker.bookingUrl || '', bookInvalid: !f.first.trim(), bookOp: f.first.trim() ? 1 : 0.4,
+        hasBookUrl: /^https:\/\//.test(s.broker.bookingUrl || ''), bookUrl: s.broker.bookingUrl || '',
+        hasSlots: (s.slots || []).length > 0, noSlots: !(s.slots || []).length,
+        ...(() => {
+          // slots grouped by day: day buttons (5 at first, "More days" for the rest), then the chosen day's times
+          const sl = s.slots || [], dayOf = x => x.label.slice(0, x.label.lastIndexOf(', ')), timeOf = x => x.label.slice(x.label.lastIndexOf(', ') + 2);
+          const days = [...new Set(sl.map(x => x.day))], pick = days.includes(s.slotDay) ? s.slotDay : days[0];
+          const chip = (sel, label, onClick) => ({ label, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick });
+          return {
+            slotDayChips: (s.slotsAll ? days : days.slice(0, 5)).map(d => chip(d === pick, dayOf(sl.find(x => x.day === d)), () => this.setState({ slotDay: d }))),
+            slotChips: sl.filter(x => x.day === pick).map(x => chip(f.apptSlot === x.slot, timeOf(x), () => this.setF('apptSlot', x.slot))),
+            hasMoreSlots: !s.slotsAll && days.length > 5
+          };
+        })(), hasSlotErr: !!s.slotErr, slotErr: s.slotErr || '',
+        bookInvalid: !f.first.trim() || ((s.slots || []).length > 0 && !(s.slots || []).some(x => x.slot === f.apptSlot)) || !!s.booking,
+        bookOp: f.first.trim() && (!(s.slots || []).length || (s.slots || []).some(x => x.slot === f.apptSlot)) && !s.booking ? 1 : 0.4,
+        bookIntro: (s.slots || []).length ? 'No obligation. Pick a time that suits you. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.' : 'No obligation. Pick what suits and ' + s.broker.firstName + ' will confirm a time. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.',
+        bookBtn: s.booking ? 'Booking…' : (s.slots || []).length ? 'Book this time' : 'Request my appointment',
+        bookedHead: s.bookedLabel ? 'You\'re booked' : 'Request sent to ' + s.broker.firstName,
+        bookedTxt: s.bookedLabel ? s.bookedLabel + ' (Sydney time): a free 15-minute ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting' }[f.apptHow] || 'call') + ' with ' + s.broker.firstName + '.' + (f.email ? ' We\'ve emailed you a confirmation with a link to add it to your calendar.' : '') : s.broker.firstName + ' will contact you within 1 business day to confirm a ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : '') + '.',
         apptTxt: ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : ''),
         mobileInvalid: !!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim()), mobileOp: (!!s.codeBusy || f.mobile.replace(/\D/g, '').length < 9 || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email.trim())) ? 0.4 : 1,
         otpInvalid: !!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6, otpOp: (!!s.codeBusy || f.otp.replace(/\D/g, '').length !== 6) ? 0.4 : 1,
@@ -2029,7 +2055,8 @@ class Component extends DCLogic {
       pvBack: () => this.go('quote'),
       quoteNext: () => s.loanCheck ? this.go('lc_you') : showRatesFn(),
       lcToAL: () => this.go('lc_al'),
-      goBook: () => this.go('book'),
+      goBook: () => { this.go('book'); this.setState({ slotErr: '' }); this.svc('api.slots').then(r => this.setState({ slots: (r && Array.isArray(r.slots)) ? r.slots : [], slotsTried: true })); },
+      moreSlots: () => this.setState({ slotsAll: true }),
       toggleDetails: () => this.setState(st2 => ({ lcDetails: !st2.lcDetails })),
       changeAnswers: () => this.go('quote'),
       // A copy of the results for the customer: a plain results page opened on their own phone, ready to save as a
@@ -2072,8 +2099,21 @@ class Component extends DCLogic {
       requestAppt: () => {
         const name = [f.first, f.surname].filter(Boolean).join(' '), when = f.apptHow + ' · ' + f.apptDay + ' ' + f.apptTime.toLowerCase();
         const secA = [{ h: 'Appointment requested', rows: [['When', when], ['Name', name || 'not given'], ['Mobile', f.mobile], ['Email', f.email || 'not given']] }].concat(sections.map(x => x.h === 'Contact' ? { h: 'Contact', rows: [['Name', name || 'not given']].concat(x.rows.filter(r => r[0] !== 'Name')) } : x));
-        this.svc('api.update', { stage: 'indicative', name, email: f.email, data: { facts: [{ k: 'Appointment requested', v: when }].concat(facts), sections: secA, appointment: { day: f.apptDay, time: f.apptTime, how: f.apptHow },
-          summary: { purpose: Q.refi ? 'Refinance' : 'Purchase', loan: this.money(Q.loan), current: Q.refi && curRate ? (lenderName || 'lender') + ' ' + curRate.toFixed(2) + '%' : '', match: rec ? rec.name + ' ' + rec.rate.toFixed(2) + '%' : '' } } });
+        const slot = (s.slots || []).find(x => x.slot === f.apptSlot);
+        if (slot) secA[0].rows[0] = ['When', f.apptHow + ' · ' + slot.label + ' (booked)'];
+        const payload = { stage: 'indicative', name, email: f.email, data: { facts: [{ k: slot ? 'Call booked' : 'Appointment requested', v: slot ? f.apptHow + ' · ' + slot.label : when }].concat(facts), sections: secA, appointment: { day: f.apptDay, time: f.apptTime, how: f.apptHow, slot: slot ? slot.slot : undefined },
+          summary: { purpose: Q.refi ? 'Refinance' : 'Purchase', loan: this.money(Q.loan), current: Q.refi && curRate ? (lenderName || 'lender') + ' ' + curRate.toFixed(2) + '%' : '', match: rec ? rec.name + ' ' + rec.rate.toFixed(2) + '%' : '' } } };
+        if (slot) {
+          this.setState({ slotErr: '', booking: true });
+          this.svc('api.book', payload).then(r => {
+            this.setState({ booking: false });
+            if (r && r.error) { this.setState({ slotErr: r.error, slots: [] }); this.setF('apptSlot', ''); this.svc('api.slots').then(x => this.setState({ slots: (x && Array.isArray(x.slots)) ? x.slots : [] })); return; }
+            this.setState({ bookedLabel: slot.label }); this.go('booked');
+          });
+          this.audit(name, 'Call booked', f.apptHow + ' · ' + slot.label);
+          return;
+        }
+        this.svc('api.update', payload);
         this.upsertLive({ name, stage: 'Appointment requested', product: rec && rec.name, rate: rec && rec.rate });
         this.audit(name, 'Appointment requested', when + ' · preliminary match ' + (rec ? rec.name : 'none'));
         this.log('broker.notify', 'Loan check and appointment request → ' + s.broker.email);
