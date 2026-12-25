@@ -1,8 +1,13 @@
 # Fetches the exact React files the app runtime loads (React 18.3.1 browser builds), checks each against the
 # integrity hash already pinned in support.js, and commits them to vendor/ so the app serves them itself
-# instead of downloading them from unpkg.com on every visit. Run by hand (Actions tab) only when upgrading.
+# instead of downloading them from unpkg.com on every visit. Runs when this file changes on the loan-check branch
+# (or by hand from the Actions tab once it is on main).
 name: Vendor React
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [loan-check]
+    paths: ['.github/workflows/vendor-react.yml']
 permissions:
   contents: write
 jobs:
