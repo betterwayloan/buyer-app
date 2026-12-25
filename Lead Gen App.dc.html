@@ -212,6 +212,15 @@ a:hover{color:#E8730C}
                 <div style="font-size:14px;color:#4B4B4B">About 3 minutes. Free, and no credit check. You see your first result before we ask for any contact details. You get:</div>
                 <sc-for list="{{ v.introGets }}" as="g" hint-placeholder-count="4"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
               </div></sc-if>
+              <sc-if value="{{ v.lcIntroOnCg }}" hint-placeholder-val="{{ false }}"><div style="margin-bottom:16px"><div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#6B6B6B;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div></div></sc-if>
               <div style="font-size:24px;font-weight:700;line-height:1.15">Before we talk rates</div>
               <div style="font-size:14px;color:#5B5B5B;margin-top:4px">We're required to give you our Credit Guide first. It's a 30-second read.</div>
             </div>
@@ -351,6 +360,15 @@ a:hover{color:#E8730C}
               <div style="font-size:16px;font-weight:700">Your full result also shows:</div>
               <sc-for list="{{ v.pvGets }}" as="g" hint-placeholder-count="5"><div style="font-size:15px;line-height:1.4;display:flex;gap:8px"><span style="color:{{ b.accent }};font-weight:800">✓</span><span>{{ g.t }}</span></div></sc-for>
             </div>
+<div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#6B6B6B;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div>
             <button onClick="{{ pvContinue }}" style="height:54px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Show my full result</button>
             <a onClick="{{ pvBack }}" style="font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;text-align:center">Change my answers</a>
             <div style="font-size:12px;color:#6B6B6B;line-height:1.5">{{ v.pvFine }}</div>
@@ -459,6 +477,15 @@ a:hover{color:#E8730C}
             </sc-if>
             <div style="border-radius:12px;background:#F6F4F0;padding:12px;font-size:12px;color:#4B4B4B;line-height:1.5"><strong>Not the whole market.</strong> {{ q.marketNote }} {{ q.tmdNote }}</div>
             <div style="font-size:11px;color:#7A7A7A;line-height:1.5">{{ q.ratesNote }} Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate. Indicative only, not an offer of credit: any loan is subject to the lender's assessment and approval. Credit assistance by {{ v.disclosure }}</div>
+            <div style="display:flex;gap:12px;align-items:center;border:1px solid #E7E2DA;border-radius:14px;padding:12px;background:#fff">
+              <img src="{{ v.brPhoto }}" alt="{{ broker.name }}" width="56" height="56" style="width:56px;height:56px;border-radius:28px;object-fit:cover;flex-shrink:0;background:#EEE">
+              <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                <div style="font-size:16px;font-weight:700">{{ broker.name }}</div>
+                <div style="font-size:13px;color:#4B4B4B;line-height:1.4">{{ v.brLine }}</div>
+                <div style="font-size:12px;color:#6B6B6B;line-height:1.4">{{ v.brLicence }}</div>
+                <sc-if value="{{ v.hasReviews }}" hint-placeholder-val="{{ false }}"><a href="{{ v.reviewsUrl }}" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:{{ b.ink }}">Read our Google reviews</a></sc-if>
+              </div>
+            </div>
             <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
             <button onClick="{{ goPA }}" style="height:50px;border:1.5px solid {{ b.ink }};border-radius:12px;background:#fff;font-size:15px;font-weight:700;cursor:pointer">Start a pre-approval: {{ q.selName }}</button>
             <sc-if value="{{ v.lcNot }}" hint-placeholder-val="{{ false }}"><button onClick="{{ emailRates }}" style="height:48px;border:1.5px solid #D6D1C9;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer">Just text me these rates</button></sc-if>
@@ -1183,7 +1210,7 @@ class Component extends DCLogic {
         { t: '20 Oct, 11:20:12 am', lead: 'Priya & Tom Nair', event: 'Credit Guide received', detail: 'v1.2 shown before any rates' },
         { t: '20 Oct, 11:18:47 am', lead: 'Priya & Tom Nair', event: 'SMS & contact consent', detail: 'Mobile verified 0433 210 978' }], liveConsents: {}, bid: {}, notify: [], dataMode: 'Sandbox (test data)', intSearch: '', connecting: null, apiKey: '', cgChecked: false, cgAccepted: false,
       view: 'buyer', step: 'landing', photo: 0, brand: { ...(this.presets()[pk] || this.presets()['BetterWayLoan']) }, preset: pk,
-      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '' },
+      broker: { name: 'Aneis Samaan', firstName: 'Aneis', office: 'Greater Western Sydney', phone: '0404 501 542', email: 'info@betterwayloan.com', acl: '380270', licensee: 'LJ Hooker Home Loans', licenseeAbn: '34 106 564 765', crn: '', bookingUrl: '', photo: './broker.jpg', member: 'FBAA member', reviewsUrl: '' },
       agent: { name: 'Sarah Mitchell', agency: 'Example Realty' },
       listings, listingId: 'L1', source: 'Open-home QR', f: this.defaultsF(listings[0].price), finance: null, bp: 'Ordering…', reportKey: null, docs: {}, ocrBusy: false, bankDone: false,
       consent: { a: false, b: false, c: false }, selProduct: '', leadProducts: [], catalog: [], leads: this.seedLeads(), products: this.seedProducts(), log: [], brokerLeadId: 's2',
@@ -1975,6 +2002,10 @@ class Component extends DCLogic {
         bookInvalid: !f.first.trim() || ((s.slots || []).length > 0 && !(s.slots || []).some(x => x.slot === f.apptSlot)) || !!s.booking,
         bookOp: f.first.trim() && (!(s.slots || []).length || (s.slots || []).some(x => x.slot === f.apptSlot)) && !s.booking ? 1 : 0.4,
         bookIntro: (s.slots || []).length ? 'No obligation. Pick a time that suits you. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.' : 'No obligation. Pick what suits and ' + s.broker.firstName + ' will confirm a time. ' + s.broker.firstName + ' looks at your whole position and the lenders not shown here, and confirms what suits you before you apply.',
+        brPhoto: s.broker.photo || './broker.jpg',
+        brLine: 'Your mortgage broker in ' + (s.broker.office || 'Greater Western Sydney') + ' · ' + (s.broker.member || 'FBAA member') + ' · complaints go to AFCA (free and independent)',
+        brLicence: (s.broker.crn ? 'Credit Representative ' + s.broker.crn : 'Credit representative') + ' of ' + (s.broker.licensee || 'LJ Hooker Home Loans') + ', Australian Credit Licence ' + s.broker.acl,
+        hasReviews: /^https:\/\//.test(s.broker.reviewsUrl || ''), reviewsUrl: s.broker.reviewsUrl || '',
         bookBtn: s.booking ? 'Booking…' : (s.slots || []).length ? 'Book this time' : 'Request my appointment',
         bookedHead: s.bookedLabel ? 'You\'re booked' : 'Request sent to ' + s.broker.firstName,
         bookedTxt: s.bookedLabel ? s.bookedLabel + ' (Sydney time): a free 15-minute ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting' }[f.apptHow] || 'call') + ' with ' + s.broker.firstName + '.' + (f.email ? ' We\'ve emailed you a confirmation with a link to add it to your calendar.' : '') : s.broker.firstName + ' will contact you within 1 business day to confirm a ' + ({ 'Phone call': 'phone call', 'Video call': 'video call', 'In person': 'meeting in person' }[f.apptHow] || 'time') + (f.apptDay ? ' on a ' + (f.apptDay === 'Weekday' ? 'weekday' : f.apptDay) : '') + (f.apptTime ? ' ' + f.apptTime.toLowerCase() : '') + '.',
