@@ -1155,8 +1155,19 @@ class Component extends DCLogic {
     if (ck) setTimeout(() => this.loadLeadProducts(), 0);
     // Lender catalogue from the platform (betterwayloan-platform/lenders/*.json): public lenders for everyone.
     this.svc('api.catalog').then(p => { if (Array.isArray(p) && p.length) this.setState({ catalog: p }); });
-    if (ck) this.setState(st => ({ loanCheck: true, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR',
-      step: st.loanCheck && st.step !== 'landing' ? st.step : 'mobile', f: st.loanCheck ? st.f : { ...st.f, price: '' } }));
+    // Numbers handed over from the website (calculators, Health Score link, listing QR): ?price=&deposit=&bal=&rate=&yrs=&suburb=&from=
+    // Only plain numbers and a short suburb are taken; anything else is ignored.
+    const pre = (() => { try {
+      const P = new URLSearchParams(location.search), o = {};
+      const amt = k => { const n = parseInt(String(P.get(k) || '').replace(/[^0-9]/g, ''), 10); return n >= 1000 && n < 1e8 ? this.money(n) : ''; };
+      if (amt('price')) o.price = amt('price'); if (amt('deposit')) o.deposit = amt('deposit'); if (amt('bal')) o.curBalance = amt('bal');
+      const rt = parseFloat(P.get('rate')); if (rt > 0 && rt < 25) o.curRate = String(Math.round(rt * 100) / 100);
+      const yr = parseInt(P.get('yrs'), 10); if (yr >= 1 && yr <= 40) { if (ck === 'buy') o.newTerm = String(yr); else o.curYears = String(yr); }
+      const sub = String(P.get('suburb') || '').replace(/[^A-Za-z0-9 ,'-]/g, '').trim().slice(0, 40); if (sub) o.lcSuburb = sub;
+      return { f: o, from: String(P.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 30) };
+    } catch (e) { return { f: {}, from: '' }; } })();
+    if (ck) this.setState(st => ({ loanCheck: true, finance: ck === 'buy' ? 'Not arranged' : 'Has a loan', source: 'Loan check QR' + (pre.from ? ' · ' + pre.from : ''),
+      step: st.loanCheck && st.step !== 'landing' ? st.step : 'mobile', f: st.loanCheck ? { ...st.f, ...pre.f } : { ...st.f, price: '', ...pre.f } }));
     const lc = (() => { try { return new URLSearchParams(location.search).get('l') || ''; } catch (e) { return ''; } })();
     if (lc) this.svc('api.listing', lc).then(d => {
       if (!d || !d.code) return;
