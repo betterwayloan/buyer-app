@@ -1398,7 +1398,8 @@ class Component extends DCLogic {
   now() { const d = new Date(); return d.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
   log(svc, msg) { this.setState(s => ({ log: [{ t: this.now(), svc, msg }, ...s.log].slice(0, 40) })); }
   audit(lead, event, detail) { const t = new Date().toLocaleString('en-AU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }); this.setState(s => ({ audit: [{ t, lead, event, detail }, ...(s.audit || [])].slice(0, 200) })); }
-  setLC(k) { const t = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' }); this.setState(s => ({ liveConsents: { ...(s.liveConsents || {}), [k]: t } })); }
+  // When each consent was given, with the date: a returning visitor's earlier acknowledgement must not read as today's. off clears it.
+  setLC(k, off) { const t = off ? '' : new Date().toLocaleString('en-AU', { timeZone: 'Australia/Sydney', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' (Sydney time)'; this.setState(s => ({ liveConsents: { ...(s.liveConsents || {}), [k]: t } })); }
   svc(path, ...args) { try { const fn = path.split('.').reduce((o, k) => o && o[k], window.LGS); if (fn) return fn(...args); } catch (e) {} return Promise.resolve({}); }
   setF(k, val) { this.setState(s => ({ f: { ...s.f, [k]: val } })); }
   go(step) { this.setState({ step }); }
@@ -1983,8 +1984,11 @@ class Component extends DCLogic {
     q.callTxt = 'Call ' + fn + ' · ' + s.broker.phone; q.callNowTxt = 'Call ' + fn + ' now · ' + s.broker.phone; q.calTxt = 'Or pick a time in ' + fn + "'s calendar";
     const R = (k, v) => [k, v == null || v === '' ? 'not given' : String(v)];
     const nm = [f.first, f.surname].filter(Boolean).join(' '), M = x => this.money(x);
+    const LCs = s.liveConsents || {};
+    // Times saved before 28 Dec 2026 have no date, and those visits did not save whether the email was confirmed: say so
+    const lcWhen = t => /\d{4}/.test(t) ? ' on ' + t : ' on an earlier visit at ' + t + ' (date not saved)';
     const sections = [
-      { h: 'Contact', rows: [R('Name', nm), R('Mobile', f.mobile + ' (verified by SMS code)'), R('Email', f.email), R('Came from', s.loanCheck ? 'Loan check QR' : s.source), R('What brings them in', f.lcReason)] },
+      { h: 'Contact', rows: [R('Name', nm), R('Mobile', f.mobile + ' (not checked by code)'), R('Email', f.email + (LCs.email ? ' (confirmed by emailed code)' : LCs.email === '' || !LCs.sms ? ' (not confirmed)' : ' (earlier visit: confirmation not saved)')), R('Came from', s.loanCheck ? 'Loan check QR' : s.source), R('What brings them in', f.lcReason)] },
       Q.refi ? { h: 'Current loan', rows: [R('Lender', lenderName), R('Balance owing', M(Q.bal)), R('Rate', curRate ? curRate.toFixed(2) + '% · ' + f.curRateType : ''),
           R('Repayment', curPay ? M(curPay) + ' a month' : (curRate ? 'not given (about ' + M(curMin) + ' a month at that rate)' : '')), R('Years left', f.curYears ? f.curYears + ' years' : 'not given (30 assumed)'), R('New loan term', Q.yrs + ' years'),
           R('Repays now', f.curRepayType), R('New loan repayments', f.repay), R('Property value', M(Q.price)), R('LVR', Q.lvr.toFixed(0) + '%'), R('Suburb or postcode', f.lcSuburb), R('Purpose', f.purpose)] }
@@ -2020,8 +2024,8 @@ class Component extends DCLogic {
       .concat([{ h: 'How the match was chosen', rows: [R('Rule', 'Lowest interest rate among loans with every feature asked for that suit the LVR, purpose and repayments; equal rates go to the lower comparison rate.'), R('Lenders compared', [...new Set(Q.rows.map(p => p.lender))].join(', ') + ' (' + Q.rows.length + ' loans fit)')] }])
       .concat([{ h: 'Other loans that fit', rows: Q.rows.filter(p => p !== rec).slice(0, 6).map(p => R(p.name + ' · ' + p.lender, p.rate.toFixed(2) + '% · comparison ' + p.comp.toFixed(2) + '% · ' + M(p.repayN) + ' a month' + (Q.wants.length ? ' · ' + matchTxt(p) : ''))) }])
       .concat(Q.out.length ? [{ h: 'Not offered for their situation', rows: Q.out.map(o => R('Product', o)) }] : [])
-      .concat([{ h: 'Compliance record', rows: [R('Credit Guide', s.cgAccepted ? 'v1.2 acknowledged before any rates' + ((s.liveConsents || {}).cg ? ' at ' + s.liveConsents.cg : '') : 'not acknowledged'),
-        R('Contact consent', 'Given when the mobile was verified'), R('Rates shown from', srcs.join('; ')), R('Status', 'Preliminary match only. Best interests duty: confirm requirements, objectives and suitability before credit assistance.')] }]);
+      .concat([{ h: 'Compliance record', rows: [R('Credit Guide', s.cgAccepted ? 'v1.2 acknowledged before any rates' + (LCs.cg ? lcWhen(LCs.cg) : '') : 'not acknowledged'),
+        R('Contact consent', LCs.sms ? 'Given with their contact details' + lcWhen(LCs.sms) : 'not recorded'), R('Rates shown from', srcs.join('; ')), R('Status', 'Preliminary match only. Best interests duty: confirm requirements, objectives and suitability before credit assistance.')] }]);
     // The decision record (stored append-only on the server, buyerapp.js app_decisions): what was compared, the pick, why
     const decision = { v: 1, at: new Date().toISOString(), kind: Q.refi ? 'refinance' : 'purchase',
       inputs: { loan: Math.round(Q.loan), lvr: +Q.lvr.toFixed(1), purpose: f.purpose || 'Owner-occupier', repayments: f.repay || 'Principal & interest', termYears: Q.yrs,
@@ -2201,7 +2205,7 @@ class Component extends DCLogic {
         this.setState({ codeErr: '', codeSendFailed: false });
         this.svc('api.startLead', { listingCode: s.loanCheck ? (L.real ? L.code : null) : (L.code || null), listing: s.loanCheck ? (L.real ? 'Loan check · ' + L.street + ', ' + L.suburb : 'Loan check (no property)') : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' NOT verified (the code email could not be sent); mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts()).then(() => { if (this.state.loanCheck && this.state.lcPreviewed) this.setState({ lcAutoShow: true }); });
         this.log('email.verify', 'skipped: code email could not be sent · published rates only');
-        this.setLC('sms'); this.audit(f.first || 'Buyer', 'Contact consent (email not verified)', 'Code email could not be sent · published rates only');
+        this.setLC('sms'); this.setLC('email', true); this.audit(f.first || 'Buyer', 'Contact consent (email not verified)', 'Code email could not be sent · published rates only');
         if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.setState({ lcContact: true }); this.go(s.lcPreviewed ? 'quote' : (s.cgAccepted ? 'quote' : 'credit_guide')); return; }
         this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Reports sent', time: 'Just now' });
         this.go('reports'); this.startBp();
@@ -2214,7 +2218,7 @@ class Component extends DCLogic {
         this.setState({ codeErr: '' });
         this.svc('api.startLead', { listingCode: s.loanCheck ? (L.real ? L.code : null) : (L.code || null), listing: s.loanCheck ? (L.real ? 'Loan check · ' + L.street + ', ' + L.suburb : 'Loan check (no property)') : L.street + ', ' + L.suburb, source: s.source, mobile: f.mobile, email: f.email.trim(), vtoken: r.vtoken, name: [f.first, f.surname].filter(Boolean).join(' '), consents: [{ kind: 'contact', text: consentTxt + ' Email ' + f.email.trim() + ' verified by emailed code; mobile ' + f.mobile + ' given.' }] }).then(() => this.loadLeadProducts()).then(() => { if (this.state.loanCheck && this.state.lcPreviewed) this.setState({ lcAutoShow: true }); });
         this.log('email.verify', 'verified ✓ · ' + f.email.trim());
-        this.setLC('sms'); this.audit(f.first || 'Buyer', 'Email verified & contact consent', 'Email ' + f.email.trim() + ' verified by code · mobile ' + f.mobile);
+        this.setLC('sms'); this.setLC('email'); this.audit(f.first || 'Buyer', 'Email verified & contact consent', 'Email ' + f.email.trim() + ' verified by code · mobile ' + f.mobile);
         if (s.loanCheck) { this.upsertLive({ mobile: f.mobile, source: s.source, stage: 'Loan check', time: 'Just now' }); this.setState({ lcContact: true }); this.go(s.lcPreviewed ? 'quote' : (s.cgAccepted ? 'quote' : 'credit_guide')); return; }
         this.log('corelogic.getPropertyReport', L.street + ', ' + L.suburb + ' → branded PDF generated');
         this.log('crm.writeLead', 'Contact ' + f.mobile + ' → ' + (s.crm[0] || 'CRM') + ' listing ' + L.id + ' (' + s.source + ')');
