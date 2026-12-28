@@ -1639,6 +1639,7 @@ class Component extends DCLogic {
         : 'One loan: ' + this.money(one.change) + ' a month less' + (one.diff == null ? '. The total cost is not known yet.' : one.diff > 0 ? ', but about ' + costs(one.diff) + ' in total.' : ', and about ' + costs(one.diff) + ' in total.');
       const shown = one && one.ok ? one : AL.sw.ok ? AL.sw : null, feeOn = typeof F1.upfrontKnown === 'number' || typeof F1.annualFee === 'number';
       const notes = [];
+      if (AL.rows.some(r => !r.roll && (r.bal || r.pay))) notes.push('The totals and pay-off times here leave out the loans kept separate. The monthly figures include them.');
       if (names && one && one.ok) notes.push('To see the total cost, change your answers and add the interest rate or years left for: ' + names + '.' + (curIO ? ' (An interest-only home loan has no total until its later repayments are known.)' : ''));
       if (one && one.ok) {
         notes.push('On their own, your ' + this.money(AL.extraBal) + ' of other debts would cost about ' + this.money(Math.round(AL.extraNewInt / 100) * 100) + ' in interest over ' + Q.yrs + ' years on the home loan' + (AL.extraNowInt != null ? ', against about ' + this.money(Math.round(AL.extraNowInt / 100) * 100) + ' if you keep paying them as you do now.' : '.'));
