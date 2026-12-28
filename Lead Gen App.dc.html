@@ -138,6 +138,7 @@ a:hover{color:#E8730C}
             <sc-if value="{{ v.lcPvBox }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:14px 16px;display:flex;flex-direction:column;gap:4px">
               <div style="font-size:13px;font-weight:700;color:#5B5B5B;text-transform:uppercase;letter-spacing:.04em">Your first result</div>
               <div style="font-size:22px;font-weight:800;line-height:1.2">{{ v.pvHead }}</div>
+              <sc-if value="{{ v.pvTot }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;font-weight:700">{{ v.pvTot }}</div></sc-if>
               <div style="font-size:14px;color:#4B4B4B">Confirm your email to see the full result.</div>
             </div></sc-if>
             <sc-if value="{{ v.lcIntroOnMobile }}" hint-placeholder-val="{{ false }}"><div style="border-radius:16px;background:{{ b.tint }};padding:16px;display:flex;flex-direction:column;gap:8px">
@@ -382,7 +383,9 @@ a:hover{color:#E8730C}
             <div style="border:2px solid {{ b.ink }};border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
               <div style="font-size:14px;color:#5B5B5B">{{ v.pvKicker }}</div>
               <div style="font-size:30px;font-weight:800;line-height:1.15">{{ v.pvHead }}</div>
+              <sc-if value="{{ v.pvTot }}" hint-placeholder-val="{{ false }}"><div style="font-size:18px;font-weight:700;line-height:1.35">{{ v.pvTot }}</div></sc-if>
               <div style="font-size:15px;line-height:1.45">{{ v.pvSub }}</div>
+              <sc-if value="{{ v.pvKeep }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;line-height:1.45">{{ v.pvKeep }}</div></sc-if>
             </div>
             <div style="border-radius:14px;background:{{ b.tint }};padding:14px 16px;display:flex;flex-direction:column;gap:8px">
               <div style="font-size:16px;font-weight:700">Your full result also shows:</div>
@@ -418,7 +421,9 @@ a:hover{color:#E8730C}
             <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:10px">
               <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">{{ q.sumKicker }}</div>
               <div style="font-size:30px;font-weight:800;line-height:1.1">{{ q.sumHead }}</div>
+              <sc-if value="{{ q.sumTot }}" hint-placeholder-val="{{ true }}"><div style="font-size:18px;font-weight:700;line-height:1.35">{{ q.sumTot }}</div></sc-if>
               <div style="font-size:15px;color:#4B4B4B;line-height:1.45">{{ q.sumSub }}</div>
+              <sc-if value="{{ q.sumKeep }}" hint-placeholder-val="{{ false }}"><div style="font-size:15px;line-height:1.45">{{ q.sumKeep }}</div></sc-if>
               <sc-if value="{{ q.hasCaution }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.45;background:#FDF3E7;color:#7A4A00;border-radius:10px;padding:10px 12px">{{ q.cautionTxt }}</div></sc-if>
               <button onClick="{{ goBook }}" style="height:56px;border:0;border-radius:12px;background:{{ b.accent }};color:#fff;font-size:17px;font-weight:700;cursor:pointer">Book a free call with {{ broker.firstName }}</button>
               <div style="font-size:12px;color:#595959;line-height:1.5">{{ q.sumNote }}</div>
@@ -454,9 +459,9 @@ a:hover{color:#E8730C}
             <sc-if value="{{ q.hasScore }}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E7E2DA;border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><div style="font-size:13px;color:#595959;font-weight:600">Your Loan Health Score</div><div style="font-size:15px;font-weight:700">{{ q.hBand }}</div></div><div style="font-size:30px;font-weight:800">{{ q.hScore }}<span style="font-size:15px;font-weight:600;color:#595959">/100</span></div></div><sc-if value="{{ q.hasLost }}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#595959;font-weight:600">{{ q.hIntro }}</div></sc-if><sc-for list="{{ q.hLost }}" as="h" hint-placeholder-count="3"><div style="display:flex;gap:10px;font-size:14px;line-height:1.4;padding:6px 0;border-top:1px solid #F1EEE9"><strong style="color:#B3261E;white-space:nowrap;min-width:30px">{{ h.ptsTxt }}</strong><div><div style="font-weight:700">{{ h.what }}</div><div style="color:#5B5B5B">{{ h.tip }}</div></div></div></sc-for><sc-if value="{{ q.hFull }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#1F5E3A">Full marks on every question.</div></sc-if><div style="font-size:12px;color:#595959;line-height:1.5">The same eight questions and points as the Loan Health Score on our website. General information, not advice about your situation.</div></div></sc-if>
             <sc-if value="{{ q.hasSav }}" hint-placeholder-val="{{ false }}">
             <div style="border:2px solid {{ b.accent }};border-radius:16px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px">
-              <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">Your potential savings</div>
+              <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:{{ b.accent }}">What switching would change</div>
               <div style="font-size:30px;font-weight:800;line-height:1.1">{{ q.savHead }}</div>
-              <div style="font-size:18px;font-weight:700;color:{{ b.accent }}">{{ q.savYear }}</div>
+              <sc-if value="{{ q.savTot }}" hint-placeholder-val="{{ true }}"><div style="font-size:18px;font-weight:700;color:{{ b.accent }}">{{ q.savTot }}</div></sc-if>
               <div style="font-size:14px;color:#5B5B5B;line-height:1.45">{{ q.savSub }}</div>
               <sc-for list="{{ q.savRows }}" as="r" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0;border-bottom:1px solid #F1EEE9"><span style="color:#5B5B5B">{{ r.k }}</span><strong style="text-align:right">{{ r.v }}</strong></div></sc-for>
               <div style="font-size:12px;color:#595959;line-height:1.5">{{ q.savNote }}</div>
@@ -1549,10 +1554,7 @@ class Component extends DCLogic {
     const curRate = this.num(f.curRate), curPay = this.num(f.curRepay);
     const curIO = f.curRepayType === 'Interest only';
     const curMin = Q.refi && curRate ? this.pmt(curRate, Q.loan, Q.curYrs, curIO) : 0;
-    const saving = Q.refi && rec && curRate ? curMin - rec.repayN : 0;
-    const nper = (r, P, A) => { const i = r / 100 / 12; return i && A > P * i ? -Math.log(1 - P * i / A) / Math.log(1 + i) : Infinity; };
     const payA = curPay || curMin;
-    const sooner = Q.refi && rec && curRate && !Q.io && !curIO && payA ? (nper(curRate, Q.loan, payA) - nper(rec.rate, Q.loan, payA)) / 12 : 0;
     const halfYrs = x => { const h = Math.round(x * 2) / 2; return h + (h === 1 ? ' year' : ' years'); };
     const isFixed = p => /^Fixed/.test(p.type);
     // Debts, one entry per card or loan
@@ -1590,11 +1592,24 @@ class Component extends DCLogic {
     const smsfCase = f.lcReason === 'SMSF', caution = hasAff && (leftM < 0 || dti >= 6) || atoCase || smsfCase;
     // Ways to lower the monthly repayment: each option's new monthly amount, the change, and its trade-off
     const tierRate = (p, lvrX, io) => { const t = (((p.r || {})[Q.inv ? 'inv' : 'oo'] || {})[io ? 'io' : 'pi'] || []).find(x => lvrX <= x[0] + 1e-9); return t ? t[1] + (this.num(p.base) - (p.hl || this.num(p.base))) : null; };
+    const lcProd = !rec || !rec.r ? null : { tier: lvrX => { const t = (((rec.r || {})[Q.inv ? 'inv' : 'oo'] || {}).pi || []).find(x => lvrX <= x[0] + 1e-9); return t ? { rate: t[1] + (this.num(rec.base) - (rec.hl || this.num(rec.base))), comp: t[2] + rec.compAdj } : null; },
+      min: rec.min, max: rec.max, annualFee: (rec.features || {}).annualFee || 0, upfront: (rec.features || {}).upfrontKnown || 0, fixYrs: isFixed(rec) ? +rec.fixYrs : 0, revert: rec.revertRate, extra: (rec.features || {}).extra == null ? null : !!(rec.features || {}).extra };
+    // Switching the home loan, against what they really pay now: one monthly figure with the total cost beside it. Every
+    // place that mentions a saving (first result, result, emails, saved copy, decision record) reads these words.
+    const SW = Q.refi && rec && curRate > 0 && payA > 0 && lcProd ? window.BWL_ALL_LOANS.swap({ home: { bal: Q.bal, rate: curRate, pay: curPay, yrs: Q.curYrs, io: curIO }, prod: lcProd, value: Q.price, yrs: Q.yrs, newPay: rec.repayN, newIO: Q.io }) : null;
+    const near100 = x => this.money(Math.round(Math.abs(x) / 100) * 100);
+    const swLower = !!SW && curRate > rec.rate && SW.change > 1, swCheaper = !!SW && curRate > rec.rate && SW.known && SW.diff < -50;
+    const swOn = swLower || swCheaper;
+    const swHead = !SW ? '' : swLower ? this.money(SW.change) + ' a month less' : swCheaper ? 'About ' + near100(SW.diff) + ' less in total' : 'No saving at these rates';
+    const swTot = !swLower ? '' : !SW.known ? 'The total cost is not known yet: ask ' + s.broker.firstName + '.' : SW.diff > 50 ? 'But about ' + near100(SW.diff) + ' more in total, fees included.' : SW.diff < -50 ? 'And about ' + near100(SW.diff) + ' less in total, fees included.' : 'About the same in total, fees included.';
+    const swSoon = SW && SW.keep && SW.keep.sooner >= 6 ? ', and debt-free about ' + halfYrs(SW.keep.sooner / 12) + ' sooner' : '';
+    const swKeep = !swLower || !SW.keep ? '' : 'Keep paying ' + this.money(payA) + ' a month on the new loan: about ' + near100(SW.keep.less) + ' less in total' + swSoon + '.' + (lcProd.extra == null ? ' Only if the lender allows extra repayments: ' + s.broker.firstName + ' checks.' : '');
+    const swShort = !swOn ? 'none on these answers' : [swHead, swTot, swKeep].filter(Boolean).join('. ').replace(/\.\. /g, '. ');
     const ways = [];
     if (Q.refi && rec && curRate > 0 && payA > 0) {
       const chg = (before, after) => ({ chgTxt: (before - after >= 0 ? '−' : '+') + this.money(Math.abs(before - after)) + ' a month', chgCol: before - after >= 0 ? '#1F7A4A' : '#B3261E' });
       const w1 = this.pmt(rec.rate, Q.bal, Q.curYrs);
-      ways.push({ title: 'Switch to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%', payTxt: this.money(w1), note: 'Same balance, same ' + Q.curYrs + ' years left.', ...chg(payA, w1), v: payA - w1 });
+      ways.push({ title: 'Switch to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%', payTxt: this.money(w1), note: SW && SW.known && Q.yrs === Q.curYrs && Math.abs(SW.diff) > 50 ? 'Paid over ' + Q.curYrs + ' years: about ' + near100(SW.diff) + (SW.diff > 0 ? ' more' : ' less') + ' in total than now, fees included.' : 'Same balance, same ' + Q.curYrs + ' years left.', ...chg(payA, w1), v: payA - w1 });
       if (Q.curYrs < 30) { const w2 = this.pmt(rec.rate, Q.bal, 30);
         ways.push({ title: '…and reset the term to 30 years', payTxt: this.money(w2), note: 'About ' + this.money(w2 * 360 - w1 * Q.curYrs * 12) + ' more interest in total than keeping ' + Q.curYrs + ' years.', ...chg(payA, w2), v: payA - w2 }); }
       const recMaxT = +(((rec.features || {}).term || '').match(/(\d+) years/) || [])[1];
@@ -1617,9 +1632,8 @@ class Component extends DCLogic {
     const payNow = (Q.refi && Q.bal ? [{ type: 'This home loan', lender: lenderName || '', pay: payA, est: !curPay }] : []).concat(payEach.map(({ d, a }) => ({ type: d.type, lender: d.lender || '', pay: a.pay, est: a.est })));
     const payTxtOf = r => r.type === 'HECS / HELP' ? 'Through your tax' : !r.pay ? 'Not given' : this.money(r.pay) + ' a month';
     const F1 = (rec && rec.features) || {};
-    const tierPI = lvrX => { const t = (((rec.r || {})[Q.inv ? 'inv' : 'oo'] || {}).pi || []).find(x => lvrX <= x[0] + 1e-9); return t ? { rate: t[1] + (this.num(rec.base) - (rec.hl || this.num(rec.base))), comp: t[2] + rec.compAdj } : null; };
     const AL = s.loanCheck && Q.refi && rec && rec.r && payA > 0 && debts.length ? ALM.compute({ home: { lender: lenderName, bal: Q.bal, rate: curRate, pay: curPay, yrs: Q.curYrs, io: curIO }, debts: debts.map(debtIn), value: Q.price, yrs: Q.yrs,
-      prod: { tier: tierPI, min: rec.min, max: rec.max, annualFee: F1.annualFee || 0, upfront: F1.upfrontKnown || 0, fixYrs: isFixed(rec) ? +rec.fixYrs : 0, revert: rec.revertRate, extra: F1.extra == null ? null : !!F1.extra } }) : null;
+      prod: lcProd }) : null;
     let al = null;
     if (AL) {
       const fn0 = s.broker.firstName, one = AL.one, yrsOf = m => halfYrs(Math.max(0.5, m / 12)), noTot = 'Not known yet';
@@ -1674,7 +1688,6 @@ class Component extends DCLogic {
       if (Q.refi && f.curRateType === 'Fixed' && f.hFixEnd === 'Yes') why.push('Your fixed rate ends within 12 months, so this is a good time to compare.');
       if (f.hCope === 'Tight' || f.hCope === 'No') why.push('If rates rose 1%, this loan would be about ' + this.money(this.pmt(rec.rate + 1, Q.loan, Q.yrs, Q.io)) + ' a month. ' + s.broker.firstName + ' checks it fits your budget.');
       if (f.hFees === 'Yes') why.push('You pay account fees now. ' + s.broker.firstName + ' compares the total cost, fees included.');
-      if (Q.refi && saving > 20) why.push('About ' + this.money(saving) + ' a month less than you pay at ' + curRate.toFixed(2) + '%' + (Q.yrs === Q.curYrs ? ', on the same balance and term.' : ', with the new ' + Q.yrs + '-year term.'));
     }
     // Loan Health Score: the website's own questions and points (health.js), so both give the same score
     const HS = { hReviewed: { 'Under 2 years': 15, '2–5 years': 7, '5+ years or never': 0 }, hFixEnd: { No: 10, Yes: 3 }, hOffset: { Yes: 15, Rarely: 7, No: 0 },
@@ -1709,7 +1722,7 @@ class Component extends DCLogic {
       .concat(Q.refi && hKeys.some(k => f[k]) ? [{ k: 'Loan Health Score', v: hScore == null ? 'partly answered' : hScore + '/100 · ' + hBand },
         { k: 'Health answers', v: 'Reviewed ' + (f.hReviewed || '—') + (f.curRateType === 'Fixed' ? ' · Fixed ends <12 months ' + (f.hFixEnd || '—') : '') + ' · Offset/redraw ' + (f.hOffset || '—') + ' · Fees ' + (f.hFees || '—')
           + ' · Other debts ' + (f.hDebts || '—') + ' · Cope with +1% ' + (f.hCope || '—') + ' · Happy with lender ' + (f.hHappy || '—') }] : [])
-      .concat(Q.refi && curRate ? [{ k: 'Est. saving', v: saving > 0 ? this.money(saving) + '/month' : 'none at published rates' }] : [])
+      .concat(Q.refi && curRate ? [{ k: 'If they switch', v: swShort }] : [])
       .concat(al ? [{ k: 'All loans together', v: 'Pays ' + al.nowTxt + ' now. ' + al.verdict }] : [])
       .concat([{ k: 'Products considered', v: Q.rows.map(p => p.name + ' ' + p.rate.toFixed(2) + '%').join('; ') || 'none' }])
       .concat(Q.out.length ? [{ k: 'Not offered', v: Q.out.join('; ') }] : []);
@@ -1732,24 +1745,23 @@ class Component extends DCLogic {
         .concat(Q.refi ? [] : [{ k: 'Borrowing power (about)', v: this.money(maxLoan) }]), recName: rec ? rec.name : 'Talk to ' + s.broker.firstName, recLender: rec ? rec.lender + ' · ' + rec.type : '',
       bestRate: rec ? rec.rate.toFixed(2) + '%' : '—', bestComp: rec ? rec.comp.toFixed(2) + '%' : '—', bestRepay: rec ? this.money(rec.repayN) : '—', repayTxt: (Q.io ? 'interest only, ' : '') + 'over ' + Q.yrs + ' years',
       power: s.loanCheck && rec ? this.money(maxLoan) : Q.inc ? this.money(Q.inc * 6.1) : 'add income',
-      hasSaving: Q.refi && saving > 20, saving: this.money(saving), savingYr: this.money(saving * 12), curRateTxt: curRate.toFixed(2) + '%',
-      noSaving: Q.refi && !!rec && curRate > 0 && saving <= 20, hasSooner: Q.refi && saving > 20 && isFinite(sooner) && sooner >= 0.5, sooner: halfYrs(sooner), payTxt: this.money(payA),
+      curRateTxt: curRate.toFixed(2) + '%', payTxt: this.money(payA),
       termQ: Q.refi ? 'New loan term' : 'Loan term',
       termChips: [['', Q.refi ? 'Same as now (' + Q.curYrs + ' yrs)' : '30 years']].concat((Q.refi ? ['25', '30', '35', '40'] : ['25', '35', '40']).filter(v => !(Q.refi && +v === Q.curYrs)).map(v => [v, v + ' years']))
         .map(([v, l]) => { const sel = (f.newTerm || '') === v; return { label: l, bg: sel ? b.ink : '#fff', fg: sel ? '#fff' : b.ink, bd: sel ? b.ink : '#D6D1C9', onClick: () => this.setF('newTerm', v) }; }),
-      savYear: !(Q.refi && rec && curRate > rec.rate) ? '' : this.money(Q.bal * (curRate - rec.rate) / 100) + ' a year less interest',
       hasWays: Q.refi && !!rec && curRate > 0 && ways.length > 0, ways: ways.map(w => ({ ...w, bg: w.best ? b.tint : '#FAF9F6', bd: w.best ? b.accent : '#EEEBE6' })),
       waysIntro: 'You pay ' + this.money(payA) + ' a month now' + '. Each option shows the new monthly amount and the change.',
       hasSav: Q.refi && !!rec && curRate > 0,
-      savHead: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? this.money(Q.bal * (curRate - rec.rate) / 1200) + ' a month' : 'No saving at these rates',
-      savSub: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? 'Less interest by moving from ' + (lenderName || 'your lender') + ' at ' + curRate.toFixed(2) + '% to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%.'
+      savHead: swHead, savTot: swTot, savKeep: swKeep,
+      savSub: !(Q.refi && rec && curRate) ? '' : curRate > rec.rate ? 'Moving from ' + (lenderName || 'your lender') + ' at ' + curRate.toFixed(2) + '% to ' + rec.name + ' at ' + rec.rate.toFixed(2) + '%, if rates stay as they are today.'
         : 'Your ' + curRate.toFixed(2) + '% already beats these rates. ' + s.broker.firstName + ' can still compare other lenders and ask yours for a better deal.',
-      savRows: !(Q.refi && rec && curRate > rec.rate) ? [] : [{ k: 'Less interest', v: this.money(Q.bal * (curRate - rec.rate) / 1200) + ' a month · ' + this.money(Q.bal * (curRate - rec.rate) / 100) + ' a year' },
-        { k: 'Repayments', v: this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')' },
-        { k: 'Loan term', v: 'Now ' + Q.curYrs + ' years left · new loan ' + Q.yrs + ' years' }]
-        .concat(!curIO && !Q.io ? [{ k: 'Interest left to pay', v: 'Now ' + this.money(Math.max(0, this.pmt(curRate, Q.bal, Q.curYrs) * Q.curYrs * 12 - Q.bal)) + ' · new ' + this.money(Math.max(0, rec.repayN * Q.yrs * 12 - Q.bal)) }] : [])
-        .concat(rec.features && rec.features.annualFee ? [{ k: 'Year one, after the $' + rec.features.annualFee + ' package fee', v: this.money(Q.bal * (curRate - rec.rate) / 100 - rec.features.annualFee) }] : [])
-        .concat(isFinite(sooner) && sooner >= 0.5 ? [{ k: 'Keep paying ' + this.money(payA) + ' a month', v: 'Debt-free about ' + halfYrs(sooner) + ' sooner' }] : []),
+      savRows: !SW || !(curRate > rec.rate) ? [] : [{ k: 'Repayments', v: this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (SW.change >= 0 ? '−' : '+') + this.money(Math.abs(SW.change)) + ')' }]
+        .concat(!SW.known ? [{ k: 'Loan term', v: 'Now ' + Q.curYrs + ' years left · new loan ' + Q.yrs + ' years' }] : [
+          { k: 'All paid off in about', v: halfYrs(SW.nowMonths / 12) + ' now · ' + halfYrs(SW.months / 12) + ' on the new loan' },
+          { k: 'Interest left to pay', v: 'Now ' + near100(SW.nowInt) + ' · new ' + near100(SW.newInt) }]
+          .concat(SW.fees ? [{ k: 'Fees on the new loan\'s rate sheet', v: this.money(SW.fees) }] : [])
+          .concat([{ k: 'Total still to pay', v: 'Now ' + near100(SW.nowTotal) + ' · new ' + near100(SW.total) }, { k: 'Against now, in total', v: 'about ' + near100(SW.diff) + (SW.diff > 0 ? ' more' : ' less') }]))
+        .concat(SW.keep ? [{ k: 'Keep paying ' + this.money(payA) + ' a month', v: 'About ' + near100(SW.keep.less) + ' less in total' + swSoon }] : []),
       savNote: 'Estimates on your balance of ' + this.money(Q.bal) + '. Not included: any fees or break costs on your current loan, and the new loan\'s upfront fees.',
       addDebt: Object.keys(DT).map(t => ({ label: '+ ' + t, onClick: () => this.setState(st2 => ({ f: { ...st2.f, debts: (st2.f.debts || []).concat([{ type: t, lender: '', amt: '', pay: '' }]) } })) })),
       noDebts: debts.length === 0, hasAL: !!al, al: al || { rows: [], opts: [], notes: [] },
@@ -1771,24 +1783,22 @@ class Component extends DCLogic {
     };
     // Loan check result summary (top of the result): the saving, or the repayment, then the book button. The rest
     // of the result is folded behind "See the full details" (s.lcDetails).
-    const sumSave = Q.refi && !!rec && curRate > rec.rate;
-    // Switching costs and break-even (savings box): only fees the lender file states as amounts (upfrontKnown);
-    // everything else is listed as still to confirm. Break-even uses the interest saving less any yearly package fee.
+    const sumSave = Q.refi && !!rec && curRate > rec.rate, sumGood = swOn && SW.known && SW.diff < -50;
+    // Switching costs (savings box): only fees the lender file states as amounts (upfrontKnown); everything else is listed as
+    // still to confirm. The total above already counts the fees on file.
     const F0 = (rec && rec.features) || {}, upK = typeof F0.upfrontKnown === 'number' ? F0.upfrontKnown : null;
-    const netSaveM = sumSave ? Q.bal * (curRate - rec.rate) / 1200 - (F0.annualFee || 0) / 12 : 0;
-    const beM = sumSave && upK != null && netSaveM > 0 ? Math.max(1, Math.ceil(upK / netSaveM)) : null;
     const stillToConfirm = [F0.upfront && /application/i.test(F0.upfront) ? 'valuation (price on application)' : null, 'government registration and settlement charges',
       'any discharge fee on your current loan', f.curRateType === 'Fixed' ? 'any break cost on your fixed rate (ask ' + (lenderName || 'your lender') + ')' : null].filter(Boolean);
     if (sumSave) {
-      q.savRows = q.savRows.concat([{ k: 'Switching costs on file', v: upK != null ? this.money(upK) + ' (' + (F0.upfrontKnownWhat || 'upfront fees') + ')' : 'Not on ' + rec.lender + '\'s rate sheet: ' + s.broker.firstName + ' confirms them' }])
-        .concat(beM ? [{ k: 'Break-even', v: 'About ' + beM + (beM === 1 ? ' month' : ' months') + ' of savings' + (F0.annualFee ? ', after the $' + F0.annualFee + ' yearly package fee' : '') }]
-          : upK != null && netSaveM <= 0 ? [{ k: 'Break-even', v: 'The saving does not cover the yearly fee' }] : []);
+      q.savRows = q.savRows.concat([{ k: 'Switching costs on file', v: upK != null ? this.money(upK) + ' (' + (F0.upfrontKnownWhat || 'upfront fees') + ')' : 'Not on ' + rec.lender + '\'s rate sheet: ' + s.broker.firstName + ' confirms them' }]);
       q.savNote = 'Estimates on your balance of ' + this.money(Q.bal) + '. Switching costs still to confirm: ' + stillToConfirm.join(', ') + '. ' + s.broker.firstName + ' confirms the full cost before you decide.';
     }
     Object.assign(q, {
-      sumKicker: sumSave ? 'Your potential saving' : (Q.refi && rec && curRate > 0) ? 'Your rate already compares well' : rec ? 'Your repayments' : 'Your next step',
-      sumHead: sumSave ? q.savHead : (Q.refi && rec && curRate > 0) ? 'No saving at these rates' : rec ? this.money(rec.repayN) + ' a month' : 'Talk to ' + s.broker.firstName,
-      sumSub: sumSave ? q.savYear + ' · repayments ' + this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')'
+      sumTot: swTot, sumKeep: swKeep,
+      sumKicker: sumSave ? (sumGood ? 'Your potential saving' : 'If you switch') : (Q.refi && rec && curRate > 0) ? 'Your rate already compares well' : rec ? 'Your repayments' : 'Your next step',
+      sumHead: sumSave ? swHead : (Q.refi && rec && curRate > 0) ? 'No saving at these rates' : rec ? this.money(rec.repayN) + ' a month' : 'Talk to ' + s.broker.firstName,
+      sumSub: sumSave ? (swOn ? 'repayments ' + this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')'
+          : !SW || !SW.known ? 'The new rate is lower, but your repayments would not be. The total cost is not known yet.' : 'The new rate is lower, but on your answers it would not lower your repayments or your total cost.')
         : (Q.refi && rec && curRate > 0) ? q.savSub
         : rec ? (Q.io ? 'Interest only, ' : '') + 'over ' + Q.yrs + ' years on ' + this.money(Q.loan) + '.'
         : 'No published loan fits your answers. ' + s.broker.firstName + ' can look at lenders beyond this list.',
@@ -1998,13 +2008,13 @@ class Component extends DCLogic {
       .concat([{ h: 'Features wanted', rows: [R('Asked for', (Array.isArray(f.wants) && f.wants.length ? f.wants.join(', ') : 'none chosen'))].concat(Q.implicitOffset ? [R('Also', 'Uses an offset now, so offset matched')] : []) }])
       .concat([{ h: 'Preliminary recommendation', rows: !rec ? [R('Result', 'No product fits on these answers')] : [R('Product', rec.name), R('Lender', rec.lender),
           R('Rate', rec.rate.toFixed(2) + '% (comparison ' + rec.comp.toFixed(2) + '%)'), R('Repayment', M(rec.repayN) + ' a month, ' + (Q.io ? 'interest only' : 'principal and interest') + ' over ' + Q.yrs + ' years')]
-          .concat(Q.refi && curRate ? [R('Saving vs current', saving > 0 ? M(saving) + ' a month (' + M(saving * 12) + ' a year)' : 'none at these rates')] : [])
+          .concat(Q.refi && curRate ? [R('If they switch', swShort)] : [])
           .concat(Q.wants.length ? [R('Features asked for', matchTxt(rec))] : []).concat([R('Why', why.join(' '))]).concat(featOf(rec).map(r => R(r[0], r[1].replace(/^✓ |^✗ /, '')))) }])
       .concat([{ h: 'How it was chosen', rows: [R('Variable or fixed', f.rateType || 'not answered (both shown)'), R('Fix for', f.fixYrs || (q.hasPicks ? 'any' : '')), R('Rule', ruleTxt)]
           .concat(q.picks.map(k => R(k.label, k.name + ' · ' + k.lender + ' · ' + k.rateTxt + ' (comparison ' + k.compTxt + ') · ' + k.fixTxt + '. Cost: ' + k.cost5 + '. ' + k.whyNot)))
           .concat(q.hasLeft ? [R('Left out by their choices', q.leftTxt)] : []).concat(q.hasOut ? [R('Not offered', q.outTxt)] : [])
           .concat(q.hasSplit ? [R('Split', q.splitTxt)] : []).concat(q.hasLmi ? [R('LMI', q.lmiTxt)] : []) }])
-      .concat(q.hasSav ? [{ h: 'Potential savings', rows: [R('Interest saved', q.savHead), R('In short', q.savSub)].concat(q.savRows.map(r => R(r.k, r.v))).concat([R('Note', q.savNote)]) }] : [])
+      .concat(q.hasSav ? [{ h: 'What switching would change', rows: [R('In short', swShort), R('Compared', q.savSub)].concat(q.savRows.map(r => R(r.k, r.v))).concat([R('Note', q.savNote)]) }] : [])
       .concat(al ? [{ h: 'All their loans together', rows: al.text.rows.concat([R('In short', al.verdict), R('Compared with', al.withTxt)], al.text.opts, al.text.notes.map(t => R('Note', t)), [R('Basis', al.fine)]) }] : [])
       .concat(q.hasWays ? [{ h: 'Ways to lower their monthly repayments', rows: [R('Now', q.waysIntro)].concat(ways.map(w => R(w.title, w.payTxt + ' (' + w.chgTxt + '). ' + w.note))) }] : [])
       .concat([{ h: 'How the match was chosen', rows: [R('Rule', 'Lowest interest rate among loans with every feature asked for that suit the LVR, purpose and repayments; equal rates go to the lower comparison rate.'), R('Lenders compared', [...new Set(Q.rows.map(p => p.lender))].join(', ') + ' (' + Q.rows.length + ' loans fit)')] }])
@@ -2021,7 +2031,7 @@ class Component extends DCLogic {
       caution: q.hasCaution ? q.cautionTxt : null, picks: q.picks.map(k => ({ label: k.label, name: k.name, lender: k.lender, rate: k.rateTxt, comp: k.compTxt, cost5: k.cost5, whyNot: k.whyNot })),
       compared: Q.rows.map(p => ({ id: p.id, name: p.name, lender: p.lender, type: p.type, rate: p.rate, comp: p.comp, repay: Math.round(p.repayN), cost5: p.c5 ? Math.round(p.c5.total) : null,
         features: p.match.map(m => m.w + ': ' + (m.v === true ? 'yes' : m.v === false ? 'no' : 'ask')).join(', ') })),
-      leftOut: Q.left || [], notOffered: Q.out, reasons: why, savings: q.hasSav ? { head: q.savHead, rows: q.savRows } : null, affordability: hasAff ? { verdict: q.affTxt, rows: q.affRows } : null,
+      leftOut: Q.left || [], notOffered: Q.out, reasons: why, savings: q.hasSav ? { head: q.savHead, total: swTot || null, keepPaying: swKeep || null, comparedWith: 'what they pay now, ' + this.money(payA) + ' a month', rows: q.savRows } : null, affordability: hasAff ? { verdict: q.affTxt, rows: q.affRows } : null,
       // every loan entered and what each option came to, so the record shows the total cost was put next to the monthly saving
       allLoans: debts.length ? { entered: (Q.refi ? [{ type: 'This home loan', lender: lenderName || null, owing: Math.round(Q.bal), monthly: Math.round(payA) || null, rate: curRate || null, yearsLeft: this.num(f.curYears) || null }] : [])
           .concat(debts.map(d => { const x = debtIn(d); return { type: d.type, lender: d.lender || null, limit: isCard(d) ? this.num(d.amt) || null : undefined, owing: x.bal, monthly: x.pay || null, rate: x.rate || null, yearsLeft: x.yrs || null, rolledIn: al ? !!(AL.rows.find(r => r.i === debts.indexOf(d)) || {}).roll : null }; })),
@@ -2033,7 +2043,7 @@ class Component extends DCLogic {
     const resultsOut = () => ({
       v: 1, first: f.first || '', loanTxt: q.loanTxt, yrs: q.yrs,
       heroKicker: q.heroKicker, recName: q.recName, recLender: q.recLender, bestRate: q.bestRate, bestComp: q.bestComp, bestRepay: q.bestRepay, repayTxt: q.repayTxt,
-      sumKicker: q.sumKicker, sumHead: q.sumHead, sumSub: q.sumSub, caution: q.hasCaution ? q.cautionTxt : '', sumNote: q.sumNote,
+      sumKicker: q.sumKicker, sumHead: q.sumHead, sumTot: q.sumTot, sumKeep: q.sumKeep, sumSub: q.sumSub, caution: q.hasCaution ? q.cautionTxt : '', sumNote: q.sumNote,
       score: q.hasScore ? q.hScore + '/100 · ' + q.hBand : '',
       savSub: q.hasSav ? q.savSub : '', savRows: q.hasSav ? (q.savRows || []).map(r => [r.k, r.v]) : [], savNote: q.hasSav ? q.savNote : '',
       affTxt: q.hasAff ? q.affTxt : '',
@@ -2097,8 +2107,9 @@ class Component extends DCLogic {
         fixedNow: f.curRateType === 'Fixed', lcMode: !!s.loanCheck,
         hasLangs: !!s.loanCheck && langChips.length > 0, langChips, curLang, langNote: !!s.loanCheck && curLang !== 'en',
         lcIntroOnCg: !!s.loanCheck && !s.lcPreviewed, lcIntroOnMobile: !!s.loanCheck && !s.lcPreviewed, lcPvBox: !!s.loanCheck && !!s.lcPreviewed,
-        pvKicker: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? 'You could save about' : rec ? 'Your repayments could be about' : 'No published loan fits these answers yet',
-        pvHead: q.hasSav && Q.refi && q.savHead && !/^No saving/.test(q.savHead) ? q.savHead : rec ? q.bestRepay + ' a month' : 'Talk to ' + s.broker.firstName,
+        pvTot: swOn ? swTot : '', pvKeep: swOn ? swKeep : '',
+        pvKicker: swOn ? 'If you switch' : rec ? 'Your repayments could be about' : 'No published loan fits these answers yet',
+        pvHead: swOn ? swHead : rec ? q.bestRepay + ' a month' : 'Talk to ' + s.broker.firstName,
         pvSub: rec ? 'With ' + rec.name + ' from ' + rec.lender + ' at ' + q.bestRate + ' p.a. (comparison rate ' + q.bestComp + ' p.a.), the lowest published rate that fits your answers.' : s.broker.firstName + ' can check the broker-only loans in the LJ Hooker Home Loans range for you.',
         pvGets: [Q.refi ? 'Broker-only rates from the LJ Hooker Home Loans range, compared with your loan' : 'Broker-only rates from the LJ Hooker Home Loans range', 'Your three best picks and why each fits'].concat(al ? ['All your loans in one list, against one new loan'] : []).concat([Q.refi ? 'Your Loan Health Score and ways to lower your repayments' : 'How much you could comfortably borrow', 'Whether it is affordable, tested the way lenders test it', 'A copy emailed to you, and a free 15-minute call with ' + s.broker.firstName + ' if you want one']).map(t => ({ t })),
         pvFine: 'Based on published rates only, from your answers. Indicative only, not an offer of credit. Comparison rates are based on a $150,000 loan over 25 years. WARNING: This comparison rate is true only for the examples given and may not include all fees and charges. Different terms, fees or other loan amounts might result in a different comparison rate.', lenderOther: f.curLenderPick === 'Other',
@@ -2244,9 +2255,9 @@ class Component extends DCLogic {
           + '<h1>Your home loan check</h1><div class="mut">' + e(when) + ' · ' + e(f.mobile) + '</div>'
           + '<div class="hero"><div class="mut">' + e(q.heroKicker) + '</div><div style="font-size:18px;font-weight:700">' + e(q.recName) + '</div><div class="mut">' + e(q.recLender) + '</div>'
           + '<div class="big">' + e(q.bestRate) + ' p.a.</div><div>Comparison rate ' + e(q.bestComp) + ' p.a. · ' + e(q.bestRepay) + '/month ' + e(q.repayTxt) + '</div></div>'
-          + '<h2>' + e(q.sumKicker) + '</h2><div style="font-size:22px;font-weight:800">' + e(q.sumHead) + '</div><div>' + e(q.sumSub) + '</div>' + (q.hasCaution ? '<p style="background:#FDF3E7;color:#7A4A00;padding:8px 10px;border-radius:8px">' + e(q.cautionTxt) + '</p>' : '') + '<p class="mut">' + e(q.sumNote) + '</p>'
+          + '<h2>' + e(q.sumKicker) + '</h2><div style="font-size:22px;font-weight:800">' + e(q.sumHead) + '</div>' + (q.sumTot ? '<div><b>' + e(q.sumTot) + '</b></div>' : '') + '<div>' + e(q.sumSub) + '</div>' + (q.sumKeep ? '<div>' + e(q.sumKeep) + '</div>' : '') + (q.hasCaution ? '<p style="background:#FDF3E7;color:#7A4A00;padding:8px 10px;border-radius:8px">' + e(q.cautionTxt) + '</p>' : '') + '<p class="mut">' + e(q.sumNote) + '</p>'
           + (q.hasScore ? sec('Your Loan Health Score', '<div>' + e(q.hScore) + '/100 · ' + e(q.hBand) + '</div>' + (q.hasLost ? '<table>' + q.hLost.map(h => '<tr><td><b>' + e(h.what) + '</b><br><span class="mut">' + e(h.tip) + '</span></td><td>' + e(h.ptsTxt) + '</td></tr>').join('') + '</table>' : '')) : '')
-          + (q.hasSav ? sec('Your potential savings', '<div>' + e(q.savSub) + '</div><table>' + kv(q.savRows) + '</table><p class="mut">' + e(q.savNote) + '</p>') : '')
+          + (q.hasSav ? sec('What switching would change', '<div>' + e(q.savSub) + '</div><table>' + kv(q.savRows) + '</table><p class="mut">' + e(q.savNote) + '</p>') : '')
           + (al ? sec('All your loans together', '<table>' + kv(al.text.rows.map(r => ({ k: r[0], v: r[1] }))) + '</table><p><b>' + e(al.verdict) + '</b></p><p class="mut">' + e(al.withTxt) + '</p><table>' + kv(al.text.opts.map(r => ({ k: r[0], v: r[1] }))) + '</table>' + al.text.notes.map(t => '<p>' + e(t) + '</p>').join('') + '<p class="mut">' + e(al.fine) + '</p>') : '')
           + (q.hasWays ? sec('Ways to lower your monthly repayments', '<p class="mut">' + e(q.waysIntro) + '</p><table>' + q.ways.map(w => '<tr><td><b>' + e(w.title) + '</b><br><span class="mut">' + e(w.note) + '</span></td><td>' + e(w.payTxt) + '<br><span class="mut">' + e(w.chgTxt) + '</span></td></tr>').join('') + '</table>') : '')
           + (q.hasAff ? sec('Can you afford it?', '<div>' + e(q.affTxt) + '</div><table>' + kv(q.affRows) + '</table>') : '')

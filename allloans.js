@@ -108,6 +108,22 @@
     }
     return out;
   }
-  var api = { compute: compute, pmt: pmt, run: run, asIs: asIs, CARD_MIN: CARD_MIN };
+  /* Switching the home loan on its own, against what is really paid now (not the lender's minimum): the monthly change and the
+   * total still to pay go together, because a lower repayment can run longer and cost more. Same sums as the "Switch the home
+   * loan only" line above, so the two never disagree. o: home, prod, value, yrs as in compute; o.newPay (the new repayment).
+   * keep: the new loan at today's repayment (variable loans that take extra repayments, and only when that is more than the new
+   * repayment). Totals are null when they cannot be known, such as an interest-only loan. */
+  function swap(o) {
+    var C = compute({ home: o.home, debts: [], prod: o.prod, value: o.value, yrs: o.yrs }), L = o.newIO || !C.sw.ok ? null : C.sw, P = o.prod, bal = o.home.bal, now = C.nowPay;
+    var known = L && L.total != null && C.nowTotal != null;
+    var out = { now: now, pay: o.newPay, change: now - o.newPay, nowTotal: C.nowTotal, nowMonths: C.nowMonths, known: !!known, total: known ? L.total : null, months: known ? L.months : null,
+      fees: known ? L.fees : null, diff: known ? L.diff : null, nowInt: known ? C.nowTotal - bal : null, newInt: known ? L.total - L.fees - bal : null, keep: null };
+    if (known && !P.fixYrs && P.extra !== false && now > o.newPay + 1) {
+      var r = run(bal, [{ from: 0, rate: L.rate }], now), t = r && r.total + (P.upfront || 0) + (P.annualFee || 0) * Math.ceil(r.months / 12);
+      if (r && t < C.nowTotal - 50) out.keep = { total: t, months: r.months, less: C.nowTotal - t, sooner: C.nowMonths - r.months };
+    }
+    return out;
+  }
+  var api = { compute: compute, swap: swap, pmt: pmt, run: run, asIs: asIs, CARD_MIN: CARD_MIN };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.BWL_ALL_LOANS = api;
 })(typeof window !== 'undefined' ? window : this);

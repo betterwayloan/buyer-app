@@ -1,5 +1,5 @@
 // App shell cache so the buyer app opens instantly and works on weak open-home signal.
-const CACHE = 'buyer-app-v7';
+const CACHE = 'buyer-app-v8';
 const SHELL = ['./Lead%20Gen%20App.dc.html?app=buyer', './support.js', './services.js', './i18n.js', './allloans.js', './vendor/react-18.3.1.production.min.js', './vendor/react-dom-18.3.1.production.min.js', './icon-512.png', './manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 // drop older app-shell caches so phones don't keep stale copies

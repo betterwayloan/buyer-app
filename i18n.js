@@ -269,6 +269,13 @@
     ['/mo', '/شهر', '/tháng', '/月', '/माह'],
     ['yrs', 'سنة', 'năm', '年', 'साल'],
     ['over', 'على مدى', 'trong', '为期', 'अवधि'],
+    ['If you switch', 'إذا انتقلت', 'Nếu bạn chuyển', '如果您转贷', 'अगर आप लोन बदलते हैं'],
+    ['What switching would change', 'ما الذي سيتغير عند الانتقال', 'Việc chuyển khoản vay sẽ thay đổi những gì', '转贷会带来哪些变化', 'लोन बदलने से क्या बदलेगा'],
+    ["Fees on the new loan's rate sheet", 'الرسوم في نشرة أسعار القرض الجديد', 'Phí trên bảng lãi suất của khoản vay mới', '新贷款利率表上的费用', 'नए लोन की दर सूची में दी गई फ़ीस'],
+    ['About the same in total, fees included.', 'نفس الإجمالي تقريبًا، شاملًا الرسوم.', 'Tổng cộng gần như bằng nhau, đã gồm phí.', '总额大致相同，已含费用。', 'कुल मिलाकर लगभग बराबर, फ़ीस सहित।'],
+    ['The total cost is not known yet: ask Aneis.', 'التكلفة الإجمالية غير معروفة بعد: اسأل Aneis.', 'Chưa biết tổng chi phí: hãy hỏi Aneis.', '总成本尚未知：请咨询 Aneis。', 'कुल लागत अभी पता नहीं: Aneis से पूछें।'],
+    ['The new rate is lower, but your repayments would not be. The total cost is not known yet.', 'السعر الجديد أقل، لكن أقساطك لن تنخفض. التكلفة الإجمالية غير معروفة بعد.', 'Lãi suất mới thấp hơn, nhưng tiền trả góp của bạn sẽ không giảm. Chưa biết tổng chi phí.', '新利率更低，但您的还款额不会减少。总成本尚未知。', 'नई दर कम है, लेकिन आपकी किस्तें कम नहीं होंगी। कुल लागत अभी पता नहीं।'],
+    ['The new rate is lower, but on your answers it would not lower your repayments or your total cost.', 'السعر الجديد أقل، لكن وفق إجاباتك لن يخفض أقساطك ولا تكلفتك الإجمالية.', 'Lãi suất mới thấp hơn, nhưng theo câu trả lời của bạn, nó sẽ không giảm tiền trả góp hay tổng chi phí.', '新利率更低，但根据您的回答，它不会降低您的还款额或总成本。', 'नई दर कम है, लेकिन आपके जवाबों के अनुसार इससे न आपकी किस्तें घटेंगी, न कुल लागत।'],
     ['Your potential saving', 'توفيرك المحتمل', 'Khoản tiết kiệm tiềm năng', '您可能节省的金额', 'आपकी संभावित बचत'],
     ['Your potential savings', 'توفيرك المحتمل', 'Khoản tiết kiệm tiềm năng', '您可能节省的金额', 'आपकी संभावित बचत'],
     ['Estimated borrowing power', 'القدرة التقديرية على الاقتراض', 'Khả năng vay ước tính', '估计借贷能力', 'अनुमानित उधार क्षमता'],
@@ -502,6 +509,27 @@
     [M + ' a month', '$1 شهريًا', '$1 mỗi tháng', '每月 $1', '$1 प्रति माह'],
     [M + ' a year', '$1 سنويًا', '$1 mỗi năm', '每年 $1', '$1 प्रति वर्ष'],
     ['(\\$-?[\\d,]+)/mo', '$1/شهر', '$1/tháng', '$1/月', '$1/माह'],
+    [M + ' a month less', 'أقل بمقدار $1 شهريًا', 'Ít hơn $1 mỗi tháng', '每月少 $1', 'हर महीने $1 कम'],
+    ['About ' + M + ' less in total', 'أقل بحوالي $1 إجمالًا', 'Tổng cộng ít hơn khoảng $1', '总共少约 $1', 'कुल मिलाकर लगभग $1 कम'],
+    ['But about ' + M + ' more in total, fees included\\.', 'لكن أكثر بحوالي $1 إجمالًا، شاملًا الرسوم.', 'Nhưng tổng cộng nhiều hơn khoảng $1, đã gồm phí.', '但总共多约 $1，已含费用。', 'लेकिन कुल मिलाकर लगभग $1 ज़्यादा, फ़ीस सहित।'],
+    ['And about ' + M + ' less in total, fees included\\.', 'وأقل بحوالي $1 إجمالًا، شاملًا الرسوم.', 'Và tổng cộng ít hơn khoảng $1, đã gồm phí.', '而且总共少约 $1，已含费用。', 'और कुल मिलाकर लगभग $1 कम, फ़ीस सहित।'],
+    ['About ' + M + ' less in total, and debt-free about ' + N + ' years? sooner', function (m) { return 'أقل بحوالي ' + m[1] + ' إجمالًا، والتحرر من الدين أسرع بحوالي ' + arY(m[2]); }, 'Tổng cộng ít hơn khoảng $1, và hết nợ sớm hơn khoảng $2 năm', '总共少约 $1，并约提前 $2 年还清', 'कुल मिलाकर लगभग $1 कम, और लगभग $2 साल पहले कर्ज़-मुक्त'],
+    ['Keep paying ' + M + ' a month on the new loan: about ' + M + ' less in total(?:, and debt-free about ' + N + ' years? sooner)?\\.( Only if the lender allows extra repayments: Aneis checks\\.)?', function (m, L) {
+      var y = m[3], x = !!m[4];
+      if (L === 'ar') return 'استمر في دفع ' + m[1] + ' شهريًا على القرض الجديد: أقل بحوالي ' + m[2] + ' إجمالًا' + (y ? '، والتحرر من الدين أسرع بحوالي ' + arY(y) : '') + '.' + (x ? ' فقط إذا كان المقرض يسمح بالدفعات الإضافية: يتحقق Aneis من ذلك.' : '');
+      if (L === 'vi') return 'Tiếp tục trả ' + m[1] + ' mỗi tháng cho khoản vay mới: tổng cộng ít hơn khoảng ' + m[2] + (y ? ', và hết nợ sớm hơn khoảng ' + y + ' năm' : '') + '.' + (x ? ' Chỉ khi bên cho vay cho phép trả thêm: Aneis sẽ kiểm tra.' : '');
+      if (L === 'zh') return '新贷款继续每月还 ' + m[1] + '：总共少约 ' + m[2] + (y ? '，并约提前 ' + y + ' 年还清' : '') + '。' + (x ? '前提是贷款机构允许额外还款：Aneis 会核实。' : '');
+      return 'नए लोन पर हर महीने ' + m[1] + ' देते रहें: कुल मिलाकर लगभग ' + m[2] + ' कम' + (y ? ', और लगभग ' + y + ' साल पहले कर्ज़-मुक्त' : '') + '।' + (x ? ' केवल तब जब लेंडर अतिरिक्त भुगतान की अनुमति दे: Aneis जाँच करते हैं।' : '');
+    }],
+    [N + ' years? now · ' + N + ' years? on the new loan', function (m) { return arY(m[1]) + ' الآن · ' + arY(m[2]) + ' على القرض الجديد'; }, 'Hiện tại $1 năm · khoản vay mới $2 năm', '现在 $1 年 · 新贷款 $2 年', 'अभी $1 साल · नए लोन पर $2 साल'],
+    ['Paid over (\\d+) years: about ' + M + ' (more|less) in total than now, fees included\\.', function (m, L) {
+      var more = m[3] === 'more';
+      if (L === 'ar') return 'السداد على مدى ' + arY(m[1]) + ': ' + (more ? 'أكثر' : 'أقل') + ' بحوالي ' + m[2] + ' إجمالًا من الآن، شاملًا الرسوم.';
+      if (L === 'vi') return 'Trả trong ' + m[1] + ' năm: tổng cộng ' + (more ? 'nhiều hơn' : 'ít hơn') + ' hiện tại khoảng ' + m[2] + ', đã gồm phí.';
+      if (L === 'zh') return '分 ' + m[1] + ' 年还清：总共比现在' + (more ? '多' : '少') + '约 ' + m[2] + '，已含费用。';
+      return m[1] + ' साल में चुकाने पर: कुल मिलाकर अभी से लगभग ' + m[2] + ' ' + (more ? 'ज़्यादा' : 'कम') + ', फ़ीस सहित।';
+    }],
+    ['Moving from (.+) at ' + PCT + ' to (.+) at ' + PCT + ', if rates stay as they are today\\.', 'الانتقال من $1 بسعر $2 إلى $3 بسعر $4، إذا بقيت الأسعار كما هي اليوم.', 'Chuyển từ $1 ở mức $2 sang $3 ở mức $4, nếu lãi suất giữ nguyên như hôm nay.', '从 $1（$2）转到 $3（$4），假设利率保持今天的水平。', '$1 ($2) से $3 ($4) पर जाना, अगर दरें आज जैसी ही रहें।'],
     [M + ' a year less interest', 'فائدة أقل بمقدار $1 سنويًا', 'Ít hơn $1 tiền lãi mỗi năm', '每年少付利息 $1', 'हर साल $1 कम ब्याज'],
     [M + ' less interest', 'فائدة أقل بمقدار $1', 'Ít hơn $1 tiền lãi', '少付利息 $1', '$1 कम ब्याज'],
     [M + ' interest', '$1 فائدة', '$1 tiền lãi', '利息 $1', 'ब्याज $1'],
