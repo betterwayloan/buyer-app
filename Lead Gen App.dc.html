@@ -1797,7 +1797,7 @@ class Component extends DCLogic {
       sumTot: swTot, sumKeep: swKeep,
       sumKicker: sumSave ? (sumGood ? 'Your potential saving' : 'If you switch') : (Q.refi && rec && curRate > 0) ? 'Your rate already compares well' : rec ? 'Your repayments' : 'Your next step',
       sumHead: sumSave ? swHead : (Q.refi && rec && curRate > 0) ? 'No saving at these rates' : rec ? this.money(rec.repayN) + ' a month' : 'Talk to ' + s.broker.firstName,
-      sumSub: sumSave ? (swOn ? 'repayments ' + this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')'
+      sumSub: sumSave ? (swOn ? 'Repayments ' + this.money(payA) + ' now → ' + this.money(rec.repayN) + ' a month (' + (payA - rec.repayN >= 0 ? '−' : '+') + this.money(Math.abs(payA - rec.repayN)) + ')'
           : !SW || !SW.known ? 'The new rate is lower, but your repayments would not be. The total cost is not known yet.' : 'The new rate is lower, but on your answers it would not lower your repayments or your total cost.')
         : (Q.refi && rec && curRate > 0) ? q.savSub
         : rec ? (Q.io ? 'Interest only, ' : '') + 'over ' + Q.yrs + ' years on ' + this.money(Q.loan) + '.'
